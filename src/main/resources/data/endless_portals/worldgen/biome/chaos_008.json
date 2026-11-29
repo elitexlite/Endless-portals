@@ -1,0 +1,94 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:camel",
+              "weight": 9
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sheep",
+              "weight": 6
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:endermite",
+              "weight": 92
+            },
+            {
+              "count": 4,
+              "type": "minecraft:hoglin",
+              "weight": 95
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creeper",
+              "weight": 8
+            },
+            {
+              "count": 4,
+              "type": "minecraft:illusioner",
+              "weight": 68
+            },
+            {
+              "count": 4,
+              "type": "minecraft:silverfish",
+              "weight": 23
+            },
+            {
+              "count": 4,
+              "type": "minecraft:pillager",
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#c706ff",
+    "minecraft:visual/sky_color": "#8e00ff",
+    "minecraft:visual/water_fog_color": "#15200c"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "dry_foliage_color": "#ac4a45",
+    "foliage_color": "#27afca",
+    "grass_color": "#cdb600",
+    "water_color": "#3fdb00"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.52
+}

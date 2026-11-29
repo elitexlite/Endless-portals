@@ -1,0 +1,133 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.portal.ambient",
+        "tick_chance": 0.0005
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:horse",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 5
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:mooshroom",
+              "weight": 8
+            },
+            {
+              "count": 4,
+              "type": "minecraft:frog",
+              "weight": 3
+            },
+            {
+              "count": 3,
+              "type": "minecraft:chicken",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:hoglin",
+              "weight": 99
+            },
+            {
+              "count": 1,
+              "type": "minecraft:creeper",
+              "weight": 22
+            },
+            {
+              "count": 1,
+              "type": "minecraft:zombified_piglin",
+              "weight": 15
+            },
+            {
+              "count": 4,
+              "type": "minecraft:vindicator",
+              "weight": 70
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:dolphin",
+              "weight": 15
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:squid_ink"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#473b27",
+    "minecraft:visual/sky_color": "#190b0a",
+    "minecraft:visual/water_fog_color": "#061d1e"
+  },
+  "carvers": [],
+  "downfall": 0.89,
+  "effects": {
+    "dry_foliage_color": "#82426b",
+    "foliage_color": "#2e56a0",
+    "grass_color": "#363220",
+    "water_color": "#4d6f2e"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.71
+}

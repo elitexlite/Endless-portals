@@ -1,0 +1,149 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.zombie.ambient",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.warped_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:frog",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:polar_bear",
+              "weight": 11
+            },
+            {
+              "count": 2,
+              "type": "minecraft:skeleton_horse",
+              "weight": 12
+            },
+            {
+              "count": 2,
+              "type": "minecraft:allay",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:vex",
+              "weight": 51
+            },
+            {
+              "count": 4,
+              "type": "minecraft:bogged",
+              "weight": 48
+            },
+            {
+              "count": 2,
+              "type": "minecraft:spider",
+              "weight": 97
+            },
+            {
+              "count": 1,
+              "type": "minecraft:stray",
+              "weight": 80
+            },
+            {
+              "count": 4,
+              "type": "minecraft:endermite",
+              "weight": 23
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 4,
+              "type": "minecraft:cod",
+              "weight": 19
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:dolphin",
+              "weight": 13
+            },
+            {
+              "count": 2,
+              "type": "minecraft:squid",
+              "weight": 4
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#ffca1f",
+    "minecraft:visual/sky_color": "#ff5e00",
+    "minecraft:visual/water_fog_color": "#05344f"
+  },
+  "carvers": [],
+  "downfall": 0.05,
+  "effects": {
+    "dry_foliage_color": "#5e63a8",
+    "foliage_color": "#0ca44e",
+    "grass_color": "#002df4",
+    "water_color": "#00e1fc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.51
+}

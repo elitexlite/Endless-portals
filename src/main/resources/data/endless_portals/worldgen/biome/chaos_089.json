@@ -1,0 +1,107 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:allay",
+              "weight": 12
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:piglin_brute",
+              "weight": 98
+            },
+            {
+              "count": 3,
+              "type": "minecraft:slime",
+              "weight": 37
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:phantom",
+              "weight": 5
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:endermite",
+              "weight": 12
+            },
+            {
+              "count": 1,
+              "type": "minecraft:ravager",
+              "weight": 25
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:wither_skeleton",
+              "weight": 66
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:poof"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#711488",
+    "minecraft:visual/sky_color": "#611ca6",
+    "minecraft:visual/water_fog_color": "#2a4710"
+  },
+  "carvers": [],
+  "downfall": 0.67,
+  "effects": {
+    "dry_foliage_color": "#f455d1",
+    "foliage_color": "#ad5d16",
+    "grass_color": "#b300ca",
+    "water_color": "#5d0093"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.91
+}

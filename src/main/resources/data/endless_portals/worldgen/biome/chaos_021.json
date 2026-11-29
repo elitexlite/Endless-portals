@@ -1,0 +1,89 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:blaze",
+              "weight": 62
+            },
+            {
+              "count": 4,
+              "type": "minecraft:guardian",
+              "weight": 16
+            },
+            {
+              "count": 4,
+              "type": "minecraft:stray",
+              "weight": 45
+            },
+            {
+              "count": 3,
+              "type": "minecraft:ravager",
+              "weight": 86
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#9e0a0a",
+    "minecraft:visual/sky_color": "#eb0a0a",
+    "minecraft:visual/water_fog_color": "#2f0629"
+  },
+  "carvers": [],
+  "downfall": 0.76,
+  "effects": {
+    "dry_foliage_color": "#9d8722",
+    "foliage_color": "#bf263f",
+    "grass_color": "#8a35b2",
+    "water_color": "#b3a521"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.95
+}

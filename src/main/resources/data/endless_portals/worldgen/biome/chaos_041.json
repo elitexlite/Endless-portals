@@ -1,0 +1,122 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:chicken",
+              "weight": 7
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:turtle",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:rabbit",
+              "weight": 9
+            },
+            {
+              "count": 2,
+              "type": "minecraft:horse",
+              "weight": 3
+            },
+            {
+              "count": 3,
+              "type": "minecraft:trader_llama",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:hoglin",
+              "weight": 18
+            },
+            {
+              "count": 1,
+              "type": "minecraft:creeper",
+              "weight": 68
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": {
+                "max_inclusive": 9,
+                "min_inclusive": 6,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cod",
+              "weight": 14
+            },
+            {
+              "count": 5,
+              "type": "minecraft:tropical_fish",
+              "weight": 7
+            },
+            {
+              "count": 4,
+              "type": "minecraft:pufferfish",
+              "weight": 8
+            },
+            {
+              "count": 8,
+              "type": "minecraft:salmon",
+              "weight": 13
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:composter"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#72118a",
+    "minecraft:visual/sky_color": "#5b1c99",
+    "minecraft:visual/water_fog_color": "#060d03"
+  },
+  "carvers": [],
+  "downfall": 0.97,
+  "effects": {
+    "dry_foliage_color": "#028184",
+    "foliage_color": "#2a8c79",
+    "grass_color": "#4b0098",
+    "water_color": "#5d008a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.84
+}

@@ -1,0 +1,87 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombie_horse",
+              "weight": 7
+            },
+            {
+              "count": 4,
+              "type": "minecraft:parrot",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:piglin_brute",
+              "weight": 88
+            },
+            {
+              "count": 2,
+              "type": "minecraft:zombie",
+              "weight": 39
+            },
+            {
+              "count": 3,
+              "type": "minecraft:zoglin",
+              "weight": 45
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:breeze",
+              "weight": 85
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 1,
+              "type": "minecraft:dolphin",
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#e5ffc9",
+    "minecraft:visual/sky_color": "#d1ffad",
+    "minecraft:visual/water_fog_color": "#270342"
+  },
+  "carvers": [],
+  "downfall": 0.19,
+  "effects": {
+    "dry_foliage_color": "#9a653d",
+    "foliage_color": "#4ba29d",
+    "grass_color": "#9de3ff",
+    "water_color": "#c2aeff"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.68
+}

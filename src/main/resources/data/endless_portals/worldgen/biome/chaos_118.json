@@ -1,0 +1,110 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.nether.nether_wastes"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:panda",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:ghast",
+              "weight": 20
+            },
+            {
+              "count": 1,
+              "type": "minecraft:stray",
+              "weight": 85
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:enderman",
+              "weight": 91
+            },
+            {
+              "count": 3,
+              "type": "minecraft:creeper",
+              "weight": 14
+            },
+            {
+              "count": 2,
+              "type": "minecraft:endermite",
+              "weight": 19
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creaking",
+              "weight": 61
+            },
+            {
+              "count": 3,
+              "type": "minecraft:breeze",
+              "weight": 27
+            },
+            {
+              "count": 1,
+              "type": "minecraft:giant",
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#727272",
+    "minecraft:visual/sky_color": "#7f7f7f",
+    "minecraft:visual/water_fog_color": "#0e494d"
+  },
+  "carvers": [],
+  "downfall": 0.57,
+  "effects": {
+    "dry_foliage_color": "#9e0c74",
+    "foliage_color": "#3e98a1",
+    "grass_color": "#b3b3b3",
+    "water_color": "#8b8484"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.22
+}

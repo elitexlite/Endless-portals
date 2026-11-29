@@ -1,0 +1,77 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:illusioner",
+              "weight": 26
+            },
+            {
+              "count": 3,
+              "type": "minecraft:evoker",
+              "weight": 40
+            },
+            {
+              "count": 4,
+              "type": "minecraft:cave_spider",
+              "weight": 76
+            },
+            {
+              "count": 2,
+              "type": "minecraft:witch",
+              "weight": 74
+            },
+            {
+              "count": 4,
+              "type": "minecraft:skeleton",
+              "weight": 77
+            },
+            {
+              "count": 3,
+              "type": "minecraft:piglin_brute",
+              "weight": 82
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#331523",
+    "minecraft:visual/sky_color": "#381112",
+    "minecraft:visual/water_fog_color": "#173332"
+  },
+  "carvers": [],
+  "downfall": 0.87,
+  "effects": {
+    "dry_foliage_color": "#6c1bb8",
+    "foliage_color": "#83f845",
+    "grass_color": "#51320f",
+    "water_color": "#6e6616"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.18
+}

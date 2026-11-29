@@ -1,0 +1,91 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.warden.heartbeat",
+        "tick_chance": 0.0005
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.crimson_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:goat",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:enderman",
+              "weight": 25
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creaking",
+              "weight": 71
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 4,
+              "type": "minecraft:squid",
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#bdebff",
+    "minecraft:visual/sky_color": "#82a1f8",
+    "minecraft:visual/water_fog_color": "#381621"
+  },
+  "carvers": [],
+  "downfall": 0.89,
+  "effects": {
+    "dry_foliage_color": "#531ebd",
+    "foliage_color": "#c30dd8",
+    "grass_color": "#78bd3d",
+    "water_color": "#47cbd7"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.58
+}

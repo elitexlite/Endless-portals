@@ -1,0 +1,140 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:mule",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:ocelot",
+              "weight": 6
+            },
+            {
+              "count": 1,
+              "type": "minecraft:camel",
+              "weight": 5
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:turtle",
+              "weight": 5
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:endermite",
+              "weight": 34
+            },
+            {
+              "count": 2,
+              "type": "minecraft:ghast",
+              "weight": 91
+            },
+            {
+              "count": 1,
+              "type": "minecraft:slime",
+              "weight": 21
+            },
+            {
+              "count": 2,
+              "type": "minecraft:phantom",
+              "weight": 77
+            },
+            {
+              "count": 4,
+              "type": "minecraft:magma_cube",
+              "weight": 26
+            },
+            {
+              "count": 1,
+              "type": "minecraft:zoglin",
+              "weight": 100
+            },
+            {
+              "count": 2,
+              "type": "minecraft:hoglin",
+              "weight": 49
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 4,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:tropical_fish",
+              "weight": 18
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:warped_spore"
+          },
+          "probability": 0.005
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#3f8dff",
+    "minecraft:visual/sky_color": "#0055ff",
+    "minecraft:visual/water_fog_color": "#5e3f01"
+  },
+  "carvers": [],
+  "downfall": 0.55,
+  "effects": {
+    "dry_foliage_color": "#e680ba",
+    "foliage_color": "#0aac29",
+    "grass_color": "#dc0018",
+    "water_color": "#f8f200"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.31
+}

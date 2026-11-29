@@ -1,0 +1,105 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.warped_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.end"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:enderman",
+              "weight": 46
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombified_piglin",
+              "weight": 47
+            },
+            {
+              "count": 2,
+              "type": "minecraft:illusioner",
+              "weight": 64
+            },
+            {
+              "count": 4,
+              "type": "minecraft:phantom",
+              "weight": 46
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 2,
+              "type": "minecraft:squid",
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:warped_spore"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#93330a",
+    "minecraft:visual/sky_color": "#a9284f",
+    "minecraft:visual/water_fog_color": "#230707"
+  },
+  "carvers": [],
+  "downfall": 0.27,
+  "effects": {
+    "dry_foliage_color": "#060e91",
+    "foliage_color": "#a02df9",
+    "grass_color": "#d200d6",
+    "water_color": "#22e570"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.22
+}

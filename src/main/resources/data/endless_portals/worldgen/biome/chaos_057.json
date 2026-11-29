@@ -1,0 +1,121 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.0222
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:parrot",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:drowned",
+              "weight": 27
+            },
+            {
+              "count": 1,
+              "type": "minecraft:illusioner",
+              "weight": 40
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:vex",
+              "weight": 16
+            },
+            {
+              "count": 3,
+              "type": "minecraft:phantom",
+              "weight": 20
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:evoker",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:endermite",
+              "weight": 58
+            },
+            {
+              "count": 1,
+              "type": "minecraft:cave_spider",
+              "weight": 91
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:squid",
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ce501a",
+    "minecraft:visual/sky_color": "#ae0404",
+    "minecraft:visual/water_fog_color": "#16102b"
+  },
+  "carvers": [],
+  "downfall": 0.75,
+  "effects": {
+    "dry_foliage_color": "#7468cb",
+    "foliage_color": "#0f0085",
+    "grass_color": "#983d9a",
+    "water_color": "#36d633"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.92
+}

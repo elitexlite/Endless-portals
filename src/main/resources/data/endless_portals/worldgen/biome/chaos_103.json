@@ -1,0 +1,89 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.001
+      },
+      "loop": "minecraft:ambient.warped_forest.loop"
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.crimson_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:goat",
+              "weight": 12
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:skeleton",
+              "weight": 50
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 1,
+              "type": "minecraft:dolphin",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:squid",
+              "weight": 13
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#b8b8b8",
+    "minecraft:visual/sky_color": "#c6c6c6",
+    "minecraft:visual/water_fog_color": "#51241a"
+  },
+  "carvers": [],
+  "downfall": 0.48,
+  "effects": {
+    "dry_foliage_color": "#f801d5",
+    "foliage_color": "#da123c",
+    "grass_color": "#727272",
+    "water_color": "#9aa7a9"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.76
+}

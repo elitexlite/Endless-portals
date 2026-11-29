@@ -1,0 +1,75 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.wither.ambient",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.nether_wastes.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.crimson_forest.mood",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:mule",
+              "weight": 3
+            },
+            {
+              "count": 1,
+              "type": "minecraft:turtle",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:witch",
+              "weight": 31
+            },
+            {
+              "count": 4,
+              "type": "minecraft:ghast",
+              "weight": 96
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#2dd5ff",
+    "minecraft:visual/sky_color": "#00ff5f",
+    "minecraft:visual/water_fog_color": "#550437"
+  },
+  "carvers": [],
+  "downfall": 0.78,
+  "effects": {
+    "dry_foliage_color": "#a52620",
+    "foliage_color": "#c5450a",
+    "grass_color": "#cd1600",
+    "water_color": "#0009d9"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.27
+}

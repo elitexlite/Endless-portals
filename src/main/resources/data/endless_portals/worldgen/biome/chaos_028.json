@@ -1,0 +1,114 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.game"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:cat",
+              "weight": 3
+            },
+            {
+              "count": 1,
+              "type": "minecraft:camel",
+              "weight": 3
+            },
+            {
+              "count": 1,
+              "type": "minecraft:frog",
+              "weight": 4
+            },
+            {
+              "count": 2,
+              "type": "minecraft:turtle",
+              "weight": 9
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:guardian",
+              "weight": 40
+            },
+            {
+              "count": 2,
+              "type": "minecraft:witch",
+              "weight": 15
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:shulker",
+              "weight": 22
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:drowned",
+              "weight": 72
+            },
+            {
+              "count": 2,
+              "type": "minecraft:vindicator",
+              "weight": 10
+            },
+            {
+              "count": 1,
+              "type": "minecraft:ender_dragon",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#167620",
+    "minecraft:visual/sky_color": "#4be525",
+    "minecraft:visual/water_fog_color": "#5c4805"
+  },
+  "carvers": [],
+  "downfall": 0.84,
+  "effects": {
+    "dry_foliage_color": "#fe5151",
+    "foliage_color": "#5ec71f",
+    "grass_color": "#00740d",
+    "water_color": "#008309"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.39
+}

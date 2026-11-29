@@ -1,0 +1,82 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.cherry_grove"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:ocelot",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:allay",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:llama",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:husk",
+              "weight": 57
+            },
+            {
+              "count": 4,
+              "type": "minecraft:piglin_brute",
+              "weight": 83
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#b6f5ff",
+    "minecraft:visual/sky_color": "#acffe6",
+    "minecraft:visual/water_fog_color": "#400618"
+  },
+  "carvers": [],
+  "downfall": 0.15,
+  "effects": {
+    "dry_foliage_color": "#8f4398",
+    "foliage_color": "#cdcc43",
+    "grass_color": "#ffa4e6",
+    "water_color": "#ff82da"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.34
+}

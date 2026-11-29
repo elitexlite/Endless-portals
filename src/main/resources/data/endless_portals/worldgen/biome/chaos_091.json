@@ -1,0 +1,83 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.0111
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.old_growth_taiga"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:ravager",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:endermite",
+              "weight": 12
+            },
+            {
+              "count": 3,
+              "type": "minecraft:pillager",
+              "weight": 11
+            },
+            {
+              "count": 1,
+              "type": "minecraft:giant",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#14ff53",
+    "minecraft:visual/sky_color": "#00ffa3",
+    "minecraft:visual/water_fog_color": "#1b050d"
+  },
+  "carvers": [],
+  "downfall": 0.77,
+  "effects": {
+    "dry_foliage_color": "#ae8c3b",
+    "foliage_color": "#741da6",
+    "grass_color": "#f50092",
+    "water_color": "#0e00dc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.87
+}

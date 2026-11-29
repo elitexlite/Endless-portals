@@ -162,6 +162,8 @@ Named dimensions are always available and never need to be discovered first.
 
 ## Procedural worlds
 
+> How skies, biomes, lighting and mob lists are generated: [docs/WORLD_GENERATION.md](docs/WORLD_GENERATION.md).
+
 Any book that is not a named dimension leads to a procedural dimension, and the book's text fully decides what it looks like. Roughly **two out of three** dimensions are **chaotic**; the rest use one of 18 calmer classic styles.
 
 ### Chaotic styles

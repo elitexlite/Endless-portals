@@ -1,0 +1,87 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.lightning_bolt.thunder",
+        "tick_chance": 0.001
+      },
+      "loop": "minecraft:ambient.soul_sand_valley.loop"
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.cherry_grove"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:frog",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:zombie",
+              "weight": 45
+            },
+            {
+              "count": 4,
+              "type": "minecraft:stray",
+              "weight": 67
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:squid",
+              "weight": 12
+            },
+            {
+              "count": 4,
+              "type": "minecraft:dolphin",
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ff4285",
+    "minecraft:visual/sky_color": "#ff004a",
+    "minecraft:visual/water_fog_color": "#0a3c2d"
+  },
+  "carvers": [],
+  "downfall": 0.1,
+  "effects": {
+    "dry_foliage_color": "#1dcfef",
+    "foliage_color": "#4145f9",
+    "grass_color": "#0042f4",
+    "water_color": "#00c3c3"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.62
+}

@@ -1,0 +1,118 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.creative"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:armadillo",
+              "weight": 5
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:bee",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:camel",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:wandering_trader",
+              "weight": 7
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:enderman",
+              "weight": 96
+            },
+            {
+              "count": 2,
+              "type": "minecraft:spider",
+              "weight": 22
+            },
+            {
+              "count": 2,
+              "type": "minecraft:hoglin",
+              "weight": 97
+            },
+            {
+              "count": 3,
+              "type": "minecraft:witch",
+              "weight": 46
+            },
+            {
+              "count": 1,
+              "type": "minecraft:zoglin",
+              "weight": 39
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:phantom",
+              "weight": 28
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 2,
+              "type": "minecraft:squid",
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#9b4520",
+    "minecraft:visual/sky_color": "#d63722",
+    "minecraft:visual/water_fog_color": "#462808"
+  },
+  "carvers": [],
+  "downfall": 0.37,
+  "effects": {
+    "dry_foliage_color": "#1bc6a2",
+    "foliage_color": "#3dae3c",
+    "grass_color": "#8d1fc1",
+    "water_color": "#15cb11"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.26
+}

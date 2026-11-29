@@ -1,0 +1,113 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 12000,
+        "min_delay": 6000,
+        "sound": "minecraft:music.nether.crimson_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:mooshroom",
+              "weight": 9
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:spider",
+              "weight": 37
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pillager",
+              "weight": 80
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:vindicator",
+              "weight": 20
+            },
+            {
+              "count": 3,
+              "type": "minecraft:witch",
+              "weight": 7
+            },
+            {
+              "count": 3,
+              "type": "minecraft:blaze",
+              "weight": 28
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 5,
+              "type": "minecraft:salmon",
+              "weight": 8
+            },
+            {
+              "count": 3,
+              "type": "minecraft:cod",
+              "weight": 17
+            },
+            {
+              "count": {
+                "max_inclusive": 7,
+                "min_inclusive": 6,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 19
+            },
+            {
+              "count": 7,
+              "type": "minecraft:tropical_fish",
+              "weight": 17
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#a03475",
+    "minecraft:visual/sky_color": "#8d1781",
+    "minecraft:visual/water_fog_color": "#270c29"
+  },
+  "carvers": [],
+  "downfall": 0.71,
+  "effects": {
+    "dry_foliage_color": "#670a8d",
+    "foliage_color": "#b36108",
+    "grass_color": "#74003f",
+    "water_color": "#bc00aa"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.36
+}

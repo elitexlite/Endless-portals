@@ -103,12 +103,13 @@ def pick(*candidates):
     return pathlib.Path(candidates[0])
 
 
-def run_file(path, fn, already=None):
-    """Run fn(doc) on a file all-or-nothing; `already` = marker meaning 'nothing to do'."""
+def run_file(path, fn, already=None, soft=False):
+    """Run fn(doc) on a file all-or-nothing; `already` = marker meaning 'nothing to do'.
+    soft=True: a missing anchor/file is reported as skipped instead of failed (optional polish)."""
     path = pathlib.Path(path)
     label = rel(path)
     if not path.exists():
-        failed.append((label, "file not found"))
+        (skipped if soft else failed).append((label, "file not found"))
         return
     try:
         doc = Doc(path)
@@ -121,7 +122,7 @@ def run_file(path, fn, already=None):
         else:
             skipped.append((label, "no change needed"))
     except Fail as e:
-        failed.append((label, str(e)))
+        (skipped if soft else failed).append((label, str(e)))
     except Exception as e:  # noqa: BLE001
         failed.append((label, f"{type(e).__name__}: {e}"))
 
@@ -387,6 +388,57 @@ def chaos_generation(d):
 
 
 run_file(JAVA / "worldgen/InfinityChunkGenerator.java", chaos_generation, already=lambda t: "ChaosTerrain" in t)
+
+
+# ------------------------------------------------------- 3c. random dimension types (sky, lighting, beds)
+def chaos_dimension_types(d):
+    lit1(d, "import GlobalPos", "import net.minecraft.core.GlobalPos;\n",
+         "import net.minecraft.core.GlobalPos;\nimport net.minecraft.core.Holder;\nimport net.minecraft.core.HolderGetter;\n")
+    lit1(d, "import BuiltinDimensionTypes", "import net.minecraft.world.level.dimension.BuiltinDimensionTypes;\n",
+         "import net.minecraft.world.level.dimension.BuiltinDimensionTypes;\n"
+         "import net.minecraft.world.level.dimension.DimensionType;\n")
+    lit1(d, "import Map", "import java.util.Map;\n", "import java.util.Map;\nimport java.util.Optional;\n")
+    lit1(d, "import InfinityChunkGenerator", "import com.jrock.infinity.worldgen.InfinityChunkGenerator;\n",
+         "import com.jrock.infinity.worldgen.ChaosTerrain;\nimport com.jrock.infinity.worldgen.InfinityChunkGenerator;\n")
+    sub1(d, "LevelStem construction",
+         r"LevelStem stem = new LevelStem\(\s*server\.registryAccess\(\)\.lookupOrThrow\(Registries\.DIMENSION_TYPE\)"
+         r"\s*\.getOrThrow\(BuiltinDimensionTypes\.OVERWORLD\),\s*generator\s*\);",
+         "LevelStem stem = new LevelStem(\n"
+         "                    pickDimensionType(hexToSeed(key.identifier().getPath())),\n"
+         "                    generator\n"
+         "            );")
+    lit1(d, "createServerLevel head", "    @Nullable\n    private static ServerLevel createServerLevel(",
+         "    /**\n"
+         "     * Picks one of the 48 generated chaos dimension types from the dimension's seed: Overworld-style,\n"
+         "     * End-style (End skybox, frozen time) or Nether-style (no sky, flat lighting), each with its own sky,\n"
+         "     * fog and cloud colors, lighting, bed rules and mob light levels (tools/gen_chaos_data.py).\n"
+         "     * Falls back to the plain Overworld type if the pool is missing from the data pack.\n"
+         "     */\n"
+         "    private static Holder<DimensionType> pickDimensionType(long seed) {\n"
+         "        HolderGetter<DimensionType> lookup = server.registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE);\n"
+         "        int index = (int) Math.floorMod(ChaosTerrain.mix(seed ^ 0xD1A7E5L) >>> 16,\n"
+         "                (long) ChaosTerrain.DIMENSION_TYPE_COUNT);\n"
+         "        ResourceKey<DimensionType> key = ResourceKey.create(Registries.DIMENSION_TYPE,\n"
+         "                Identifier.fromNamespaceAndPath(EndlessPortals.MOD_ID, String.format(\"chaos_%02d\", index)));\n"
+         "        Optional<Holder.Reference<DimensionType>> chosen = lookup.get(key);\n"
+         "        if (chosen.isPresent()) return chosen.get();\n"
+         "        EndlessPortals.LOGGER.warn(\"Chaos dimension type {} is missing from the data pack; using the overworld type.\",\n"
+         "                key.identifier());\n"
+         "        return lookup.getOrThrow(BuiltinDimensionTypes.OVERWORLD);\n"
+         "    }\n\n"
+         "    @Nullable\n    private static ServerLevel createServerLevel(")
+
+
+run_file(JAVA / "dimension/InfinityDimensionManager.java", chaos_dimension_types,
+         already=lambda t: "pickDimensionType" in t)
+
+
+def readme_link(d):
+    sub1(d, "Procedural worlds heading", r"(## Procedural worlds\n)",
+         r"\1\n> How skies, biomes, lighting and mob lists are generated: [docs/WORLD_GENERATION.md](docs/WORLD_GENERATION.md).\n")
+
+
+run_file(ROOT / "README.md", readme_link, already=lambda t: "WORLD_GENERATION.md" in t, soft=True)
 
 # ------------------------------------------------------------------------ 4. Endless Portal rename
 SKIP_DIRS = {".git", ".gradle", "build", "run", ".github", "tools"}

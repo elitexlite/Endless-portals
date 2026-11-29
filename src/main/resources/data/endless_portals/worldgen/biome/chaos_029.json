@@ -1,0 +1,77 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:chicken",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:strider",
+              "weight": 7
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:shulker",
+              "weight": 38
+            },
+            {
+              "count": 1,
+              "type": "minecraft:piglin",
+              "weight": 91
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#444444",
+    "minecraft:visual/sky_color": "#6a6a6a",
+    "minecraft:visual/water_fog_color": "#220341"
+  },
+  "carvers": [],
+  "downfall": 0.08,
+  "effects": {
+    "dry_foliage_color": "#07d11d",
+    "foliage_color": "#c04c80",
+    "grass_color": "#5e5e5e",
+    "water_color": "#a8aba5"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.02
+}

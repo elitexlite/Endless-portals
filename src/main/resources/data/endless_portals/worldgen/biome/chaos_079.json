@@ -1,0 +1,113 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:ocelot",
+              "weight": 7
+            },
+            {
+              "count": 4,
+              "type": "minecraft:mule",
+              "weight": 6
+            },
+            {
+              "count": 1,
+              "type": "minecraft:horse",
+              "weight": 8
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:parrot",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:magma_cube",
+              "weight": 21
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creaking",
+              "weight": 82
+            },
+            {
+              "count": 4,
+              "type": "minecraft:illusioner",
+              "weight": 23
+            },
+            {
+              "count": 1,
+              "type": "minecraft:vex",
+              "weight": 9
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:stray",
+              "weight": 45
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:cod",
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#122a31",
+    "minecraft:visual/sky_color": "#121835",
+    "minecraft:visual/water_fog_color": "#514613"
+  },
+  "carvers": [],
+  "downfall": 0.13,
+  "effects": {
+    "dry_foliage_color": "#aa9758",
+    "foliage_color": "#1da612",
+    "grass_color": "#603739",
+    "water_color": "#581661"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.93
+}

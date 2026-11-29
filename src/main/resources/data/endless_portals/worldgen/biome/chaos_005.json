@@ -1,0 +1,72 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.0111
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.warped_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:guardian",
+              "weight": 31
+            },
+            {
+              "count": 4,
+              "type": "minecraft:blaze",
+              "weight": 38
+            },
+            {
+              "count": 3,
+              "type": "minecraft:hoglin",
+              "weight": 52
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#e1f5ff",
+    "minecraft:visual/sky_color": "#9eaff3",
+    "minecraft:visual/water_fog_color": "#096322"
+  },
+  "carvers": [],
+  "downfall": 0.97,
+  "effects": {
+    "dry_foliage_color": "#ecc730",
+    "foliage_color": "#2eeb74",
+    "grass_color": "#a6bb47",
+    "water_color": "#454dd9"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.52
+}

@@ -1,0 +1,113 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:strider",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:skeleton_horse",
+              "weight": 3
+            },
+            {
+              "count": 1,
+              "type": "minecraft:bee",
+              "weight": 10
+            },
+            {
+              "count": 4,
+              "type": "minecraft:rabbit",
+              "weight": 9
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:zoglin",
+              "weight": 32
+            },
+            {
+              "count": 1,
+              "type": "minecraft:stray",
+              "weight": 67
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:husk",
+              "weight": 75
+            },
+            {
+              "count": 1,
+              "type": "minecraft:bogged",
+              "weight": 41
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:vindicator",
+              "weight": 57
+            },
+            {
+              "count": 2,
+              "type": "minecraft:zombie_villager",
+              "weight": 85
+            },
+            {
+              "count": 3,
+              "type": "minecraft:hoglin",
+              "weight": 95
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#dbe5ff",
+    "minecraft:visual/sky_color": "#779be2",
+    "minecraft:visual/water_fog_color": "#301841"
+  },
+  "carvers": [],
+  "downfall": 0.66,
+  "effects": {
+    "dry_foliage_color": "#8439cd",
+    "foliage_color": "#2158d7",
+    "grass_color": "#b3d26d",
+    "water_color": "#51cacf"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.27
+}

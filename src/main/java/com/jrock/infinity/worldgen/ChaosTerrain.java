@@ -34,6 +34,13 @@ public final class ChaosTerrain {
     /** Out of 256: how often a dimension uses a chaos style instead of one of the 18 classic ones. */
     public static final int CHAOS_CHANCE_256 = 166; // about 65 %
 
+    /**
+     * Sizes of the data-driven pools written by tools/gen_chaos_data.py. Keep in sync: the generator's
+     * --check mode (run in CI) fails if these numbers and the generated files disagree.
+     */
+    public static final int BIOME_COUNT = 128;          // worldgen/biome/chaos_000 .. chaos_127
+    public static final int DIMENSION_TYPE_COUNT = 48;  // dimension_type/chaos_00 .. chaos_47
+
     public static final int MIN_Y = -64;
     public static final int HEIGHT = 384;
     public static final int MAX_Y = MIN_Y + HEIGHT - 1;

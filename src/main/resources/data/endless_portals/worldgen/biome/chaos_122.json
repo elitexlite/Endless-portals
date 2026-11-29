@@ -1,0 +1,100 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:parrot",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:skeleton_horse",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sheep",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:zombified_piglin",
+              "weight": 34
+            },
+            {
+              "count": 3,
+              "type": "minecraft:shulker",
+              "weight": 83
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombie",
+              "weight": 42
+            },
+            {
+              "count": 2,
+              "type": "minecraft:blaze",
+              "weight": 16
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:firework"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#883917",
+    "minecraft:visual/sky_color": "#c62b2b",
+    "minecraft:visual/water_fog_color": "#1e120d"
+  },
+  "carvers": [],
+  "downfall": 0.37,
+  "effects": {
+    "dry_foliage_color": "#b34efd",
+    "foliage_color": "#c150ca",
+    "grass_color": "#f542f9",
+    "water_color": "#d6c425"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.12
+}

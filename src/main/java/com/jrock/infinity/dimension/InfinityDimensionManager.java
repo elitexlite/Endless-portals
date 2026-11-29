@@ -7,11 +7,14 @@ import com.jrock.infinity.block.EndlessPortalBlockEntity;
 import com.jrock.infinity.block.ModBlocks;
 import com.jrock.infinity.mixin.MinecraftServerAccessor;
 import com.jrock.infinity.worldgen.InfinityBiomeSource;
+import com.jrock.infinity.worldgen.ChaosTerrain;
 import com.jrock.infinity.worldgen.InfinityChunkGenerator;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -37,6 +41,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -245,14 +250,32 @@ public final class InfinityDimensionManager {
 
     // ── Internal: ServerLevel creation ───────────────────────────────────────
 
+    /**
+     * Picks one of the 48 generated chaos dimension types from the dimension's seed: Overworld-style,
+     * End-style (End skybox, frozen time) or Nether-style (no sky, flat lighting), each with its own sky,
+     * fog and cloud colors, lighting, bed rules and mob light levels (tools/gen_chaos_data.py).
+     * Falls back to the plain Overworld type if the pool is missing from the data pack.
+     */
+    private static Holder<DimensionType> pickDimensionType(long seed) {
+        HolderGetter<DimensionType> lookup = server.registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE);
+        int index = (int) Math.floorMod(ChaosTerrain.mix(seed ^ 0xD1A7E5L) >>> 16,
+                (long) ChaosTerrain.DIMENSION_TYPE_COUNT);
+        ResourceKey<DimensionType> key = ResourceKey.create(Registries.DIMENSION_TYPE,
+                Identifier.fromNamespaceAndPath(EndlessPortals.MOD_ID, String.format("chaos_%02d", index)));
+        Optional<Holder.Reference<DimensionType>> chosen = lookup.get(key);
+        if (chosen.isPresent()) return chosen.get();
+        EndlessPortals.LOGGER.warn("Chaos dimension type {} is missing from the data pack; using the overworld type.",
+                key.identifier());
+        return lookup.getOrThrow(BuiltinDimensionTypes.OVERWORLD);
+    }
+
     @Nullable
     private static ServerLevel createServerLevel(ResourceKey<Level> key, ChunkGenerator generator) {
         try {
             MinecraftServerAccessor accessor = (MinecraftServerAccessor) server;
 
             LevelStem stem = new LevelStem(
-                    server.registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE)
-                            .getOrThrow(BuiltinDimensionTypes.OVERWORLD),
+                    pickDimensionType(hexToSeed(key.identifier().getPath())),
                     generator
             );
 

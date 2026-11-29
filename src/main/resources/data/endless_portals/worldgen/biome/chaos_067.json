@@ -1,0 +1,139 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.elder_guardian.curse",
+        "tick_chance": 0.0222
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 7
+            },
+            {
+              "count": 3,
+              "type": "minecraft:fox",
+              "weight": 9
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombie_horse",
+              "weight": 6
+            },
+            {
+              "count": 4,
+              "type": "minecraft:rabbit",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:panda",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:breeze",
+              "weight": 42
+            },
+            {
+              "count": 4,
+              "type": "minecraft:silverfish",
+              "weight": 29
+            },
+            {
+              "count": 2,
+              "type": "minecraft:creaking",
+              "weight": 22
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creeper",
+              "weight": 33
+            },
+            {
+              "count": 1,
+              "type": "minecraft:hoglin",
+              "weight": 63
+            },
+            {
+              "count": 2,
+              "type": "minecraft:drowned",
+              "weight": 48
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#d4e5ff",
+    "minecraft:visual/sky_color": "#89baf9",
+    "minecraft:visual/water_fog_color": "#3c5c1f"
+  },
+  "carvers": [],
+  "downfall": 0.65,
+  "effects": {
+    "dry_foliage_color": "#9dd445",
+    "foliage_color": "#c83037",
+    "grass_color": "#55a63f",
+    "water_color": "#4b52d6"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.7
+}

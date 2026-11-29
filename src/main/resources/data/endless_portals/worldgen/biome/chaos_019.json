@@ -1,0 +1,115 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.ghast.scream",
+        "tick_chance": 0.0111
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 12000,
+        "min_delay": 6000,
+        "sound": "minecraft:music.creative"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:trader_llama",
+              "weight": 10
+            },
+            {
+              "count": 3,
+              "type": "minecraft:llama",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sniffer",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:shulker",
+              "weight": 20
+            },
+            {
+              "count": 4,
+              "type": "minecraft:witch",
+              "weight": 49
+            },
+            {
+              "count": 1,
+              "type": "minecraft:vex",
+              "weight": 25
+            },
+            {
+              "count": 4,
+              "type": "minecraft:wither_skeleton",
+              "weight": 96
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#c2d1ff",
+    "minecraft:visual/sky_color": "#80b3e6",
+    "minecraft:visual/water_fog_color": "#233749"
+  },
+  "carvers": [],
+  "downfall": 0.87,
+  "effects": {
+    "dry_foliage_color": "#3638c0",
+    "foliage_color": "#4f2e89",
+    "grass_color": "#9fb341",
+    "water_color": "#3675c1"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

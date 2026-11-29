@@ -1,0 +1,91 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:polar_bear",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:creeper",
+              "weight": 98
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:enderman",
+              "weight": 5
+            },
+            {
+              "count": 3,
+              "type": "minecraft:wither_skeleton",
+              "weight": 85
+            },
+            {
+              "count": 3,
+              "type": "minecraft:vindicator",
+              "weight": 59
+            }
+          ],
+          "water_creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:dolphin",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:squid",
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#e04fa6",
+    "minecraft:visual/sky_color": "#d64430",
+    "minecraft:visual/water_fog_color": "#292900"
+  },
+  "carvers": [],
+  "downfall": 0.72,
+  "effects": {
+    "dry_foliage_color": "#b674c6",
+    "foliage_color": "#b56026",
+    "grass_color": "#c28c39",
+    "water_color": "#45f68c"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.48
+}

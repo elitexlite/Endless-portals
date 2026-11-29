@@ -1,0 +1,127 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.phantom.ambient",
+        "tick_chance": 0.0222
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:sheep",
+              "weight": 4
+            },
+            {
+              "count": 2,
+              "type": "minecraft:turtle",
+              "weight": 6
+            },
+            {
+              "count": 2,
+              "type": "minecraft:polar_bear",
+              "weight": 13
+            },
+            {
+              "count": 3,
+              "type": "minecraft:cat",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:fox",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:cave_spider",
+              "weight": 15
+            },
+            {
+              "count": 3,
+              "type": "minecraft:skeleton",
+              "weight": 94
+            },
+            {
+              "count": 4,
+              "type": "minecraft:pillager",
+              "weight": 41
+            },
+            {
+              "count": 4,
+              "type": "minecraft:ravager",
+              "weight": 20
+            },
+            {
+              "count": 1,
+              "type": "minecraft:piglin",
+              "weight": 54
+            },
+            {
+              "count": 3,
+              "type": "minecraft:stray",
+              "weight": 36
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:hoglin",
+              "weight": 45
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:lava"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#d2e6ff",
+    "minecraft:visual/sky_color": "#788cfc",
+    "minecraft:visual/water_fog_color": "#384e10"
+  },
+  "carvers": [],
+  "downfall": 0.45,
+  "effects": {
+    "dry_foliage_color": "#85953f",
+    "foliage_color": "#bf597a",
+    "grass_color": "#82a155",
+    "water_color": "#654ce1"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.58
+}

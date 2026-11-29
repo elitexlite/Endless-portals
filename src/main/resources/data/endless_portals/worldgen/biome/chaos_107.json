@@ -1,0 +1,130 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.creeper.primed",
+        "tick_chance": 0.0222
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:panda",
+              "weight": 4
+            },
+            {
+              "count": 1,
+              "type": "minecraft:mooshroom",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 14
+            },
+            {
+              "count": 3,
+              "type": "minecraft:zombie_horse",
+              "weight": 3
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:goat",
+              "weight": 12
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombie_villager",
+              "weight": 76
+            },
+            {
+              "count": 4,
+              "type": "minecraft:husk",
+              "weight": 61
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombie",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:pillager",
+              "weight": 5
+            },
+            {
+              "count": 2,
+              "type": "minecraft:skeleton",
+              "weight": 74
+            },
+            {
+              "count": 1,
+              "type": "minecraft:vex",
+              "weight": 67
+            },
+            {
+              "count": 4,
+              "type": "minecraft:guardian",
+              "weight": 39
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#2b8734",
+    "minecraft:visual/sky_color": "#309417",
+    "minecraft:visual/water_fog_color": "#040f0e"
+  },
+  "carvers": [],
+  "downfall": 0.85,
+  "effects": {
+    "dry_foliage_color": "#5de56a",
+    "foliage_color": "#3c83ad",
+    "grass_color": "#32a300",
+    "water_color": "#008309"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.91
+}

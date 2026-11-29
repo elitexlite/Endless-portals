@@ -1,0 +1,84 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.lightning_bolt.thunder",
+        "tick_chance": 0.0111
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:zombie_horse",
+              "weight": 5
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:donkey",
+              "weight": 6
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:phantom",
+              "weight": 73
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 1,
+              "type": "minecraft:squid",
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#3594ff",
+    "minecraft:visual/sky_color": "#00d0ff",
+    "minecraft:visual/water_fog_color": "#3d231d"
+  },
+  "carvers": [],
+  "downfall": 0.83,
+  "effects": {
+    "dry_foliage_color": "#f71df8",
+    "foliage_color": "#9904a0",
+    "grass_color": "#cf0042",
+    "water_color": "#bc00a7"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.44
+}

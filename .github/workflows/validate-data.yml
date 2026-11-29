@@ -1,0 +1,18 @@
+name: Validate generated data
+on:
+  push:
+    branches: ['**']
+    paths: ['tools/**', 'src/main/resources/data/**', 'src/main/java/com/jrock/infinity/worldgen/ChaosTerrain.java']
+  pull_request:
+    paths: ['tools/**', 'src/main/resources/data/**', 'src/main/java/com/jrock/infinity/worldgen/ChaosTerrain.java']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Chaos data is valid and up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate against the 26.3 registries
+        run: python3 tools/gen_chaos_data.py --check

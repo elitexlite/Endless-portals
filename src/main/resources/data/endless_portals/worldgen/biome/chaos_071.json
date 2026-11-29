@@ -1,0 +1,105 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.lightning_bolt.thunder",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.crimson_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:zombie_horse",
+              "weight": 5
+            },
+            {
+              "count": 3,
+              "type": "minecraft:allay",
+              "weight": 3
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pig",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:witch",
+              "weight": 85
+            },
+            {
+              "count": 2,
+              "type": "minecraft:cave_spider",
+              "weight": 17
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:piglin_brute",
+              "weight": 87
+            },
+            {
+              "count": 2,
+              "type": "minecraft:shulker",
+              "weight": 85
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#bde6ff",
+    "minecraft:visual/sky_color": "#6292e0",
+    "minecraft:visual/water_fog_color": "#2c074c"
+  },
+  "carvers": [],
+  "downfall": 0.26,
+  "effects": {
+    "dry_foliage_color": "#884d77",
+    "foliage_color": "#2e7ba5",
+    "grass_color": "#6cd270",
+    "water_color": "#2c4ccd"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.2
+}

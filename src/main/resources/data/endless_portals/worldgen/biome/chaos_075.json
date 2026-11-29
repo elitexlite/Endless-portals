@@ -1,0 +1,101 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:pig",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:enderman",
+              "weight": 41
+            },
+            {
+              "count": 1,
+              "type": "minecraft:piglin_brute",
+              "weight": 54
+            },
+            {
+              "count": 1,
+              "type": "minecraft:shulker",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombie_villager",
+              "weight": 65
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 1,
+              "type": "minecraft:dolphin",
+              "weight": 5
+            },
+            {
+              "count": 4,
+              "type": "minecraft:squid",
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#dcdcdc",
+    "minecraft:visual/sky_color": "#e8e8e8",
+    "minecraft:visual/water_fog_color": "#1b5307"
+  },
+  "carvers": [],
+  "downfall": 0.76,
+  "effects": {
+    "dry_foliage_color": "#45db37",
+    "foliage_color": "#6ead0d",
+    "grass_color": "#4d4d4d",
+    "water_color": "#6e6372"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.25
+}
