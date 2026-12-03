@@ -10,8 +10,9 @@ import java.util.Arrays;
  * {@code InfinityChunkGenerator} maps them to block states. That keeps the whole thing runnable (and
  * testable) with plain {@code java}.
  *
- * <p>Everything is a pure function of {@code (seed, style, x, z)}: no mutable state, so it is safe
- * to call from several worldgen threads and neighbouring chunks always line up.
+ * <p>Everything is a pure function of {@code (seed, style, x, z)}, so it is safe to call from several
+ * worldgen threads and neighbouring chunks always line up. (A small per-thread cache of ground heights is
+ * kept for the current chunk purely as an optimisation; it never changes the result.)
  *
  * <h3>Styles</h3>
  * <ol start="0">
@@ -24,13 +25,17 @@ import java.util.Arrays;
  *   <li><b>Spires</b>     - needle peaks rising out of a sea, pierced by natural arches.</li>
  *   <li><b>Mixed sea</b>  - continents and archipelagos; each ocean is water, lava or ice-capped.</li>
  *   <li><b>Cracked</b>    - a tiled plateau split by deep V-shaped, lava-bottomed canyons.</li>
+ *   <li><b>Nether</b>     - a bedrock-roofed cavern with a lava sea, pillars and stalactites (20w14&infin;'s Nether family).</li>
+ *   <li><b>End</b>        - a big central island plus drifting islands over the void, with tall pillars (End family).</li>
+ *   <li><b>Layers</b>     - a superflat-style world of random stacked layers (superflat family).</li>
  * </ol>
- * Land-based styles (0, 6, 7) also grow flora out of random blocks: poles, blob trees, mushrooms,
- * crystals and boulders.
+ * On top of the terrain every style except Shattered and Spires gets lakes of random fluids, flora and
+ * structures built from random blocks (poles, blob trees, mushrooms, crystals, boulders, towers, pyramids,
+ * arches, stone rings); every style except Nether gets giant floating spheres, cubes and rings.
  */
 public final class ChaosTerrain {
 
-    public static final int STYLE_COUNT = 8;
+    public static final int STYLE_COUNT = 11;
     /** Out of 256: how often a dimension uses a chaos style instead of one of the 18 classic ones. */
     public static final int CHAOS_CHANCE_256 = 166; // about 65 %
 
@@ -63,6 +68,9 @@ public final class ChaosTerrain {
     private final double vs;       // vertical amplitude multiplier (per dimension)
     private final int seaLevel;
     private final int lavaLevel;
+    private final int[] layerMat, layerTop;     // Layers family
+    private final boolean layerHills;
+    private final int[][] pillars;              // End family: {x, z, radius, height}
 
     public ChaosTerrain(long seed, int style) {
         this.seed = seed;
@@ -72,6 +80,45 @@ public final class ChaosTerrain {
         this.vs = 0.8 + 0.5 * unit(mix(h));
         this.seaLevel = 52 + (int) (unit(mix(h + 1)) * 26);
         this.lavaLevel = -6 + (int) (unit(mix(h + 2)) * 26);
+
+        // ---- Layers family: a random stack of materials, bottom to top, topping out at y 56..110
+        long lh = mix(h + 3);
+        int n = 4 + (int) (unit(lh) * 7);
+        int[] mats = new int[n], tops = new int[n], thick = new int[n];
+        int others = 0;
+        for (int i = 1; i < n; i++) {
+            thick[i] = 1 + (int) (unit(mix(lh + 17L * (i + 1))) * 12);
+            others += thick[i];
+        }
+        int target = 56 + (int) (unit(mix(lh + 7)) * 54);
+        thick[0] = Math.max(20, target - (MIN_Y + 3) - others);
+        int y = MIN_Y + 3;
+        for (int i = 0; i < n; i++) {
+            long r = mix(lh + 31L * (i + 1));
+            y += thick[i];
+            int pick = (int) (unit(r) * 100);
+            mats[i] = pick < 6 ? WATER : pick < 10 ? GLOW : pick < 28 ? PRIMARY
+                    : pick < 40 ? SUBSURFACE : STRATA_BASE + (int) (unit(mix(r + 1)) * STRATA_COUNT);
+            tops[i] = y;
+        }
+        mats[0] = PRIMARY;                                         // the deep layer is always solid
+        if (unit(mix(lh + 99)) < 0.45) mats[n - 1] = SURFACE;
+        this.layerMat = mats;
+        this.layerTop = tops;
+        this.layerHills = unit(mix(lh + 5)) < 0.4;
+
+        // ---- End family: tall pillars ringed around the central island
+        int pc = 6 + (int) (unit(mix(h + 4)) * 6);
+        int[][] pil = new int[pc][4];
+        for (int i = 0; i < pc; i++) {
+            double ang = (i + 0.35 * unit(mix(h + 40 + i))) / pc * Math.PI * 2;
+            double rad = 34 + 22 * unit(mix(h + 70 + i));
+            pil[i][0] = PAD_X + (int) Math.round(Math.cos(ang) * rad);
+            pil[i][1] = PAD_Z + (int) Math.round(Math.sin(ang) * rad);
+            pil[i][2] = 2 + (int) (unit(mix(h + 100 + i)) * 3);          // radius
+            pil[i][3] = 16 + (int) (unit(mix(h + 130 + i)) * 40);        // height
+        }
+        this.pillars = pil;
     }
 
     public int style() { return style; }
@@ -82,6 +129,23 @@ public final class ChaosTerrain {
     public void column(int x, int z, int[] out) {
         Arrays.fill(out, 0, HEIGHT, AIR);
         int[] top = {-1};
+        Ctx c = ctx(x, z);
+        terrain(x, z, out, top);
+        shade(x, z, out, top[0]);
+        boolean grounded = style != 3 && style != 5;       // shattered islands / spires have no walkable "ground"
+        if (grounded) {
+            lakes(x, z, out, c);
+            flora(x, z, out, c);
+            structures(x, z, out, c);
+        }
+        if (style != 8) skyShapes(x, z, out);
+        if (style == 9) endPillars(x, z, out);
+        bedrock(x, z, out);
+        landingPad(x, z, out);
+    }
+
+    /** The per-style terrain: fills SOLID placeholders (or final materials) and fluids. */
+    private void terrain(int x, int z, int[] out, int[] top) {
         switch (style) {
             case 0 -> patchwork(x, z, out, top);
             case 1 -> warped(x, z, out);
@@ -90,12 +154,11 @@ public final class ChaosTerrain {
             case 4 -> strata(x, z, out);
             case 5 -> spires(x, z, out);
             case 6 -> mixedSea(x, z, out);
-            default -> cracked(x, z, out, top);
+            case 7 -> cracked(x, z, out, top);
+            case 8 -> nether(x, z, out);
+            case 9 -> endIslands(x, z, out);
+            default -> layers(x, z, out);
         }
-        shade(x, z, out, top[0]);
-        if (style == 0 || style == 6 || style == 7) flora(x, z, out);
-        bedrock(x, z, out);
-        landingPad(x, z, out);
     }
 
     /** Y of the highest solid block (ignoring fluids), or MIN_Y if the column is empty. */
@@ -266,15 +329,6 @@ public final class ChaosTerrain {
         top[0] = c < 0.55 ? STRATA_BASE + (int) (c / 0.55 * STRATA_COUNT) : -1;
     }
 
-    private double patchFloraGround(double x, double z) {
-        Vor v = voronoi(x, z, 84 * hs, 100);
-        int k = patchKind(v.c1x, v.c1z);
-        if (k == 3 || k == 5 || k == 6 || k == 4) return Double.NaN;
-        if (v.d2 - v.d1 < 10) return Double.NaN; // not on region borders
-        double h1 = patchHeight(k, v.c1x, v.c1z, x, z);
-        return Math.floor(h1);
-    }
-
     // ---- 1: WARPED ----------------------------------------------------------------------------
     private void warped(int x, int z, int[] out) {
         double wx = x + 70 * fbm2(x * 0.004, z * 0.004, 3, 201);
@@ -373,11 +427,6 @@ public final class ChaosTerrain {
         }
     }
 
-    private double mixedFloraGround(double x, double z) {
-        double h = mixedSeaHeight(x, z);
-        return h > mixedSeaLevel() + 1.5 ? Math.floor(h) : Double.NaN;
-    }
-
     // ---- 7: CRACKED ---------------------------------------------------------------------------
     private double crackWidth(double x, double z) { return 6 + 6 * (vn2(x * 0.01, z * 0.01, 801) * 0.5 + 0.5); }
 
@@ -395,13 +444,6 @@ public final class ChaosTerrain {
         fluid(out, MIN_Y, 16, LAVA);
         double c = rnd(v.c1x, 7, v.c1z, 804);
         top[0] = c < 0.7 ? STRATA_BASE + (int) (c / 0.7 * STRATA_COUNT) : -1;
-    }
-
-    private double crackedFloraGround(double x, double z) {
-        Vor v = voronoi(x, z, 96 * hs, 800);
-        if (v.d2 - v.d1 < crackWidth(x, z) + 4) return Double.NaN;
-        double plateau = 96 + 20 * vs * fbm2(x * 0.012, z * 0.012, 4, 802) + 44 * (rnd(v.c1x, 3, v.c1z, 803) - 0.5);
-        return Math.floor(plateau);
     }
 
     // ================================================================================= shading
@@ -462,7 +504,11 @@ public final class ChaosTerrain {
         int dx = x - PAD_X, dz = z - PAD_Z;
         int d2 = dx * dx + dz * dz;
         if (d2 > PAD_R * PAD_R) return;
-        for (int y = PAD_Y + 1; y <= PAD_Y + 90; y++) out[y - MIN_Y] = AIR;     // headroom for the portal
+        // Clear the shaft above the pad all the way to the build limit (for every style: through the Nether
+        // roof, past floating shapes and islands). That makes the pad the HIGHEST block at spawn, so a
+        // heightmap-based spawn / return portal always lands on it instead of on something overhead.
+        int headTop = MAX_Y;
+        for (int y = PAD_Y + 1; y <= headTop; y++) out[y - MIN_Y] = AIR;          // headroom for the portal
         out[PAD_Y - MIN_Y] = SURFACE;
         for (int y = PAD_Y - 1; y >= PAD_Y - 3; y--) out[y - MIN_Y] = SUBSURFACE;
         for (int y = PAD_Y - 4; y >= PAD_Y - 12; y--) {
@@ -471,34 +517,332 @@ public final class ChaosTerrain {
         }
     }
 
+    // ========================================================================= ground / cache
+
+    /** Per-thread, per-chunk cache of ground heights; purely an optimisation. */
+    private static final class Ctx {
+        ChaosTerrain owner;
+        long chunk = Long.MIN_VALUE;
+        final java.util.HashMap<Long, Integer> ground = new java.util.HashMap<>();
+        final int[] tmp = new int[HEIGHT];
+    }
+
+    private static final ThreadLocal<Ctx> CTX = ThreadLocal.withInitial(Ctx::new);
+    private static final int NO_GROUND = Integer.MIN_VALUE;
+
+    private Ctx ctx(int x, int z) {
+        Ctx c = CTX.get();
+        long key = ((long) Math.floorDiv(x, 16) << 32) ^ (Math.floorDiv(z, 16) & 0xffffffffL);
+        if (c.owner != this || c.chunk != key) {
+            c.owner = this;
+            c.chunk = key;
+            c.ground.clear();
+        }
+        return c;
+    }
+
+    /** Walkable ground at (x, z): the top solid block with no fluid over it, else NO_GROUND. */
+    private int ground(Ctx c, int x, int z) {
+        long k = ((long) x << 32) ^ (z & 0xffffffffL);
+        Integer cached = c.ground.get(k);
+        if (cached != null) return cached;
+        int[] t = c.tmp;
+        Arrays.fill(t, AIR);
+        terrain(x, z, t, new int[]{-1});
+        int g = NO_GROUND;
+        for (int i = HEIGHT - 1; i >= 0; i--) {
+            int m = t[i];
+            if (m == AIR) continue;
+            g = (m == WATER || m == LAVA || m == ICE) ? NO_GROUND : MIN_Y + i;
+            break;
+        }
+        c.ground.put(k, g);
+        return g;
+    }
+
+    /** Highest non-air, non-fluid cell of a finished column, or NO_GROUND. */
+    private static int topSolid(int[] out) {
+        for (int i = HEIGHT - 1; i >= 0; i--) {
+            int m = out[i];
+            if (m != AIR && m != WATER && m != LAVA) return MIN_Y + i;
+        }
+        return NO_GROUND;
+    }
+
+    // =================================================================================== lakes
+
+    private static final int LAKE_CELL = 48;
+
+    /** If a lake covers (x, z): {centerX, centerZ, radius*100, fluidKind, groundY}; else null. */
+    private int[] lakeFor(Ctx c, int x, int z) {
+        long gx = Math.floorDiv(x, LAKE_CELL), gz = Math.floorDiv(z, LAKE_CELL);
+        for (long cz = gz - 1; cz <= gz + 1; cz++) {
+            for (long cx = gx - 1; cx <= gx + 1; cx++) {
+                if (rnd(cx, 70, cz, 970) > 0.26) continue;
+                int lx = (int) (cx * LAKE_CELL + 8 + rnd(cx, 71, cz, 971) * (LAKE_CELL - 16));
+                int lz = (int) (cz * LAKE_CELL + 8 + rnd(cx, 72, cz, 972) * (LAKE_CELL - 16));
+                double r = 5 + 7 * rnd(cx, 73, cz, 973);
+                if (Math.hypot(x - lx, z - lz) > r) continue;
+                if (Math.hypot(lx - PAD_X, lz - PAD_Z) < PAD_R + r + 6) continue;
+                int gy = ground(c, lx, lz);
+                if (gy == NO_GROUND || gy < MIN_Y + 12 || gy > 230) continue;
+                int roll = (int) (rnd(cx, 74, cz, 974) * 100);
+                int kind = roll < 55 ? WATER : roll < 78 ? LAVA : ICE;     // ICE = water with a frozen top
+                return new int[]{lx, lz, (int) (r * 100), kind, gy};
+            }
+        }
+        return null;
+    }
+
+    private void lakes(int x, int z, int[] out, Ctx c) {
+        int[] lake = lakeFor(c, x, z);
+        if (lake == null) return;
+        int ty = topSolid(out);
+        int gy = lake[4];
+        if (ty == NO_GROUND || ty < gy - 3 || ty > gy + 3) return;       // column far from the lake plane
+        double r = lake[2] / 100.0;
+        double d = Math.hypot(x - lake[0], z - lake[1]) / r;
+        int level = gy - 1;
+        int depth = 1 + (int) Math.round(3 * (1 - d * d));
+        int bottom = Math.max(level - depth + 1, MIN_Y + 6);
+        int fluidMat = lake[3] == LAVA ? LAVA : WATER;
+        for (int y = bottom; y <= ty; y++) out[y - MIN_Y] = y <= level ? fluidMat : AIR;
+        if (lake[3] == ICE && level >= MIN_Y && level <= MAX_Y) out[level - MIN_Y] = ICE;
+    }
+
+    // ============================================================================== sky shapes
+
+    private static final int SHAPE_CELL = 112;
+
+    /** Giant floating spheres, cubes and rings of random blocks (20w14&infin;'s "shapes in the sky"). */
+    private void skyShapes(int x, int z, int[] out) {
+        long gx = Math.floorDiv(x, SHAPE_CELL), gz = Math.floorDiv(z, SHAPE_CELL);
+        for (long cz = gz - 1; cz <= gz + 1; cz++) {
+            for (long cx = gx - 1; cx <= gx + 1; cx++) {
+                if (rnd(cx, 80, cz, 980) > 0.20) continue;
+                double px = cx * SHAPE_CELL + 20 + rnd(cx, 81, cz, 981) * (SHAPE_CELL - 40);
+                double pz = cz * SHAPE_CELL + 20 + rnd(cx, 82, cz, 982) * (SHAPE_CELL - 40);
+                int cy = 120 + (int) (rnd(cx, 83, cz, 983) * 110);
+                int kind = (int) (rnd(cx, 84, cz, 984) * 3);
+                int size = 6 + (int) (rnd(cx, 85, cz, 985) * 16);
+                int mat = rnd(cx, 86, cz, 986) < 0.18 ? GLOW
+                        : STRATA_BASE + (int) (rnd(cx, 87, cz, 987) * STRATA_COUNT);
+                double dx = x - px, dz = z - pz;
+                int y0, y1;
+                if (kind == 0) {                                   // sphere
+                    double q = (double) size * size - dx * dx - dz * dz;
+                    if (q < 0) continue;
+                    double dy = Math.sqrt(q);
+                    y0 = (int) Math.ceil(cy - dy);
+                    y1 = (int) Math.floor(cy + dy);
+                } else if (kind == 1) {                            // cube
+                    int half = size * 3 / 4 + 3;
+                    if (Math.abs(dx) > half || Math.abs(dz) > half) continue;
+                    y0 = cy - half;
+                    y1 = cy + half;
+                } else {                                           // ring (torus lying flat)
+                    double big = size + 4, small = 2 + size / 6.0;
+                    double q = Math.hypot(dx, dz) - big;
+                    if (Math.abs(q) > small) continue;
+                    double dy = Math.sqrt(small * small - q * q);
+                    y0 = (int) Math.ceil(cy - dy);
+                    y1 = (int) Math.floor(cy + dy);
+                }
+                for (int y = Math.max(y0, MIN_Y); y <= Math.min(y1, MAX_Y); y++) put(out, y, mat);
+            }
+        }
+    }
+
+    // ============================================================================== structures
+
+    private static final int STRUCT_CELL = 80;
+
+    private double structureChance() { return style == 9 ? 0.12 : style == 8 ? 0.22 : 0.30; }
+
+    /** Towers, pyramids, arches and stone rings of random blocks, standing on the real ground. */
+    private void structures(int x, int z, int[] out, Ctx c) {
+        long gx = Math.floorDiv(x, STRUCT_CELL), gz = Math.floorDiv(z, STRUCT_CELL);
+        for (long cz = gz - 1; cz <= gz + 1; cz++) {
+            for (long cx = gx - 1; cx <= gx + 1; cx++) {
+                if (rnd(cx, 90, cz, 990) > structureChance()) continue;
+                int sx = (int) (cx * STRUCT_CELL + 16 + rnd(cx, 91, cz, 991) * (STRUCT_CELL - 32));
+                int sz = (int) (cz * STRUCT_CELL + 16 + rnd(cx, 92, cz, 992) * (STRUCT_CELL - 32));
+                int dx = x - sx, dz = z - sz;
+                if (Math.abs(dx) > 18 || Math.abs(dz) > 18) continue;
+                if (Math.hypot(sx - PAD_X, sz - PAD_Z) < PAD_R + 24) continue;
+                if (lakeFor(c, sx, sz) != null) continue;
+                int gy = ground(c, sx, sz);
+                if (gy == NO_GROUND || gy < MIN_Y + 12 || gy > 220) continue;
+                buildStructure(cx, cz, gy, dx, dz, x, z, out);
+            }
+        }
+    }
+
+    private void buildStructure(long cx, long cz, int gy, int dx, int dz, int x, int z, int[] out) {
+        int kind = (int) (rnd(cx, 93, cz, 993) * 4);
+        int wall = STRATA_BASE + (int) (rnd(cx, 94, cz, 994) * STRATA_COUNT);
+        int floor = STRATA_BASE + (int) (rnd(cx, 95, cz, 995) * STRATA_COUNT);
+        double r = rnd(cx, 96, cz, 996), r2 = rnd(cx, 97, cz, 997);
+        switch (kind) {
+            case 0 -> {                                            // TOWER (round or square, windows, floors, ruined top)
+                int rad = 3 + (int) (r * 3);
+                int height = 14 + (int) (r2 * 32);
+                boolean round = rnd(cx, 98, cz, 998) < 0.5;
+                double dist = round ? Math.hypot(dx, dz) : Math.max(Math.abs(dx), Math.abs(dz));
+                boolean isWall = round ? dist <= rad + 0.5 && dist > rad - 1.0 : Math.round(dist) == rad;
+                boolean inside = round ? dist <= rad - 1.0 : dist < rad;
+                int hc = height - (int) (rnd(x, 3, z, 999) * 5);
+                if (isWall) {
+                    for (int k = 1; k <= hc; k++) {
+                        boolean window = (k % 6 == 3 || k % 6 == 4) && (dx == 0 || dz == 0);
+                        if (!window) put(out, gy + k, wall);
+                    }
+                } else if (inside) {
+                    for (int k = 8; k <= hc; k += 8) put(out, gy + k, floor);
+                }
+            }
+            case 1 -> {                                            // PYRAMID (stepped)
+                int half = 6 + (int) (r * 9);
+                int m = Math.max(Math.abs(dx), Math.abs(dz));
+                if (m <= half) {
+                    int layers = half - m + 1;
+                    for (int k = 1; k <= layers; k++) put(out, gy + k, k % 2 == 0 ? wall : floor);
+                    if (m == 0) put(out, gy + layers + 1, GLOW);
+                }
+            }
+            case 2 -> {                                            // ARCH
+                boolean alongX = rnd(cx, 98, cz, 998) < 0.5;
+                int u = alongX ? dx : dz, v = alongX ? dz : dx;
+                int span = 8 + 2 * (int) (r * 5);
+                int height = 10 + (int) (r2 * 12);
+                if (Math.abs(v) <= 1) {
+                    int hc = height - (int) (rnd(x, 4, z, 999) * 3);
+                    if (Math.abs(Math.abs(u) - span / 2) <= 1) {
+                        for (int k = 1; k <= hc; k++) put(out, gy + k, wall);
+                    }
+                    if (Math.abs(u) <= span / 2 + 1) {
+                        put(out, gy + height + 1, floor);
+                        put(out, gy + height + 2, wall);
+                    }
+                }
+            }
+            default -> {                                           // HENGE (ring of pillars + altar)
+                int ring = 8 + (int) (r * 7);
+                int count = 8 + (int) (r2 * 5);
+                for (int j = 0; j < count; j++) {
+                    double a = j * Math.PI * 2 / count;
+                    double pxx = Math.cos(a) * ring, pzz = Math.sin(a) * ring;
+                    if (Math.hypot(dx - pxx, dz - pzz) <= 1.2) {
+                        int hp = 5 + (int) (rnd(cx, 100 + j, cz, 1000) * 8);
+                        for (int k = 1; k <= hp; k++) put(out, gy + k, wall);
+                        if (j % 2 == 0) put(out, gy + hp + 1, GLOW);
+                    }
+                }
+                if (Math.hypot(dx, dz) <= 1.5) {
+                    put(out, gy + 1, floor);
+                    put(out, gy + 2, floor);
+                    put(out, gy + 3, GLOW);
+                }
+            }
+        }
+    }
+
+    // ============================================================================ new families
+
+    private int netherCeil(int x, int z) { return 118 + (int) Math.floor(10 * fbm2(x * 0.012, z * 0.012, 3, 1101)); }
+
+    /** NETHER family: a bedrock-roofed cavern with a lava sea, pillars, stalactites and stalagmites. */
+    private void nether(int x, int z, int[] out) {
+        int floor = (int) Math.floor(46 + 26 * vs * fbm2(x * 0.009 * hs, z * 0.009 * hs, 4, 1102));
+        int ceil = netherCeil(x, z);
+        solidTo(out, floor);
+        for (int y = ceil; y <= Math.min(ceil + 12, MAX_Y); y++) out[y - MIN_Y] = SOLID;       // the roof mass
+        for (int y = Math.max(floor + 6, ceil - 34); y < ceil; y++) {                          // stalactites
+            double d = fbm3(x * 0.06, y * 0.09, z * 0.06, 2, 1103) - (ceil - y) / 34.0 * 0.9;
+            if (d > 0.18) out[y - MIN_Y] = SOLID;
+        }
+        for (int y = floor + 1; y <= floor + 26; y++) {                                        // stalagmites
+            double d = fbm3(x * 0.06, y * 0.09, z * 0.06, 2, 1104) - (y - floor) / 26.0 * 0.9;
+            if (d > 0.22) out[y - MIN_Y] = SOLID;
+        }
+        if (vn2(x * 0.032, z * 0.032, 1105) > 0.80) {                                          // floor-to-roof pillars
+            for (int y = floor + 1; y < ceil; y++) out[y - MIN_Y] = SOLID;
+        }
+        fluid(out, MIN_Y, 32 + lavaLevel / 4, LAVA);                                          // lava sea
+        int bed = 2 + (int) (rnd(x, 5, z, 1106) * 3);                                          // ragged bedrock roof
+        for (int y = ceil + 12; y > ceil + 12 - bed && y >= MIN_Y; y--) out[y - MIN_Y] = BEDROCK;
+    }
+
+    private void solidRange(int[] out, int y0, int y1) {
+        for (int y = Math.max(y0, MIN_Y); y <= Math.min(y1, MAX_Y); y++) out[y - MIN_Y] = SOLID;
+    }
+
+    /** END family: a big central island with a domed underside, plus drifting islands over the void. */
+    private void endIslands(int x, int z, int[] out) {
+        double dx = x - PAD_X, dz = z - PAD_Z;
+        double dist = Math.hypot(dx, dz);
+        double r0 = 70 * hs + 18;
+        double edge = r0 * (1 + 0.28 * fbm2(x * 0.02, z * 0.02, 3, 1201));
+        if (dist < edge) {
+            double t = 1 - dist / edge;
+            int thick = (int) (52 * Math.pow(t, 0.55)) + 2;
+            int top = 62 + (int) Math.round(3 * fbm2(x * 0.05, z * 0.05, 2, 1202));
+            solidRange(out, top - thick, top);
+        }
+        double n = fbm2(x * 0.011 * hs + 4.2, z * 0.011 * hs - 9.1, 3, 1203);
+        if (dist > r0 * 1.35 && n > 0.22) {
+            double k = clamp((n - 0.22) / 0.4, 0, 1);
+            int top = 48 + (int) (36 * vn2(x * 0.02, z * 0.02, 1204)) + (int) (8 * vn2(x * 0.2, z * 0.2, 1205));
+            int thick = 4 + (int) (44 * Math.pow(k, 0.7));
+            solidRange(out, top - thick, top);
+        }
+    }
+
+    /** The End's tall pillars, drawn after shading so they keep their own banded blocks. */
+    private void endPillars(int x, int z, int[] out) {
+        for (int i = 0; i < pillars.length; i++) {
+            int[] p = pillars[i];
+            if (Math.hypot(x - p[0], z - p[1]) > p[2] + 0.5) continue;
+            int topY = 62 + p[3];
+            for (int y = 44; y <= topY; y++) {
+                int mat = y >= topY - 1 ? GLOW : STRATA_BASE + Math.floorMod(y / 3 + i, STRATA_COUNT);
+                if (y > 62 || out[y - MIN_Y] == AIR) out[y - MIN_Y] = mat;
+            }
+        }
+    }
+
+    /** LAYERS family: a superflat-style world made of a random stack of materials. */
+    private void layers(int x, int z, int[] out) {
+        int bump = layerHills ? (int) Math.round(5 * fbm2(x * 0.02, z * 0.02, 3, 1301)) : 0;
+        int prev = MIN_Y;
+        for (int i = 0; i < layerMat.length; i++) {
+            int top = layerTop[i] + (i == layerMat.length - 1 ? bump : i == layerMat.length - 2 ? bump / 2 : 0);
+            for (int y = Math.max(prev + 1, MIN_Y); y <= Math.min(top, MAX_Y); y++) out[y - MIN_Y] = layerMat[i];
+            prev = Math.max(prev, top);
+        }
+    }
+
     // =================================================================================== flora
 
     private static final int FLORA_CELL = 7;
 
-    private double floraGround(double x, double z) {
-        return switch (style) {
-            case 0 -> patchFloraGround(x, z);
-            case 6 -> mixedFloraGround(x, z);
-            default -> crackedFloraGround(x, z);
-        };
-    }
+    private double floraDensity() { return style == 9 ? 0.10 : style == 8 ? 0.18 : style == 10 ? 0.28 : 0.34; }
 
     private int floraMat(int variant) { return FLORA_BASE + Math.floorMod(variant, FLORA_COUNT); }
 
-    private void flora(int x, int z, int[] out) {
+    private void flora(int x, int z, int[] out, Ctx c) {
         long gx = Math.floorDiv(x, FLORA_CELL), gz = Math.floorDiv(z, FLORA_CELL);
         for (long cz = gz - 1; cz <= gz + 1; cz++) {
             for (long cx = gx - 1; cx <= gx + 1; cx++) {
-                if (rnd(cx, 50, cz, 950) > 0.34) continue;
+                if (rnd(cx, 50, cz, 950) > floraDensity()) continue;
                 int fx = (int) (cx * FLORA_CELL + (int) (rnd(cx, 51, cz, 951) * FLORA_CELL));
                 int fz = (int) (cz * FLORA_CELL + (int) (rnd(cx, 52, cz, 952) * FLORA_CELL));
                 int dx = x - fx, dz = z - fz;
                 if (Math.abs(dx) > 4 || Math.abs(dz) > 4) continue;
                 if (Math.hypot(fx - PAD_X, fz - PAD_Z) < PAD_R + 4) continue;
-                double g = floraGround(fx, fz);
-                if (Double.isNaN(g)) continue;
-                int gy = (int) g;
-                if (gy < 50 || gy > 200) continue;
+                if (lakeFor(c, fx, fz) != null) continue;
+                int gy = ground(c, fx, fz);
+                if (gy == NO_GROUND || gy < MIN_Y + 12 || gy > 230) continue;
                 growFlora(cx, cz, gy, dx, dz, out);
             }
         }

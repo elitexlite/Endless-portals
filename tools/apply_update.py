@@ -440,6 +440,30 @@ def readme_link(d):
 
 run_file(ROOT / "README.md", readme_link, already=lambda t: "WORLD_GENERATION.md" in t, soft=True)
 
+
+# ------------------------------------------------------- 3d. portal hues (32) and dimension physics
+def portal_hues(d):
+    sub1(d, "COLOR property range", r'IntegerProperty\.create\("color", 0, 8\)',
+         'IntegerProperty.create("color", 0, 31)')
+    sub1(d, "NUM_COLORS", r"private static final int NUM_COLORS = 9;", "private static final int NUM_COLORS = 32;")
+    d.text = d.text.replace("Deterministic color index (0\u20138)", "Deterministic color index (0\u201331)")
+
+
+run_file(pick(JAVA / "block/EndlessPortalBlock.java", JAVA / "block/InfinityPortalBlock.java"), portal_hues,
+         already=lambda t: '"color", 0, 31' in t)
+
+
+def physics_hook(d):
+    lit1(d, "import InfinityDimensionManager", "import com.jrock.infinity.dimension.InfinityDimensionManager;\n",
+         "import com.jrock.infinity.dimension.DimensionPhysics;\nimport com.jrock.infinity.dimension.InfinityDimensionManager;\n")
+    sub1(d, "PortalBreakHandler.register()", r"(        PortalBreakHandler\.register\(\);\n)",
+         r"\1\n        // Per-dimension gravity and jump strength (see DimensionProfile).\n"
+         r"        DimensionPhysics.register();\n")
+
+
+run_file(pick(JAVA / "EndlessPortals.java", JAVA / "InfinityDimensions.java"), physics_hook,
+         already=lambda t: "DimensionPhysics" in t)
+
 # ------------------------------------------------------------------------ 4. Endless Portal rename
 SKIP_DIRS = {".git", ".gradle", "build", "run", ".github", "tools"}
 TEXT_EXT = {".java", ".json", ".mcmeta"}
@@ -521,6 +545,23 @@ if RENAME_IDS:
                 else:
                     old.rename(new)
 
+# the 9 named portal textures are replaced by 32 hue textures; drop them once the new ones are present
+OLD_PORTAL_COLORS = ["arcane_pink", "crimson", "gold", "infernal_orange", "silver", "soul_blue",
+                     "toxic_green", "void_black", "void_teal"]
+dropped = []
+for ns in ("endless_portals", "infinity_dimensions"):
+    tex = RES / "assets" / ns / "textures" / "block"
+    if not any((tex / f"{pre}_hue_00.png").exists() for pre in ("endless_portal", "infinity_portal")):
+        continue                                    # new textures not there: keep the old ones the models use
+    for pre in ("endless_portal", "infinity_portal"):
+        for name in OLD_PORTAL_COLORS:
+            for ext in (".png", ".png.mcmeta"):
+                f = tex / f"{pre}_{name}{ext}"
+                if f.exists():
+                    dropped.append(rel(f))
+                    if not args.dry_run:
+                        f.unlink()
+
 # ----------------------------------------------------------------------------------------- report
 w = max([len(x[0]) for x in ok + skipped + failed] + [10])
 print()
@@ -533,6 +574,8 @@ for a, b in renamed:
     print(f"  renamed  {a}  ->  {b}")
 for a, b in moved_dirs:
     print(f"  moved    {a}/  ->  {b}/")
+if dropped:
+    print(f"  removed  {len(dropped)} obsolete portal texture files (replaced by the 32 hue textures)")
 for label, msg in failed:
     print(f"  FAILED   {label:<{w}}  {msg}")
 print(f"\n{len(ok)} updated, {len(skipped)} unchanged, {len(renamed)} renamed, {len(failed)} failed"

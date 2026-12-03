@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.1,
+  "ambient_light": 0.05,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -22,12 +22,14 @@
       }
     },
     "minecraft:gameplay/bed_rule": {
-      "can_set_spawn": "never",
-      "can_sleep": "never",
-      "destroy_on_use": true
+      "can_set_spawn": "always",
+      "can_sleep": "when_dark",
+      "error_message": {
+        "translate": "block.minecraft.bed.no_sleep"
+      }
     },
-    "minecraft:gameplay/nether_portal_spawns_piglin": false,
-    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:gameplay/respawn_anchor_works": true,
     "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
@@ -37,14 +39,16 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#041207",
-    "minecraft:visual/cloud_color": "#ffd0caff",
-    "minecraft:visual/cloud_height": 284.06,
-    "minecraft:visual/fog_color": "#9c98b6",
-    "minecraft:visual/sky_color": "#6258f0"
+    "minecraft:visual/ambient_light_color": "#13624c",
+    "minecraft:visual/cloud_color": "#ffffc5f1",
+    "minecraft:visual/cloud_height": 131.04,
+    "minecraft:visual/fog_color": "#d2b8cb",
+    "minecraft:visual/moon_phase": "waning_gibbous",
+    "minecraft:visual/sky_color": "#c42b99",
+    "minecraft:visual/sky_light_color": "#14ddca"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:cycle_08",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -53,11 +57,9 @@
   "infiniburn": "#minecraft:infiniburn_overworld",
   "logical_height": 384,
   "min_y": -64,
-  "monster_spawn_block_light_limit": 15,
-  "monster_spawn_light_level": {
-    "max_inclusive": 7,
-    "min_inclusive": 0,
-    "type": "minecraft:uniform"
-  },
-  "timelines": "#minecraft:in_overworld"
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 15,
+  "timelines": [
+    "endless_portals:cycle_08"
+  ]
 }

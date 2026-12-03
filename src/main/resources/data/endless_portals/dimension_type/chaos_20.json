@@ -26,7 +26,7 @@
       "can_sleep": "never",
       "destroy_on_use": true
     },
-    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:gameplay/nether_portal_spawns_piglin": false,
     "minecraft:gameplay/respawn_anchor_works": false,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
@@ -36,16 +36,17 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#2d3434",
-    "minecraft:visual/cloud_color": "#ffa3ff80",
-    "minecraft:visual/cloud_height": 100.72,
-    "minecraft:visual/fog_color": "#78ca58",
-    "minecraft:visual/fog_end_distance": 48.0,
-    "minecraft:visual/fog_start_distance": 7.0,
-    "minecraft:visual/sky_color": "#85fe4d"
+    "minecraft:gameplay/water_evaporates": true,
+    "minecraft:visual/ambient_light_color": "#141411",
+    "minecraft:visual/cloud_color": "#99d6ffe3",
+    "minecraft:visual/cloud_height": 184.89,
+    "minecraft:visual/fog_color": "#9ce5b2",
+    "minecraft:visual/moon_phase": "waxing_crescent",
+    "minecraft:visual/sky_color": "#73c4a3",
+    "minecraft:visual/star_brightness": 0.5
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:frozen_00",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -55,10 +56,8 @@
   "logical_height": 384,
   "min_y": -64,
   "monster_spawn_block_light_limit": 0,
-  "monster_spawn_light_level": {
-    "max_inclusive": 7,
-    "min_inclusive": 0,
-    "type": "minecraft:uniform"
-  },
-  "timelines": "#minecraft:in_overworld"
+  "monster_spawn_light_level": 15,
+  "timelines": [
+    "endless_portals:frozen_00"
+  ]
 }

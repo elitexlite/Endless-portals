@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.05,
+  "ambient_light": 0.25,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -28,8 +28,8 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:gameplay/nether_portal_spawns_piglin": false,
-    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:gameplay/respawn_anchor_works": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -38,14 +38,15 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#41443a",
-    "minecraft:visual/cloud_color": "#ff92fff0",
-    "minecraft:visual/cloud_height": 250.23,
-    "minecraft:visual/fog_color": "#8efbec",
-    "minecraft:visual/sky_color": "#9aeef6"
+    "minecraft:visual/ambient_light_color": "#513d4c",
+    "minecraft:visual/cloud_color": "#99e9ceff",
+    "minecraft:visual/cloud_height": 286.37,
+    "minecraft:visual/fog_color": "#b669f5",
+    "minecraft:visual/moon_phase": "waxing_gibbous",
+    "minecraft:visual/sky_color": "#5520c1"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:frozen_02",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -54,7 +55,9 @@
   "infiniburn": "#minecraft:infiniburn_overworld",
   "logical_height": 384,
   "min_y": -64,
-  "monster_spawn_block_light_limit": 0,
-  "monster_spawn_light_level": 15,
-  "timelines": "#minecraft:in_overworld"
+  "monster_spawn_block_light_limit": 15,
+  "monster_spawn_light_level": 7,
+  "timelines": [
+    "endless_portals:frozen_02"
+  ]
 }

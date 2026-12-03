@@ -2,6 +2,7 @@ package com.jrock.infinity;
 
 import com.jrock.infinity.block.ModBlocks;
 import com.jrock.infinity.block.PortalBreakHandler;
+import com.jrock.infinity.dimension.DimensionPhysics;
 import com.jrock.infinity.dimension.InfinityDimensionManager;
 import com.jrock.infinity.item.ModItems;
 import com.jrock.infinity.worldgen.InfinityBiomeSource;
@@ -25,6 +26,9 @@ public class EndlessPortals implements ModInitializer {
 
         // Breaking any Endless Portal block (or its frame) removes the whole portal at once.
         PortalBreakHandler.register();
+
+        // Per-dimension gravity and jump strength (see DimensionProfile).
+        DimensionPhysics.register();
 
         InfinityBiomeSource.register();
         InfinityChunkGenerator.register();

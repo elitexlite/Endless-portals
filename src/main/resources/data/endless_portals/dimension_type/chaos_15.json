@@ -23,14 +23,12 @@
     },
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
-      "can_sleep": "when_dark",
-      "error_message": {
-        "translate": "block.minecraft.bed.no_sleep"
-      }
+      "can_sleep": "never",
+      "destroy_on_use": true
     },
+    "minecraft:gameplay/fast_lava": true,
     "minecraft:gameplay/nether_portal_spawns_piglin": true,
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -39,14 +37,16 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#26240e",
-    "minecraft:visual/cloud_color": "#99dcfffb",
-    "minecraft:visual/cloud_height": 375.82,
-    "minecraft:visual/fog_color": "#5fbbb0",
-    "minecraft:visual/sky_color": "#34fef5"
+    "minecraft:visual/ambient_light_color": "#2a1335",
+    "minecraft:visual/cloud_color": "#ccffedaf",
+    "minecraft:visual/cloud_height": 327.5,
+    "minecraft:visual/fog_color": "#bdb7a3",
+    "minecraft:visual/moon_phase": "waxing_crescent",
+    "minecraft:visual/sky_color": "#d3cc60",
+    "minecraft:visual/sky_light_color": "#967cf0"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:cycle_08",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -61,5 +61,7 @@
     "min_inclusive": 0,
     "type": "minecraft:uniform"
   },
-  "timelines": "#minecraft:in_overworld"
+  "timelines": [
+    "endless_portals:cycle_08"
+  ]
 }

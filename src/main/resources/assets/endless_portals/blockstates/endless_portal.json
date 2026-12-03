@@ -1,22 +1,196 @@
 {
   "variants": {
-    "axis=x,color=0": { "model": "endless_portals:block/endless_portal_x_0" },
-    "axis=x,color=1": { "model": "endless_portals:block/endless_portal_x_1" },
-    "axis=x,color=2": { "model": "endless_portals:block/endless_portal_x_2" },
-    "axis=x,color=3": { "model": "endless_portals:block/endless_portal_x_3" },
-    "axis=x,color=4": { "model": "endless_portals:block/endless_portal_x_4" },
-    "axis=x,color=5": { "model": "endless_portals:block/endless_portal_x_5" },
-    "axis=x,color=6": { "model": "endless_portals:block/endless_portal_x_6" },
-    "axis=x,color=7": { "model": "endless_portals:block/endless_portal_x_7" },
-    "axis=x,color=8": { "model": "endless_portals:block/endless_portal_x_8" },
-    "axis=z,color=0": { "model": "endless_portals:block/endless_portal_z_0" },
-    "axis=z,color=1": { "model": "endless_portals:block/endless_portal_z_1" },
-    "axis=z,color=2": { "model": "endless_portals:block/endless_portal_z_2" },
-    "axis=z,color=3": { "model": "endless_portals:block/endless_portal_z_3" },
-    "axis=z,color=4": { "model": "endless_portals:block/endless_portal_z_4" },
-    "axis=z,color=5": { "model": "endless_portals:block/endless_portal_z_5" },
-    "axis=z,color=6": { "model": "endless_portals:block/endless_portal_z_6" },
-    "axis=z,color=7": { "model": "endless_portals:block/endless_portal_z_7" },
-    "axis=z,color=8": { "model": "endless_portals:block/endless_portal_z_8" }
+    "axis=x,color=0": {
+      "model": "endless_portals:block/endless_portal_x_0"
+    },
+    "axis=x,color=1": {
+      "model": "endless_portals:block/endless_portal_x_1"
+    },
+    "axis=x,color=2": {
+      "model": "endless_portals:block/endless_portal_x_2"
+    },
+    "axis=x,color=3": {
+      "model": "endless_portals:block/endless_portal_x_3"
+    },
+    "axis=x,color=4": {
+      "model": "endless_portals:block/endless_portal_x_4"
+    },
+    "axis=x,color=5": {
+      "model": "endless_portals:block/endless_portal_x_5"
+    },
+    "axis=x,color=6": {
+      "model": "endless_portals:block/endless_portal_x_6"
+    },
+    "axis=x,color=7": {
+      "model": "endless_portals:block/endless_portal_x_7"
+    },
+    "axis=x,color=8": {
+      "model": "endless_portals:block/endless_portal_x_8"
+    },
+    "axis=x,color=9": {
+      "model": "endless_portals:block/endless_portal_x_9"
+    },
+    "axis=x,color=10": {
+      "model": "endless_portals:block/endless_portal_x_10"
+    },
+    "axis=x,color=11": {
+      "model": "endless_portals:block/endless_portal_x_11"
+    },
+    "axis=x,color=12": {
+      "model": "endless_portals:block/endless_portal_x_12"
+    },
+    "axis=x,color=13": {
+      "model": "endless_portals:block/endless_portal_x_13"
+    },
+    "axis=x,color=14": {
+      "model": "endless_portals:block/endless_portal_x_14"
+    },
+    "axis=x,color=15": {
+      "model": "endless_portals:block/endless_portal_x_15"
+    },
+    "axis=x,color=16": {
+      "model": "endless_portals:block/endless_portal_x_16"
+    },
+    "axis=x,color=17": {
+      "model": "endless_portals:block/endless_portal_x_17"
+    },
+    "axis=x,color=18": {
+      "model": "endless_portals:block/endless_portal_x_18"
+    },
+    "axis=x,color=19": {
+      "model": "endless_portals:block/endless_portal_x_19"
+    },
+    "axis=x,color=20": {
+      "model": "endless_portals:block/endless_portal_x_20"
+    },
+    "axis=x,color=21": {
+      "model": "endless_portals:block/endless_portal_x_21"
+    },
+    "axis=x,color=22": {
+      "model": "endless_portals:block/endless_portal_x_22"
+    },
+    "axis=x,color=23": {
+      "model": "endless_portals:block/endless_portal_x_23"
+    },
+    "axis=x,color=24": {
+      "model": "endless_portals:block/endless_portal_x_24"
+    },
+    "axis=x,color=25": {
+      "model": "endless_portals:block/endless_portal_x_25"
+    },
+    "axis=x,color=26": {
+      "model": "endless_portals:block/endless_portal_x_26"
+    },
+    "axis=x,color=27": {
+      "model": "endless_portals:block/endless_portal_x_27"
+    },
+    "axis=x,color=28": {
+      "model": "endless_portals:block/endless_portal_x_28"
+    },
+    "axis=x,color=29": {
+      "model": "endless_portals:block/endless_portal_x_29"
+    },
+    "axis=x,color=30": {
+      "model": "endless_portals:block/endless_portal_x_30"
+    },
+    "axis=x,color=31": {
+      "model": "endless_portals:block/endless_portal_x_31"
+    },
+    "axis=z,color=0": {
+      "model": "endless_portals:block/endless_portal_z_0"
+    },
+    "axis=z,color=1": {
+      "model": "endless_portals:block/endless_portal_z_1"
+    },
+    "axis=z,color=2": {
+      "model": "endless_portals:block/endless_portal_z_2"
+    },
+    "axis=z,color=3": {
+      "model": "endless_portals:block/endless_portal_z_3"
+    },
+    "axis=z,color=4": {
+      "model": "endless_portals:block/endless_portal_z_4"
+    },
+    "axis=z,color=5": {
+      "model": "endless_portals:block/endless_portal_z_5"
+    },
+    "axis=z,color=6": {
+      "model": "endless_portals:block/endless_portal_z_6"
+    },
+    "axis=z,color=7": {
+      "model": "endless_portals:block/endless_portal_z_7"
+    },
+    "axis=z,color=8": {
+      "model": "endless_portals:block/endless_portal_z_8"
+    },
+    "axis=z,color=9": {
+      "model": "endless_portals:block/endless_portal_z_9"
+    },
+    "axis=z,color=10": {
+      "model": "endless_portals:block/endless_portal_z_10"
+    },
+    "axis=z,color=11": {
+      "model": "endless_portals:block/endless_portal_z_11"
+    },
+    "axis=z,color=12": {
+      "model": "endless_portals:block/endless_portal_z_12"
+    },
+    "axis=z,color=13": {
+      "model": "endless_portals:block/endless_portal_z_13"
+    },
+    "axis=z,color=14": {
+      "model": "endless_portals:block/endless_portal_z_14"
+    },
+    "axis=z,color=15": {
+      "model": "endless_portals:block/endless_portal_z_15"
+    },
+    "axis=z,color=16": {
+      "model": "endless_portals:block/endless_portal_z_16"
+    },
+    "axis=z,color=17": {
+      "model": "endless_portals:block/endless_portal_z_17"
+    },
+    "axis=z,color=18": {
+      "model": "endless_portals:block/endless_portal_z_18"
+    },
+    "axis=z,color=19": {
+      "model": "endless_portals:block/endless_portal_z_19"
+    },
+    "axis=z,color=20": {
+      "model": "endless_portals:block/endless_portal_z_20"
+    },
+    "axis=z,color=21": {
+      "model": "endless_portals:block/endless_portal_z_21"
+    },
+    "axis=z,color=22": {
+      "model": "endless_portals:block/endless_portal_z_22"
+    },
+    "axis=z,color=23": {
+      "model": "endless_portals:block/endless_portal_z_23"
+    },
+    "axis=z,color=24": {
+      "model": "endless_portals:block/endless_portal_z_24"
+    },
+    "axis=z,color=25": {
+      "model": "endless_portals:block/endless_portal_z_25"
+    },
+    "axis=z,color=26": {
+      "model": "endless_portals:block/endless_portal_z_26"
+    },
+    "axis=z,color=27": {
+      "model": "endless_portals:block/endless_portal_z_27"
+    },
+    "axis=z,color=28": {
+      "model": "endless_portals:block/endless_portal_z_28"
+    },
+    "axis=z,color=29": {
+      "model": "endless_portals:block/endless_portal_z_29"
+    },
+    "axis=z,color=30": {
+      "model": "endless_portals:block/endless_portal_z_30"
+    },
+    "axis=z,color=31": {
+      "model": "endless_portals:block/endless_portal_z_31"
+    }
   }
 }

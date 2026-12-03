@@ -33,7 +33,7 @@
     "minecraft:visual/ambient_light_color": "#211323",
     "minecraft:visual/fog_color": "#48263a",
     "minecraft:visual/sky_color": "#000000",
-    "minecraft:visual/sky_light_color": "#2cc66c",
+    "minecraft:visual/sky_light_color": "#06d55c",
     "minecraft:visual/sky_light_factor": 0.25
   },
   "coordinate_scale": 1.0,

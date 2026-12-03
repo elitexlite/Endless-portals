@@ -13,11 +13,11 @@ from PIL import Image
 
 FRAMES = 32
 SIZE = 16
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
-                        "src/main/resources/assets/infinity_dimensions/textures/block"))
-# Before tools/apply_update.py has run the portal textures are called infinity_portal_*;
-# afterwards they are endless_portal_*. Write whichever naming the repo currently uses.
-PREFIX = "endless_portal" if os.path.exists(os.path.join(ROOT, "endless_portal_crimson.png")) else "infinity_portal"
+ASSETS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                         "src/main/resources/assets/endless_portals"))
+ROOT = os.path.join(ASSETS, "textures", "block")
+PREFIX = "endless_portal"
+NS = "endless_portals"
 os.makedirs(ROOT, exist_ok=True)
 
 TAU = 2 * math.pi
@@ -38,17 +38,8 @@ def write_mcmeta(png_name, frametime, interpolate=True):
 # Same 9 file names the existing models already point at, so no model/blockstate edits.
 # Index i = colour index from InfinityPortalBlock.colorIndexForId(); each one is the SAME
 # rainbow swirl, shifted in hue by i/9 so different destinations are still tell-apart-able.
-PORTAL_FILES = [PREFIX + "_" + n for n in (
-    "arcane_pink",      # color 0
-    "crimson",          # 1
-    "gold",             # 2
-    "infernal_orange",  # 3
-    "silver",           # 4
-    "soul_blue",        # 5
-    "toxic_green",      # 6
-    "void_black",       # 7
-    "void_teal",        # 8
-)]
+HUES = 32                                   # color property 0..31 (EndlessPortalBlock.COLOR)
+PORTAL_FILES = [f"{PREFIX}_hue_{i:02d}" for i in range(HUES)]
 
 
 def portal_strip(hue_offset):
@@ -71,7 +62,9 @@ def portal_strip(hue_offset):
 
                 # smooth diagonal rainbow bands (u+w is integer-periodic -> tiles), gently
                 # warped by the plasma so it reads as a swirl instead of noise.
-                hue = hue_offset + t + 1.0 * (u + w) + 0.10 * v
+                # a dominant hue per destination (hue_offset), shimmering through its neighbours (+-0.17 of the
+                # wheel). sin() of an integer-periodic argument tiles seamlessly in space and loops in time.
+                hue = hue_offset + 0.17 * math.sin(TAU * (u + w + t)) + 0.05 * v
                 sat = 0.78 + 0.17 * (1 - p)
                 val = 0.62 + 0.38 * p
                 r, g, b = hsv(hue, sat, val)
@@ -91,8 +84,26 @@ def portal_strip(hue_offset):
 
 
 for i, name in enumerate(PORTAL_FILES):
-    portal_strip(i / 9.0).save(os.path.join(ROOT, name + ".png"))
+    portal_strip(i / float(HUES)).save(os.path.join(ROOT, name + ".png"))
     write_mcmeta(name + ".png", frametime=2)
+
+# ---- models (one per axis and hue) and the blockstate that picks them by (axis, color)
+models_dir = os.path.join(ASSETS, "models", "block")
+states_dir = os.path.join(ASSETS, "blockstates")
+os.makedirs(models_dir, exist_ok=True)
+os.makedirs(states_dir, exist_ok=True)
+variants = {}
+for axis in ("x", "z"):
+    for i in range(HUES):
+        model = f"{PREFIX}_{axis}_{i}"
+        with open(os.path.join(models_dir, model + ".json"), "w") as f:
+            json.dump({"parent": f"{NS}:block/{PREFIX}_{axis}",
+                       "textures": {"portal": f"{NS}:block/{PORTAL_FILES[i]}"}}, f, indent=2)
+            f.write("\n")
+        variants[f"axis={axis},color={i}"] = {"model": f"{NS}:block/{model}"}
+with open(os.path.join(states_dir, PREFIX + ".json"), "w") as f:
+    json.dump({"variants": variants}, f, indent=2)
+    f.write("\n")
 
 # --------------------------------------------------------------------------- bookshelf
 # Vanilla-bookshelf layout: plank rails at rows 0-1, 7-8, 14-15; two rows of book spines.

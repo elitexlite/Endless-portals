@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.0,
+  "ambient_light": 0.1,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -22,14 +22,16 @@
       }
     },
     "minecraft:gameplay/bed_rule": {
-      "can_set_spawn": "never",
+      "can_set_spawn": "always",
       "can_sleep": "when_dark",
       "error_message": {
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
+    "minecraft:gameplay/fast_lava": true,
     "minecraft:gameplay/nether_portal_spawns_piglin": false,
-    "minecraft:gameplay/respawn_anchor_works": true,
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -38,16 +40,16 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#4a2757",
-    "minecraft:visual/cloud_color": "#99bfffba",
-    "minecraft:visual/cloud_height": 318.29,
-    "minecraft:visual/fog_color": "#83cf7d",
-    "minecraft:visual/fog_end_distance": 50.0,
-    "minecraft:visual/fog_start_distance": 6.0,
-    "minecraft:visual/sky_color": "#4eb862"
+    "minecraft:visual/ambient_light_color": "#1a272d",
+    "minecraft:visual/cloud_color": "#ffffb1d1",
+    "minecraft:visual/cloud_height": 265.55,
+    "minecraft:visual/fog_color": "#fcb3d1",
+    "minecraft:visual/moon_phase": "waxing_gibbous",
+    "minecraft:visual/sky_color": "#b97a95",
+    "minecraft:visual/sky_light_color": "#42aec4"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:frozen_00",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -57,6 +59,12 @@
   "logical_height": 384,
   "min_y": -64,
   "monster_spawn_block_light_limit": 0,
-  "monster_spawn_light_level": 15,
-  "timelines": "#minecraft:in_overworld"
+  "monster_spawn_light_level": {
+    "max_inclusive": 7,
+    "min_inclusive": 0,
+    "type": "minecraft:uniform"
+  },
+  "timelines": [
+    "endless_portals:frozen_00"
+  ]
 }

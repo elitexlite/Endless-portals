@@ -23,14 +23,11 @@
     },
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
-      "can_sleep": "when_dark",
-      "error_message": {
-        "translate": "block.minecraft.bed.no_sleep"
-      }
+      "can_sleep": "never",
+      "destroy_on_use": true
     },
-    "minecraft:gameplay/fast_lava": true,
-    "minecraft:gameplay/nether_portal_spawns_piglin": false,
-    "minecraft:gameplay/respawn_anchor_works": true,
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:gameplay/respawn_anchor_works": false,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -39,17 +36,15 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:gameplay/water_evaporates": true,
-    "minecraft:visual/ambient_light_color": "#43432a",
-    "minecraft:visual/cloud_color": "#99ff89a1",
-    "minecraft:visual/cloud_height": 321.55,
-    "minecraft:visual/fog_color": "#b34d63",
-    "minecraft:visual/fog_end_distance": 59.0,
-    "minecraft:visual/fog_start_distance": 10.0,
-    "minecraft:visual/sky_color": "#f73933"
+    "minecraft:visual/ambient_light_color": "#484b31",
+    "minecraft:visual/cloud_color": "#ccff9ac3",
+    "minecraft:visual/cloud_height": 189.44,
+    "minecraft:visual/fog_color": "#b6a4ab",
+    "minecraft:visual/moon_phase": "third_quarter",
+    "minecraft:visual/sky_color": "#cb7892"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:cycle_12",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -58,11 +53,9 @@
   "infiniburn": "#minecraft:infiniburn_overworld",
   "logical_height": 384,
   "min_y": -64,
-  "monster_spawn_block_light_limit": 0,
-  "monster_spawn_light_level": {
-    "max_inclusive": 7,
-    "min_inclusive": 0,
-    "type": "minecraft:uniform"
-  },
-  "timelines": "#minecraft:in_overworld"
+  "monster_spawn_block_light_limit": 15,
+  "monster_spawn_light_level": 15,
+  "timelines": [
+    "endless_portals:cycle_12"
+  ]
 }

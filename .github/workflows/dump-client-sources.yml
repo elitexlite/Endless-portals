@@ -1,0 +1,49 @@
+name: Dump client sources
+
+# Manual helper. Decompiles Minecraft with Loom and uploads the handful of client classes that the
+# sky, sun/moon and sound features would have to hook into (SkyRenderer, SoundEngine, ...), so they can be
+# read as plain text. Rendering code changes between Minecraft versions, so hooks must be written
+# against these real files, not guessed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Decompile Minecraft
+        run: |
+          chmod +x gradlew
+          ./gradlew genSources --no-daemon --stacktrace
+
+      - name: Extract the interesting classes
+        run: |
+          JAR=$(find "$HOME/.gradle" "$HOME/.cache" -name '*sources*.jar' 2>/dev/null | grep -i minecraft | grep -vi fabric-api | head -n1)
+          echo "sources jar: $JAR"
+          [ -n "$JAR" ] || { echo "::error::no Minecraft sources jar found"; exit 1; }
+          mkdir -p dump
+          unzip -qo "$JAR" -d all
+          find all -type f \( -name '*Sky*.java' -o -name 'SoundEngine*.java' -o -name 'SoundManager.java' \
+               -o -name 'ChannelAccess*.java' -o -name 'LevelRenderer.java' -o -name 'LevelExtractor.java' \
+               -o -name 'EndFlash*.java' -o -name 'ClientLevel.java' -o -name 'SoundInstance.java' \
+               -o -name 'AbstractSoundInstance.java' -o -name 'EnvironmentAttribute*.java' \) -exec cp --parents {} dump/ \;
+          find dump -type f | sort
+          tar czf client-sources.tar.gz dump
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vanilla-client-sources
+          path: client-sources.tar.gz
+          if-no-files-found: error

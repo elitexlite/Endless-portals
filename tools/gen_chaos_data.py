@@ -6,6 +6,14 @@ sounds, music and mob spawns, End / Nether style skies, exploding beds, odd ligh
 
     data/endless_portals/worldgen/biome/chaos_000 .. chaos_127.json   (128 biomes)
     data/endless_portals/dimension_type/chaos_00  .. chaos_47.json    (48 dimension types)
+    data/endless_portals/world_clock/cycle_NN, frozen_NN.json         (21 clocks, each just {})
+    data/endless_portals/timeline/cycle_NN, frozen_NN.json            (21 day timelines)
+
+The timelines give Overworld-style dimensions a random day length (from a 5 second cycle to 80 minutes),
+sometimes with the sun running backwards or brighter stars, or freeze the sky at morning / noon /
+dusk / midnight / pre-dawn. They are scaled or flattened copies of the real vanilla 26.3 day timeline
+(tools/data/vanilla_day_timeline_26_3.json). Each has its OWN clock and no time markers, so nothing can
+collide with the vanilla clocks or markers.
 
     python3 tools/gen_chaos_data.py           # (re)write the files
     python3 tools/gen_chaos_data.py --check   # validate + make sure the files on disk are up to date
@@ -37,6 +45,20 @@ OVERWORLD_TYPES, END_TYPES, NETHER_TYPES = 24, 12, 12
 DIM_TYPE_COUNT = OVERWORLD_TYPES + END_TYPES + NETHER_TYPES   # 48 - keep in sync with ChaosTerrain
 
 REG = json.load(open(HERE / "data" / "registry_ids_26_3.json"))
+DAY = json.load(open(HERE / "data" / "vanilla_day_timeline_26_3.json"))
+
+# (period_ticks, sun runs backwards, star brightness multiplier): cycle_00 .. cycle_15
+CYCLES = [
+    (24000, False, 1.0),                                                    # vanilla length
+    (100, False, 1.0), (240, False, 1.0), (600, False, 1.0), (1200, False, 1.0),   # 5 s .. 1 min days
+    (2400, False, 1.0), (6000, False, 1.0), (12000, False, 1.0),            # 2 .. 10 min
+    (48000, False, 1.0), (96000, False, 1.0),                               # 40 / 80 min
+    (24000, True, 1.0), (2400, True, 1.0), (600, True, 1.0), (12000, True, 1.0),   # the sun runs backwards
+    (24000, False, 2.0), (6000, False, 2.0),                                # brighter stars
+]
+FROZEN = [1000, 6000, 12500, 18000, 23000]   # morning, noon, dusk, midnight, pre-dawn: frozen_00 .. frozen_04
+MOON_PHASES = ["full_moon", "waning_gibbous", "third_quarter", "waning_crescent",
+               "new_moon", "waxing_crescent", "first_quarter", "waxing_gibbous"]
 SOUNDS, PARTICLES, ENTITIES = set(REG["sound_event"]), set(REG["particle_type"]), set(REG["entity_type"])
 ATTRS = set(REG["environment_attribute"])
 WARNINGS = []
@@ -229,6 +251,59 @@ def biome(i):
     }
 
 
+
+# ---------------------------------------------------------------------------------- timelines
+ANGLE_TRACKS = ("minecraft:visual/sun_angle", "minecraft:visual/moon_angle", "minecraft:visual/star_angle")
+
+
+def timeline_cycle(index):
+    period, flip, star_scale = CYCLES[index]
+    f = period / 24000.0
+    tracks = {}
+    for name, track in DAY["tracks"].items():
+        t = json.loads(json.dumps(track))
+        kfs = t["keyframes"]
+        for k in kfs:
+            k["ticks"] = max(0, min(period - 1, int(round(k["ticks"] * f))))
+        if name in ANGLE_TRACKS:
+            if flip:                                   # swap the two values: the sun now moves the other way
+                kfs[0]["value"], kfs[1]["value"] = kfs[1]["value"], kfs[0]["value"]
+        else:
+            dedup = []                                  # equal ticks would make zero-length segments
+            for k in kfs:
+                if dedup and dedup[-1]["ticks"] == k["ticks"]:
+                    dedup[-1] = k
+                else:
+                    dedup.append(k)
+            t["keyframes"] = dedup
+        if name == "minecraft:visual/star_brightness" and star_scale != 1.0:
+            for k in t["keyframes"]:
+                k["value"] = round(min(1.0, k["value"] * star_scale), 3)
+        tracks[name] = t
+    return {"clock": f"{NS}:cycle_{index:02d}", "period_ticks": period, "tracks": tracks}
+
+
+def timeline_frozen(index):
+    at = FROZEN[index]
+    sun = ((at - 6000) / 24000.0 * 360.0) % 360.0
+    tracks = {}
+    for name, track in DAY["tracks"].items():
+        t = {k: v for k, v in track.items() if k not in ("keyframes", "ease")}
+        if name == "minecraft:visual/sun_angle" or name == "minecraft:visual/star_angle":
+            value = round(sun, 3)
+        elif name == "minecraft:visual/moon_angle":
+            value = round((sun + 180.0) % 360.0, 3)
+        else:                                           # step-sample the vanilla keyframes at tick `at`
+            before = [k for k in track["keyframes"] if k["ticks"] <= at]
+            value = (before[-1] if before else track["keyframes"][-1])["value"]
+        t["keyframes"] = [{"ticks": 0, "value": value}, {"ticks": 1, "value": value}]
+        tracks[name] = t
+    return {"clock": f"{NS}:frozen_{index:02d}", "period_ticks": 24000, "tracks": tracks}
+
+
+def timeline_names():
+    return [f"cycle_{i:02d}" for i in range(len(CYCLES))] + [f"frozen_{i:02d}" for i in range(len(FROZEN))]
+
 # ----------------------------------------------------------------------------- dimension types
 def bed_rule(rng, kind):
     msg = {"translate": "block.minecraft.bed.no_sleep"}
@@ -274,16 +349,24 @@ def base_dim(rng):
     }
 
 
-def dim_overworld(rng):
+def dim_overworld(rng, index):
     d = base_dim(rng)
+    names = timeline_names()
+    if index % 6 == 0:                                          # a few ordinary days, so the pool is not all odd
+        tl = "cycle_00"
+    elif rng.random() < 0.30:                                   # frozen sky
+        tl = f"frozen_{rng.randrange(len(FROZEN)):02d}"
+    else:                                                       # a (possibly very short or very long) day
+        tl = f"cycle_{rng.choices(range(len(CYCLES)), weights=[5] + [2] * (len(CYCLES) - 1))[0]:02d}"
+    assert tl in names
     d.update({
         "ambient_light": ambient_light(rng),
-        "default_clock": mc("overworld"),
+        "default_clock": f"{NS}:{tl}",
         "has_ceiling": False,
         "has_fixed_time": False,
         "has_skylight": rng.random() < 0.9,
         "monster_spawn_light_level": spawn_level(rng),
-        "timelines": "#minecraft:in_overworld",
+        "timelines": [f"{NS}:{tl}"],
     })
     if rng.random() < 0.2:
         d["monster_spawn_block_light_limit"] = 15
@@ -307,6 +390,14 @@ def dim_overworld(rng):
         "minecraft:visual/sky_color": hexcol(sky_h + rng.uniform(-0.05, 0.05), rng.uniform(0.3, 0.9),
                                               rng.uniform(0.7, 1.0)),
     }
+    a["minecraft:visual/moon_phase"] = rng.choice(MOON_PHASES)
+    if rng.random() < 0.15:
+        a["minecraft:visual/star_brightness"] = 0.5            # stars shine in broad daylight
+    if rng.random() < 0.45:                                    # tint the whole lit world
+        h = rng.random()
+        a["minecraft:visual/sky_light_color"] = hexcol(h, rng.uniform(0.45, 1.0), rng.uniform(0.75, 1.0))
+        a["minecraft:visual/ambient_light_color"] = hexcol(h + rng.uniform(-0.1, 0.1), rng.uniform(0.4, 1.0),
+                                                           rng.uniform(0.15, 0.5))
     if rng.random() < 0.08:
         a["minecraft:gameplay/water_evaporates"] = True
     if rng.random() < 0.10:
@@ -346,7 +437,7 @@ def dim_end(rng):
         "minecraft:visual/ambient_light_color": tint(rng, 0.1, 0.5),
         "minecraft:visual/fog_color": tint(rng, 0.03, 0.3),
         "minecraft:visual/sky_color": rng.choice(["#000000", "#000000", tint(rng, 0.0, 0.25)]),
-        "minecraft:visual/sky_light_color": hexcol(rng.random(), rng.uniform(0.3, 0.8), rng.uniform(0.6, 0.9)),
+        "minecraft:visual/sky_light_color": hexcol(rng.random(), rng.uniform(0.3, 1.0), rng.uniform(0.6, 1.0)),
         "minecraft:visual/sky_light_factor": rng.choice([0.0, 0.0, 0.25, 0.5, 1.0]),
     }
     return d
@@ -380,7 +471,7 @@ def dim_nether(rng):
         "minecraft:visual/default_dripstone_particle": {"type": mc("dripping_dripstone_lava")},
         "minecraft:visual/fog_end_distance": float(rng.randint(40, 200)),
         "minecraft:visual/fog_start_distance": float(rng.randint(0, 24)),
-        "minecraft:visual/sky_light_color": "#7a7aff",
+        "minecraft:visual/sky_light_color": rng.choice(["#7a7aff", "#7a7aff", hexcol(rng.random(), 0.8, 1.0)]),
         "minecraft:visual/sky_light_factor": 0.0,
     }
     d["attributes"] = a
@@ -390,7 +481,7 @@ def dim_nether(rng):
 def dimension_type(i):
     rng = random.Random(0xD1E * 100003 + i)
     if i < OVERWORLD_TYPES:
-        d = dim_overworld(rng)
+        d = dim_overworld(rng, i)
     elif i < OVERWORLD_TYPES + END_TYPES:
         d = dim_end(rng)
     else:
@@ -411,6 +502,12 @@ def planned(root):
         out[root / "worldgen" / "biome" / f"chaos_{i:03d}.json"] = dump(biome(i))
     for i in range(DIM_TYPE_COUNT):
         out[root / "dimension_type" / f"chaos_{i:02d}.json"] = dump(dimension_type(i))
+    for i in range(len(CYCLES)):
+        out[root / "world_clock" / f"cycle_{i:02d}.json"] = "{}\n"
+        out[root / "timeline" / f"cycle_{i:02d}.json"] = dump(timeline_cycle(i))
+    for i in range(len(FROZEN)):
+        out[root / "world_clock" / f"frozen_{i:02d}.json"] = "{}\n"
+        out[root / "timeline" / f"frozen_{i:02d}.json"] = dump(timeline_frozen(i))
     return out
 
 
@@ -443,9 +540,26 @@ def main():
                 for e in lst:
                     if e["type"].split(":", 1)[1] not in ENTITIES:
                         problems.append(f"{path.name}: unknown entity {e['type']}")
+        elif "timeline" in path.parts:
+            if obj["period_ticks"] <= 0:
+                problems.append(f"{path.name}: period_ticks must be positive")
+            for tname, track in obj["tracks"].items():
+                if tname.split(":", 1)[1] not in ATTRS:
+                    problems.append(f"{path.name}: unknown attribute {tname}")
+                ticks = [k["ticks"] for k in track["keyframes"]]
+                if ticks != sorted(ticks) or min(ticks) < 0 or max(ticks) >= obj["period_ticks"]:
+                    problems.append(f"{path.name}: {tname} keyframe ticks out of order or outside the period")
+            if obj["clock"].split(":", 1)[1] not in {n for n in timeline_names()}:
+                problems.append(f"{path.name}: clock {obj['clock']} has no matching world_clock file")
+        elif "world_clock" in path.parts:
+            pass
         else:
             if (obj["min_y"], obj["height"], obj["logical_height"]) != (-64, 384, 384):
                 problems.append(f"{path.name}: world height must stay -64/384 to match ChaosTerrain")
+            for ref in ([obj["default_clock"]] if "default_clock" in obj else []) + (
+                    obj["timelines"] if isinstance(obj["timelines"], list) else []):
+                if ref.startswith(NS + ":") and ref.split(":", 1)[1] not in set(timeline_names()):
+                    problems.append(f"{path.name}: references unknown {ref}")
     if problems:
         print("\n".join("ERROR " + p for p in problems))
         sys.exit(1)

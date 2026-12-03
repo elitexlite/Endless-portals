@@ -1,6 +1,6 @@
-﻿{
+{
   "parent": "endless_portals:block/endless_portal_x",
   "textures": {
-    "portal": "endless_portals:block/endless_portal_infernal_orange"
+    "portal": "endless_portals:block/endless_portal_hue_03"
   }
 }

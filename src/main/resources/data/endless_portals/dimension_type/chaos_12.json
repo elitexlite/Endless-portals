@@ -30,6 +30,7 @@
     },
     "minecraft:gameplay/nether_portal_spawns_piglin": true,
     "minecraft:gameplay/respawn_anchor_works": true,
+    "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -42,10 +43,11 @@
     "minecraft:visual/cloud_color": "#ccc8ebff",
     "minecraft:visual/cloud_height": 144.61,
     "minecraft:visual/fog_color": "#5ba0c8",
+    "minecraft:visual/moon_phase": "waxing_gibbous",
     "minecraft:visual/sky_color": "#4da5e5"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:cycle_00",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -56,5 +58,7 @@
   "min_y": -64,
   "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": 7,
-  "timelines": "#minecraft:in_overworld"
+  "timelines": [
+    "endless_portals:cycle_00"
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.05,
+  "ambient_light": 0.0,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -22,15 +22,12 @@
       }
     },
     "minecraft:gameplay/bed_rule": {
-      "can_set_spawn": "always",
-      "can_sleep": "when_dark",
-      "error_message": {
-        "translate": "block.minecraft.bed.no_sleep"
-      }
+      "can_set_spawn": "never",
+      "can_sleep": "never",
+      "destroy_on_use": true
     },
-    "minecraft:gameplay/fast_lava": true,
     "minecraft:gameplay/nether_portal_spawns_piglin": false,
-    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/respawn_anchor_works": true,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -39,14 +36,16 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#28232a",
-    "minecraft:visual/cloud_color": "#99fdffeb",
-    "minecraft:visual/cloud_height": 185.77,
-    "minecraft:visual/fog_color": "#e7f475",
-    "minecraft:visual/sky_color": "#b5f22a"
+    "minecraft:visual/ambient_light_color": "#414b45",
+    "minecraft:visual/cloud_color": "#fff2d3ff",
+    "minecraft:visual/cloud_height": 340.61,
+    "minecraft:visual/fog_color": "#d076f6",
+    "minecraft:visual/moon_phase": "waxing_gibbous",
+    "minecraft:visual/sky_color": "#ae75b4",
+    "minecraft:visual/star_brightness": 0.5
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:frozen_00",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -55,11 +54,13 @@
   "infiniburn": "#minecraft:infiniburn_overworld",
   "logical_height": 384,
   "min_y": -64,
-  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_block_light_limit": 15,
   "monster_spawn_light_level": {
     "max_inclusive": 7,
     "min_inclusive": 0,
     "type": "minecraft:uniform"
   },
-  "timelines": "#minecraft:in_overworld"
+  "timelines": [
+    "endless_portals:frozen_00"
+  ]
 }

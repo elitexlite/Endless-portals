@@ -49,10 +49,10 @@ import java.util.Set;
 public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
 
     public static final EnumProperty<Direction.Axis> AXIS  = BlockStateProperties.HORIZONTAL_AXIS;
-    public static final IntegerProperty             COLOR = IntegerProperty.create("color", 0, 8);
+    public static final IntegerProperty             COLOR = IntegerProperty.create("color", 0, 31);
 
     /** Number of color variants — must match the number of textures. */
-    private static final int NUM_COLORS = 9;
+    private static final int NUM_COLORS = 32;
 
     public EndlessPortalBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -66,7 +66,7 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
         builder.add(AXIS, COLOR);
     }
 
-    /** Deterministic color index (0–8) for any dimension ID string. */
+    /** Deterministic color index (0–31) for any dimension ID string. */
     public static int colorIndexForId(String dimId) {
         if (dimId == null || dimId.isEmpty()) return 0;
         long h = 0;

@@ -42,10 +42,11 @@
     "minecraft:visual/cloud_color": "#ffcdffd0",
     "minecraft:visual/cloud_height": 308.59,
     "minecraft:visual/fog_color": "#7bbf7f",
+    "minecraft:visual/moon_phase": "waning_gibbous",
     "minecraft:visual/sky_color": "#3fc35d"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "endless_portals:cycle_00",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_fixed_time": false,
@@ -60,5 +61,7 @@
     "min_inclusive": 0,
     "type": "minecraft:uniform"
   },
-  "timelines": "#minecraft:in_overworld"
+  "timelines": [
+    "endless_portals:cycle_00"
+  ]
 }
