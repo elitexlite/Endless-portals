@@ -1,6 +1,7 @@
 package com.jrock.infinity.block;
 
 import com.jrock.infinity.EndlessPortals;
+import com.jrock.infinity.dimension.InfinityDimensionManager;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,12 +37,14 @@ public final class PortalBreakHandler {
 
     /** Vanilla portals max out at 21x21 = 441 interior blocks; leave generous headroom. */
     private static final int MAX_BLOCKS = 1024;
+    private static boolean cleaningPortal;
 
     private PortalBreakHandler() {}
 
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (!(level instanceof ServerLevel server)) return;
+            InfinityDimensionManager.recordBlockBreak(server);
 
             List<BlockPos> seeds = new ArrayList<>(6);
             if (state.is(ModBlocks.ENDLESS_PORTAL)) {
@@ -72,6 +75,16 @@ public final class PortalBreakHandler {
         });
     }
 
+    public static void onPortalRemoved(ServerLevel level, BlockPos pos, BlockState state) {
+        if (cleaningPortal) return;
+        List<BlockPos> seeds = new ArrayList<>(4);
+        Direction.Axis axis = state.getValue(EndlessPortalBlock.AXIS);
+        for (Direction direction : Direction.values()) {
+            if (inPlane(direction, axis)) seeds.add(pos.relative(direction).immutable());
+        }
+        removeConnected(level, pos, seeds);
+    }
+
     /** True if moving in direction {@code d} stays inside a portal plane that extends along {@code axis}. */
     private static boolean inPlane(Direction d, Direction.Axis axis) {
         return d.getAxis() == Direction.Axis.Y || d.getAxis() == axis;
@@ -79,6 +92,16 @@ public final class PortalBreakHandler {
 
     /** Removes every Endless Portal block connected (within its plane) to any of the seeds. */
     private static void removeConnected(ServerLevel level, BlockPos origin, List<BlockPos> seeds) {
+        if (cleaningPortal) return;
+        cleaningPortal = true;
+        try {
+            removeConnectedBlocks(level, origin, seeds);
+        } finally {
+            cleaningPortal = false;
+        }
+    }
+
+    private static void removeConnectedBlocks(ServerLevel level, BlockPos origin, List<BlockPos> seeds) {
         Deque<BlockPos> queue = new ArrayDeque<>();
         Set<BlockPos> seen = new HashSet<>();
         List<BlockPos> found = new ArrayList<>();

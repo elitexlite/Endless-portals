@@ -34,6 +34,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.DerivedLevelData;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -43,6 +49,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Central manager for all infinity dimensions.
@@ -64,7 +71,10 @@ import java.util.Set;
  */
 public final class InfinityDimensionManager {
 
+    private static final int BLOCKS_TO_KEEP_DIMENSION = 20;
     private static final Map<String, ResourceKey<Level>> ACTIVE_KEYS = new HashMap<>();
+    private static final Map<UUID, ResourceKey<Level>> PLAYER_DIMENSIONS = new HashMap<>();
+    private static final Set<String> PENDING_RETIREMENTS = new HashSet<>();
     private static MinecraftServer server;
 
     /**
@@ -88,7 +98,9 @@ public final class InfinityDimensionManager {
     public static void onServerStart(MinecraftServer srv) {
         server = srv;
         ACTIVE_KEYS.clear();
+        PLAYER_DIMENSIONS.clear();
         PENDING_CREATIONS.clear();
+        PENDING_RETIREMENTS.clear();
 
         // Named dimensions are registered via data pack — just cache keys for fast lookup.
         for (NamedDimension named : NamedDimension.values()) {
@@ -100,7 +112,10 @@ public final class InfinityDimensionManager {
 
         // Re-register procedural dimensions from the previous session.
         InfinityWorldData data = srv.getDataStorage().computeIfAbsent(InfinityWorldData.TYPE);
+        DimensionUsageData usage = srv.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE);
         for (String id : data.getDimensionIds()) {
+            // Dimensions saved by older mod versions predate usage tracking; keep them intact.
+            usage.initialize(id, BLOCKS_TO_KEEP_DIMENSION);
             ensureProceduralDimension(id);
         }
 
@@ -114,7 +129,9 @@ public final class InfinityDimensionManager {
 
     public static void onServerStop(MinecraftServer srv) {
         ACTIVE_KEYS.clear();
+        PLAYER_DIMENSIONS.clear();
         PENDING_CREATIONS.clear();
+        PENDING_RETIREMENTS.clear();
         ENTRY_PORTAL_POSITIONS.clear();
         server = null;
     }
@@ -125,7 +142,7 @@ public final class InfinityDimensionManager {
      * {@code ServerTickEvents.END_SERVER_TICK}).
      */
     public static void processPendingCreations() {
-        if (server == null || PENDING_CREATIONS.isEmpty()) return;
+        if (server == null) return;
 
         PendingCreation pending;
         while ((pending = PENDING_CREATIONS.poll()) != null) {
@@ -134,6 +151,7 @@ public final class InfinityDimensionManager {
             if (newWorld != null) {
                 InfinityWorldData data = server.getDataStorage().computeIfAbsent(InfinityWorldData.TYPE);
                 data.addDimension(hexId);
+                server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE).initialize(hexId, 0);
                 ServerLevelEvents.LOAD.invoker().onLevelLoad(server, newWorld);
             } else {
                 // Creation failed — remove the optimistic key so it can be retried.
@@ -141,6 +159,17 @@ public final class InfinityDimensionManager {
                 EndlessPortals.LOGGER.error("Failed to create procedural dimension '{}'", hexId);
             }
         }
+
+        trackPlayerDimensions();
+        processPendingRetirements();
+    }
+
+    /** Counts player-mined blocks in procedural worlds; named dimensions are permanent. */
+    public static void recordBlockBreak(ServerLevel world) {
+        Identifier dimensionId = world.dimension().identifier();
+        String path = dimensionId.getPath();
+        if (!dimensionId.getNamespace().equals(EndlessPortals.MOD_ID) || !isProceduralId(path)) return;
+        world.getServer().getDataStorage().computeIfAbsent(DimensionUsageData.TYPE).recordBlockBreak(path);
     }
 
     // ── Entry-portal tracking ─────────────────────────────────────────────────
@@ -223,6 +252,112 @@ public final class InfinityDimensionManager {
         } else {
             ensureProceduralDimension(id);
         }
+    }
+
+    private static void trackPlayerDimensions() {
+        Map<UUID, ResourceKey<Level>> currentDimensions = new HashMap<>();
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            ResourceKey<Level> current = player.level().dimension();
+            ResourceKey<Level> previous = PLAYER_DIMENSIONS.put(player.getUUID(), current);
+            currentDimensions.put(player.getUUID(), current);
+            if (previous != null && !previous.equals(current)) {
+                scheduleRetirement(previous);
+            }
+        }
+        PLAYER_DIMENSIONS.keySet().retainAll(currentDimensions.keySet());
+    }
+
+    private static void scheduleRetirement(ResourceKey<Level> dimension) {
+        Identifier identifier = dimension.identifier();
+        String id = identifier.getPath();
+        if (!identifier.getNamespace().equals(EndlessPortals.MOD_ID) || !isProceduralId(id)) return;
+
+        DimensionUsageData usage = server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE);
+        if (usage.getBlockBreaks(id) >= BLOCKS_TO_KEEP_DIMENSION) return;
+
+        if (server.getLevel(dimension) != null) PENDING_RETIREMENTS.add(id);
+    }
+
+    private static void processPendingRetirements() {
+        if (PENDING_RETIREMENTS.isEmpty()) return;
+        for (String id : Set.copyOf(PENDING_RETIREMENTS)) {
+            ResourceKey<Level> key = ACTIVE_KEYS.get(id);
+            ServerLevel level = key == null ? null : server.getLevel(key);
+            if (level == null) {
+                PENDING_RETIREMENTS.remove(id);
+                continue;
+            }
+            if (server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE)
+                    .getBlockBreaks(id) >= BLOCKS_TO_KEEP_DIMENSION) {
+                PENDING_RETIREMENTS.remove(id);
+                continue;
+            }
+            if (!level.players().isEmpty()) continue;
+            PENDING_RETIREMENTS.remove(id);
+            retireDimension(id, key, level);
+        }
+    }
+
+    private static void retireDimension(String id, ResourceKey<Level> key, ServerLevel level) {
+        try {
+            ServerLevelEvents.UNLOAD.invoker().onLevelUnload(server, level);
+            level.save(null, true, true);
+            level.close();
+        } catch (IOException | RuntimeException e) {
+            EndlessPortals.LOGGER.error("Failed to close unused procedural dimension '{}'", id, e);
+            return;
+        }
+
+        MinecraftServerAccessor accessor = (MinecraftServerAccessor) server;
+        accessor.getLevels().remove(key, level);
+        ACTIVE_KEYS.remove(id);
+        ENTRY_PORTAL_POSITIONS.remove(id);
+
+        Path dimensionPath = accessor.getStorageSource().getDimensionPath(key).normalize();
+        Path parent = dimensionPath.getParent();
+        if (parent == null || parent.getFileName() == null
+                || !parent.getFileName().toString().equals(EndlessPortals.MOD_ID)
+                || !dimensionPath.getFileName().toString().equals(id)) {
+            EndlessPortals.LOGGER.error("Refusing to delete unexpected dimension path for '{}': {}", id, dimensionPath);
+            return;
+        }
+
+        try {
+            if (Files.exists(dimensionPath, LinkOption.NOFOLLOW_LINKS)) {
+                Files.walkFileTree(dimensionPath, new SimpleFileVisitor<>() {
+                    @Override
+                    public FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes attrs)
+                            throws IOException {
+                        Files.delete(file);
+                        return FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public FileVisitResult postVisitDirectory(Path directory, IOException error) throws IOException {
+                        if (error != null) throw error;
+                        Files.delete(directory);
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
+            }
+        } catch (IOException e) {
+            EndlessPortals.LOGGER.error("Failed to delete unused procedural dimension '{}'", id, e);
+            return;
+        }
+
+        server.getDataStorage().computeIfAbsent(InfinityWorldData.TYPE).removeDimension(id);
+        server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE).remove(id);
+        EndlessPortals.LOGGER.info("Deleted procedural dimension '{}' after fewer than {} blocks were mined.",
+                id, BLOCKS_TO_KEEP_DIMENSION);
+    }
+
+    private static boolean isProceduralId(String id) {
+        if (id.length() != 32) return false;
+        for (int i = 0; i < id.length(); i++) {
+            char c = id.charAt(i);
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+        }
+        return true;
     }
 
     private static void ensureProceduralDimension(String hexId) {

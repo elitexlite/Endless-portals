@@ -15,10 +15,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Portal;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -28,6 +30,9 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -46,13 +51,15 @@ import java.util.Set;
  *   <li>Uses the actual chunk heightmap for spawn Y so players never land in mid-air.</li>
  * </ul>
  */
-public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
+public class EndlessPortalBlock extends BaseEntityBlock implements Portal {
 
     public static final EnumProperty<Direction.Axis> AXIS  = BlockStateProperties.HORIZONTAL_AXIS;
     public static final IntegerProperty             COLOR = IntegerProperty.create("color", 0, 31);
 
-    /** Number of color variants — must match the number of textures. */
+    /** Number of color variants used by the block models and client tint. */
     private static final int NUM_COLORS = 32;
+    private static final VoxelShape X_SHAPE = Shapes.box(0, 0, 6.0 / 16.0, 1, 1, 10.0 / 16.0);
+    private static final VoxelShape Z_SHAPE = Shapes.box(6.0 / 16.0, 0, 0, 10.0 / 16.0, 1, 1);
 
     public EndlessPortalBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -66,17 +73,37 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
         builder.add(AXIS, COLOR);
     }
 
+    @Override
+    protected VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level,
+                                  BlockPos pos, CollisionContext context) {
+        return state.getValue(AXIS) == Direction.Axis.X ? X_SHAPE : Z_SHAPE;
+    }
+
+    @Override
+    public void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+        super.affectNeighborsAfterRemoval(state, level, pos, moved);
+        PortalBreakHandler.onPortalRemoved(level, pos, state);
+    }
+
     /** Deterministic color index (0–31) for any dimension ID string. */
     public static int colorIndexForId(String dimId) {
         if (dimId == null || dimId.isEmpty()) return 0;
         long h = 0;
         for (char c : dimId.toCharArray()) h = h * 31L + c;
-        return (int) (Math.abs(h) % NUM_COLORS);
+        return (int) Math.floorMod(h, NUM_COLORS);
     }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new EndlessPortalBlockEntity(pos, state);
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                            BlockEntityType<T> type) {
+        return level.isClientSide()
+                ? createTickerHelper(type, ModBlocks.ENDLESS_PORTAL_BLOCK_ENTITY, EndlessPortalBlockEntity::tick)
+                : null;
     }
 
     // ── Entity collision ──────────────────────────────────────────────────────
@@ -147,18 +174,20 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
                 if (epBe instanceof EndlessPortalBlockEntity epPortal
                         && currentDimPath.equals(epPortal.getDimensionId())) {
                     return new TeleportTransition(target,
-                            new Vec3(ep.getX() + 0.5, ep.getY(), ep.getZ() + 1.5),
-                            Vec3.ZERO, entity.getYRot(), entity.getXRot(),
+                            portalCenter(target, entity, ep),
+                            entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(),
                             TeleportTransition.PLAY_PORTAL_SOUND);
                 }
             }
 
             // Session map miss (e.g. after a restart) — fall back to stored arrival hint.
             BlockPos arrivalHint = portal.getArrivalPos();
-            if (arrivalHint != null) {
+            if (arrivalHint != null
+                    && target.getBlockState(arrivalHint).is(ModBlocks.ENDLESS_PORTAL)) {
                 return new TeleportTransition(target,
-                        new Vec3(arrivalHint.getX() + 0.5, arrivalHint.getY(), arrivalHint.getZ() + 1.5),
-                        Vec3.ZERO, entity.getYRot(), entity.getXRot(), TeleportTransition.PLAY_PORTAL_SOUND);
+                        portalCenter(target, entity, arrivalHint),
+                        entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(),
+                        TeleportTransition.PLAY_PORTAL_SOUND);
             }
 
             // Last resort: world spawn.
@@ -168,7 +197,7 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
             int surface = target.getHeight(Heightmap.Types.MOTION_BLOCKING, wx, wz);
             int ground  = Math.max(target.getMinY(), surface - 1);
             return new TeleportTransition(target,
-                    new Vec3(wx + 0.5, ground + 1, wz + 0.5), Vec3.ZERO,
+                    new Vec3(wx + 0.5, ground + 1, wz + 0.5), entity.getDeltaMovement(),
                     entity.getYRot(), entity.getXRot(), TeleportTransition.PLAY_PORTAL_SOUND);
         }
 
@@ -207,19 +236,25 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
 
         int ground = Math.max(target.getMinY(), surface - 1);
 
-        if (!hasPortalNearby(target, spawnX, ground, spawnZ)) {
+        BlockPos existingPortal = findReturnPortalNearby(target, spawnX, ground, spawnZ, sourceDimId);
+        if (existingPortal == null) {
             ground = placeReturnPortal(target, spawnX, ground, spawnZ, sourceDimId, portalEntryPos, foundGround);
+        } else {
+            spawnX = existingPortal.getX();
+            spawnZ = existingPortal.getZ();
+            ground = existingPortal.getY() - 1;
         }
 
-        // Arrive just in front of the return portal (one block in +Z from the portal face)
+        // Arrive centered in the portal plane, as vanilla does, rather than outside its frame.
         return new TeleportTransition(target,
-                new Vec3(spawnX + 0.5, ground + 1, spawnZ + 1.5), Vec3.ZERO,
+                portalCenter(target, entity, new BlockPos(spawnX, ground + 1, spawnZ)),
+                entity.getDeltaMovement(),
                 entity.getYRot(), entity.getXRot(), TeleportTransition.PLAY_PORTAL_SOUND);
     }
 
     @Override
     public int getPortalTransitionTime(ServerLevel level, Entity entity) {
-        return 0;
+        return ((Portal) Blocks.NETHER_PORTAL).getPortalTransitionTime(level, entity);
     }
 
     // ── Internal helpers ──────────────────────────────────────────────────────
@@ -242,39 +277,63 @@ public class EndlessPortalBlock extends Block implements EntityBlock, Portal {
         return current.getServer().getLevel(key);
     }
 
-    /**
-     * Returns true if any EndlessPortalBlock exists within ±8 blocks horizontally and
-     * −4 / +8 blocks vertically of (cx, cy, cz).
-     */
-    private static boolean hasPortalNearby(ServerLevel world, int cx, int cy, int cz) {
+    /** Finds the return portal for this source dimension near the destination spawn. */
+    private static @Nullable BlockPos findReturnPortalNearby(ServerLevel world, int cx, int cy,
+                                                              int cz, String returnDimId) {
         for (int dx = -8; dx <= 8; dx++) {
             for (int dy = -4; dy <= 8; dy++) {
                 for (int dz = -8; dz <= 8; dz++) {
-                    if (world.getBlockState(new BlockPos(cx + dx, cy + dy, cz + dz))
-                            .is(ModBlocks.ENDLESS_PORTAL)) {
-                        return true;
+                    BlockPos pos = new BlockPos(cx + dx, cy + dy, cz + dz);
+                    if (world.getBlockState(pos).is(ModBlocks.ENDLESS_PORTAL)
+                            && world.getBlockEntity(pos) instanceof EndlessPortalBlockEntity portal
+                            && returnDimId.equals(portal.getDimensionId())) {
+                        return pos;
                     }
                 }
             }
         }
-        return false;
+        return null;
     }
 
-    /**
-     * Builds a 4-wide × 5-tall obsidian-framed EndlessPortal at (cx, groundLevel, cz).
-     * The portal blocks use AXIS=X so the open face points in the ±Z direction.
-     *
-     * <pre>
-     *   y+4:  O O O O       O = obsidian
-     *   y+3:  O P P O       P = EndlessPortalBlock (returnDimId)
-     *   y+2:  O P P O
-     *   y+1:  O P P O
-     *   y+0:  O O O O       ← groundLevel
-     *   x: cx-1 cx cx+1 cx+2
-     * </pre>
-     *
-     * Player arrives at (cx+0.5, groundLevel+1, cz+1.5), one block in front of the portal face.
-     */
+    private static Vec3 portalCenter(ServerLevel world, Entity entity, BlockPos entry) {
+        BlockState entryState = world.getBlockState(entry);
+        if (!entryState.is(ModBlocks.ENDLESS_PORTAL)) return Vec3.atBottomCenterOf(entry);
+
+        Direction.Axis axis = entryState.getValue(AXIS);
+        List<BlockPos> portalBlocks = new ArrayList<>();
+        collectPortalPlane(world, entry, axis, portalBlocks, new HashSet<>(), 1024);
+        if (portalBlocks.isEmpty()) return Vec3.atBottomCenterOf(entry);
+
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (BlockPos pos : portalBlocks) {
+            minX = Math.min(minX, pos.getX());
+            minY = Math.min(minY, pos.getY());
+            minZ = Math.min(minZ, pos.getZ());
+            maxX = Math.max(maxX, pos.getX());
+            maxY = Math.max(maxY, pos.getY());
+            maxZ = Math.max(maxZ, pos.getZ());
+        }
+
+        double x = axis == Direction.Axis.X ? (minX + maxX + 1) / 2.0 : minX + 0.5;
+        double z = axis == Direction.Axis.Z ? (minZ + maxZ + 1) / 2.0 : minZ + 0.5;
+        double y = (minY + maxY + 1) / 2.0 - entity.getBbHeight() / 2.0;
+        return new Vec3(x, y, z);
+    }
+
+    private static void collectPortalPlane(ServerLevel world, BlockPos pos, Direction.Axis axis,
+                                           List<BlockPos> result, Set<BlockPos> visited, int limit) {
+        if (result.size() >= limit || !visited.add(pos)) return;
+        BlockState state = world.getBlockState(pos);
+        if (!state.is(ModBlocks.ENDLESS_PORTAL) || state.getValue(AXIS) != axis) return;
+        result.add(pos.immutable());
+        for (Direction direction : Direction.values()) {
+            if (direction.getAxis() == Direction.Axis.Y || direction.getAxis() == axis) {
+                collectPortalPlane(world, pos.relative(direction), axis, result, visited, limit);
+            }
+        }
+    }
+
     /**
      * Builds a 4-wide × 5-tall obsidian-framed EndlessPortal at (cx, groundLevel, cz).
      * Also lays a solid landing strip one block in front of the portal so players cannot

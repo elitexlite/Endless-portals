@@ -659,7 +659,7 @@ public final class ChaosTerrain {
 
     private double structureChance() { return style == 9 ? 0.12 : style == 8 ? 0.22 : 0.30; }
 
-    /** Towers, pyramids, arches and stone rings of random blocks, standing on the real ground. */
+    /** Seeded ruins, bridges and sky fortresses built from each dimension's random palette. */
     private void structures(int x, int z, int[] out, Ctx c) {
         long gx = Math.floorDiv(x, STRUCT_CELL), gz = Math.floorDiv(z, STRUCT_CELL);
         for (long cz = gz - 1; cz <= gz + 1; cz++) {
@@ -679,7 +679,7 @@ public final class ChaosTerrain {
     }
 
     private void buildStructure(long cx, long cz, int gy, int dx, int dz, int x, int z, int[] out) {
-        int kind = (int) (rnd(cx, 93, cz, 993) * 4);
+        int kind = (int) (rnd(cx, 93, cz, 993) * 8);
         int wall = STRATA_BASE + (int) (rnd(cx, 94, cz, 994) * STRATA_COUNT);
         int floor = STRATA_BASE + (int) (rnd(cx, 95, cz, 995) * STRATA_COUNT);
         double r = rnd(cx, 96, cz, 996), r2 = rnd(cx, 97, cz, 997);
@@ -726,7 +726,7 @@ public final class ChaosTerrain {
                     }
                 }
             }
-            default -> {                                           // HENGE (ring of pillars + altar)
+            case 3 -> {                                           // HENGE (ring of pillars + altar)
                 int ring = 8 + (int) (r * 7);
                 int count = 8 + (int) (r2 * 5);
                 for (int j = 0; j < count; j++) {
@@ -742,6 +742,70 @@ public final class ChaosTerrain {
                     put(out, gy + 1, floor);
                     put(out, gy + 2, floor);
                     put(out, gy + 3, GLOW);
+                }
+            }
+            case 4 -> {                                           // ARCHING BRIDGE with raised rails
+                boolean alongX = rnd(cx, 98, cz, 998) < 0.5;
+                int u = alongX ? dx : dz, v = alongX ? dz : dx;
+                int span = 12 + (int) (r * 10);
+                if (Math.abs(u) <= span && Math.abs(v) <= 2) {
+                    double t = u / (double) span;
+                    int deckY = gy + 5 + (int) Math.round(9 * (1 - t * t));
+                    put(out, deckY, floor);
+                    if (Math.abs(v) == 2) {
+                        put(out, deckY + 1, wall);
+                        if (Math.abs(u) > span - 3) {
+                            for (int k = 1; k < deckY - gy; k++) put(out, gy + k, wall);
+                        }
+                    }
+                    if (Math.abs(u) % 6 == 0 && Math.abs(v) <= 1) put(out, deckY + 2, GLOW);
+                }
+            }
+            case 5 -> {                                           // RUINED SKY CITADEL
+                int base = Math.min(gy + 30 + (int) (r2 * 14), MAX_Y - 10);
+                int edge = Math.max(Math.abs(dx), Math.abs(dz));
+                if (edge <= 10) {
+                    for (int k = 0; k <= 8; k++) {
+                        if (edge >= 8 || k == 0 || k == 8) put(out, base + k, floor);
+                        else if ((Math.abs(dx) == 8 || Math.abs(dz) == 8)
+                                && !(Math.abs(dx) == 8 && Math.abs(dz) == 8 && k < 5)) {
+                            if ((k + dx + dz) % 5 != 2) put(out, base + k, wall);
+                        }
+                    }
+                    if (edge == 8 && Math.abs(dx) == Math.abs(dz)) {
+                        for (int k = 1; k <= 5; k++) put(out, base + 8 + k, wall);
+                        put(out, base + 14, GLOW);
+                    }
+                    if (edge <= 2 && Math.abs(dx) + Math.abs(dz) == 2) put(out, base + 9, GLOW);
+                }
+                if (Math.abs(dx) == 10 && Math.abs(dz) == 10) {
+                    for (int y = gy + 1; y < base; y++) put(out, y, wall);
+                }
+            }
+            case 6 -> {                                           // FLOATING, BROKEN RING
+                int base = Math.min(gy + 20 + (int) (r2 * 12), MAX_Y - 12);
+                double distance = Math.hypot(dx, dz);
+                int radius = 12 + (int) (r * 7);
+                double angle = Math.atan2(dz, dx);
+                int rise = (int) Math.round(5 * Math.sin(angle * 3 + r2 * Math.PI));
+                if (Math.abs(distance - radius) <= 1.4) {
+                    put(out, base + rise, wall);
+                    if (rnd(x, 6, z, 1001) > 0.28) put(out, base + rise + 1, floor);
+                    if ((dx + dz) % 7 == 0) put(out, base + rise + 2, GLOW);
+                }
+            }
+            default -> {                                           // MULTI-LEVEL ZIGGURAT
+                int half = 13 + (int) (r * 6);
+                int distance = Math.max(Math.abs(dx), Math.abs(dz));
+                if (distance <= half) {
+                    int tier = Math.max(0, half - distance);
+                    int y = gy + 2 + tier * 2;
+                    put(out, y, (tier & 1) == 0 ? wall : floor);
+                    if (tier > 2 && (dx == 0 || dz == 0)) put(out, y + 1, GLOW);
+                    if (distance == 0) {
+                        for (int k = 1; k <= 5; k++) put(out, y + k, wall);
+                        put(out, y + 6, GLOW);
+                    }
                 }
             }
         }

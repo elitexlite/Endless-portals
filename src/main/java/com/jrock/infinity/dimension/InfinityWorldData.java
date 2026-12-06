@@ -45,5 +45,9 @@ public class InfinityWorldData extends SavedData {
         if (dimensionIds.add(id)) setDirty();
     }
 
+    public void removeDimension(String id) {
+        if (dimensionIds.remove(id)) setDirty();
+    }
+
     public boolean contains(String id) { return dimensionIds.contains(id); }
 }

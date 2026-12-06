@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """
-Generates the animated rainbow textures for Endless Portals.
+Generates the animated rainbow bookshelf textures and portal model variants.
 
-Every texture is a vertical 16 x (16*FRAMES) strip, which is the format Minecraft
-uses for animated textures (plus a .png.mcmeta next to it).
-
-All motion uses INTEGER spatial/temporal frequencies, so the pattern tiles
-seamlessly in x/y and loops perfectly in time (frame FRAMES-1 flows into frame 0).
+The portal references Minecraft's own animated Nether Portal texture; its hue is
+animated by block state. The bookshelf textures are vertical animation strips.
 """
 import colorsys, json, math, os, random
 from PIL import Image
@@ -35,57 +32,13 @@ def write_mcmeta(png_name, frametime, interpolate=True):
 
 
 # --------------------------------------------------------------------------- portals
-# Same 9 file names the existing models already point at, so no model/blockstate edits.
-# Index i = colour index from InfinityPortalBlock.colorIndexForId(); each one is the SAME
-# rainbow swirl, shifted in hue by i/9 so different destinations are still tell-apart-able.
+# The portal reuses Minecraft's animated vanilla texture and applies a client-side hue tint.
 HUES = 32                                   # color property 0..31 (EndlessPortalBlock.COLOR)
-PORTAL_FILES = [f"{PREFIX}_hue_{i:02d}" for i in range(HUES)]
-
-
-def portal_strip(hue_offset):
-    # fixed per-pixel sparkle phases so sparkles are stable between frames
-    rng = random.Random(1337)
-    sparkle = [[rng.random() for _ in range(SIZE)] for _ in range(SIZE)]
-    sparkle_on = [[rng.random() < 0.10 for _ in range(SIZE)] for _ in range(SIZE)]
-
-    img = Image.new("RGBA", (SIZE, SIZE * FRAMES))
-    for f in range(FRAMES):
-        t = f / FRAMES
-        for y in range(SIZE):
-            for x in range(SIZE):
-                u, w = x / SIZE, y / SIZE
-                # three interfering waves -> swirling plasma, rising like vanilla portals
-                v = (0.50 * math.sin(TAU * (1 * u + 2 * w + 1 * t))
-                     + 0.30 * math.sin(TAU * (2 * u - 1 * w - 2 * t))
-                     + 0.20 * math.sin(TAU * (3 * u + 3 * w + 1 * t)))
-                p = 0.5 + 0.5 * v                               # 0..1
-
-                # smooth diagonal rainbow bands (u+w is integer-periodic -> tiles), gently
-                # warped by the plasma so it reads as a swirl instead of noise.
-                # a dominant hue per destination (hue_offset), shimmering through its neighbours (+-0.17 of the
-                # wheel). sin() of an integer-periodic argument tiles seamlessly in space and loops in time.
-                hue = hue_offset + 0.17 * math.sin(TAU * (u + w + t)) + 0.05 * v
-                sat = 0.78 + 0.17 * (1 - p)
-                val = 0.62 + 0.38 * p
-                r, g, b = hsv(hue, sat, val)
-                a = int(150 + 85 * p)                            # translucent: 150..235
-
-                # sparkles (integer multiple of t -> loops)
-                if sparkle_on[y][x]:
-                    ph = (sparkle[y][x] + 2 * t) % 1.0
-                    if ph < 0.12:
-                        k = 1 - ph / 0.12
-                        r = int(r + (255 - r) * k)
-                        g = int(g + (255 - g) * k)
-                        b = int(b + (255 - b) * k)
-                        a = 255
-                img.putpixel((x, f * SIZE + y), (r, g, b, a))
-    return img
-
-
-for i, name in enumerate(PORTAL_FILES):
-    portal_strip(i / float(HUES)).save(os.path.join(ROOT, name + ".png"))
-    write_mcmeta(name + ".png", frametime=2)
+for stale_name in [PREFIX, *(f"{PREFIX}_hue_{i:02}" for i in range(HUES))]:
+    for extension in (".png", ".png.mcmeta"):
+        stale_path = os.path.join(ROOT, stale_name + extension)
+        if os.path.exists(stale_path):
+            os.remove(stale_path)
 
 # ---- models (one per axis and hue) and the blockstate that picks them by (axis, color)
 models_dir = os.path.join(ASSETS, "models", "block")
@@ -98,7 +51,7 @@ for axis in ("x", "z"):
         model = f"{PREFIX}_{axis}_{i}"
         with open(os.path.join(models_dir, model + ".json"), "w") as f:
             json.dump({"parent": f"{NS}:block/{PREFIX}_{axis}",
-                       "textures": {"portal": f"{NS}:block/{PORTAL_FILES[i]}"}}, f, indent=2)
+                       "textures": {"portal": "minecraft:block/nether_portal"}}, f, indent=2)
             f.write("\n")
         variants[f"axis={axis},color={i}"] = {"model": f"{NS}:block/{model}"}
 with open(os.path.join(states_dir, PREFIX + ".json"), "w") as f:

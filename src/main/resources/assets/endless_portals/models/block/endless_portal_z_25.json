@@ -1,6 +1,6 @@
 {
   "parent": "endless_portals:block/endless_portal_z",
   "textures": {
-    "portal": "endless_portals:block/endless_portal_hue_25"
+    "portal": "minecraft:block/nether_portal"
   }
 }

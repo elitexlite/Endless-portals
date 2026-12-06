@@ -15,7 +15,7 @@ dimension's seed (which comes from the book), so the same book always leads to t
 | **Dimension type** | One of 48: **Overworld-style**, **End-style** (End skybox, frozen time, End sky flash) or **Nether-style** (no sky, flat lighting, fast lava). Rolls light tint, sky/fog/cloud colors, cloud height, fog distance, moon phase, daytime stars, bed rules (sleep, set spawn, or explode), respawn anchors, water evaporation, mob light levels. | `dimension_type/chaos_*.json` |
 | **Day length** | Overworld-style dimensions get their own clock and day timeline: a day from 5 seconds to 80 minutes, a sun that runs backwards, brighter stars, or a sky frozen at morning, noon, dusk, midnight or pre-dawn | `timeline/`, `world_clock/` |
 | **Physics** | About 58% of procedural dimensions change gravity (0.12x to 3x). Jump strength is compensated so heavy dimensions never trap you. Players only. | `DimensionProfile`, `DimensionPhysics` |
-| **Portal color** | 32 hues. The color of a portal is derived from where it leads, and it is a dominant hue with a rainbow shimmer around it. | `EndlessPortalBlock`, `tools/gen_textures.py` |
+| **Portal color** | Minecraft's animated Nether Portal texture cycles through the full RGB hue wheel; the destination selects a different starting hue. | `EndlessPortalBlock`, `EndlessPortalsClient`, `tools/gen_textures.py` |
 
 Dimensions that already exist keep their chunks; only newly generated chunks, and the sky, lighting
 and time of the dimension, change when you update.
@@ -33,7 +33,7 @@ starting. So the pools are not hand-written:
 ```
 python3 tools/gen_chaos_data.py           # (re)generate biomes, dimension types, clocks and timelines
 python3 tools/gen_chaos_data.py --check   # validate and verify the files on disk are up to date
-python3 tools/gen_textures.py             # animated textures, 32 portal hues, their models and blockstate
+python3 tools/gen_textures.py             # bookshelf animations, portal models and blockstate
 python3 tools/gen_icon.py                 # the mod icon
 ```
 
@@ -65,7 +65,7 @@ version's registries (the `registries/data.min.json` file of the
 | Random blocks in the terrain | Done |
 | Funky flora made of random blocks | Done (poles, trees, mushrooms, crystals, boulders) |
 | Lakes of random fluids | Done (water, lava, frozen) |
-| Random structures | Done as custom structures (towers, pyramids, arches, stone rings of random blocks); vanilla structures are not used |
+| Random structures | Done as custom structures (towers, pyramids, arches, henges, raised bridges, floating sky citadels, broken rings and ziggurats built from random blocks); vanilla structures are not used |
 | Shapes in the sky | Done (floating spheres, cubes, rings) |
 | Several biomes per dimension | Done (1 to 5 patches) |
 | Random sky, fog, water, grass and foliage colors | Done |

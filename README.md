@@ -29,6 +29,7 @@ In 2020, Mojang's April Fools snapshot **20w14∞** let players throw a written 
 - **Properly weird worlds.** Most dimensions are chaotic: patchwork continents, floating shard fields, canyon-split plateaus, towers striped in random blocks, forests of mushrooms and crystals made of unrelated blocks.
 - **Hand-made easter eggs.** 26 special titles open hand-built dimensions: a library, a Menger sponge, a llama world, a raid-farm-ready flatland and more.
 - **Persistent.** Dimensions are saved with your world, so you always return to the same terrain.
+- **Lightweight exploration.** New procedural dimensions with fewer than 20 player-broken blocks are deleted when their last visitor leaves; break 20 blocks to keep one permanently.
 - **Endless supply of books.** Craft a **Rainbow Infinite Bookshelf** and it hands out a brand-new signed book on every click, forever.
 
 ## Installation
@@ -100,13 +101,18 @@ The box can be broken by hand, and an axe is faster.
 
 A converted Nether Portal that leads to a custom dimension.
 
-- **Rainbow animation.** The portal swirls through a flowing, translucent rainbow with sparkles. Each destination has its own hue offset, so different portals still look different.
+- **Rainbow animation.** The portal uses the familiar Nether Portal pattern and cycles smoothly through the full RGB color spectrum. Each destination starts at a different hue.
+- **Vanilla-style travel.** Portal entry uses the world's Nether Portal delay rules, and arrivals are centered inside the portal instead of appearing beside it.
 - **Breaks as one.** Breaking any block of an Endless Portal removes the **whole portal** at once. Breaking a frame block next to one collapses it too, just like a vanilla portal.
 - **Creating one.** Build and light a standard Nether Portal, then throw a Written Book into it. The book is consumed and the frame converts.
 - **Redirecting.** Throw a different Written Book into an existing Endless Portal to point it somewhere new.
 - **Return portals.** The first time you travel through a portal, a return portal is generated near the destination's spawn point.
 
 Normal Nether Portals are unaffected. Only a thrown Written Book triggers conversion. Like vanilla portals, Endless Portals can only be broken in Creative.
+
+### Procedural dimension cleanup
+
+Random-book dimensions are temporary until you break **20 blocks** in them. When the last player leaves a dimension below that threshold, the mod unloads it, removes its saved dimension data, and deletes its generated files. Once 20 blocks have been broken, the dimension is kept with the rest of the world. Named dimensions are never automatically deleted.
 
 ## How books choose a dimension
 
@@ -185,6 +191,8 @@ These are built from fractal and domain-warped noise, Voronoi regions and true 3
 
 **Funky flora.** Patchwork, Mixed sea and Cracked grow poles, blob trees, mushrooms, glowing crystals and boulders out of those random blocks.
 
+**Wild structures.** Seeded towers, stepped pyramids, arches, henges, raised bridges, floating sky citadels, broken rings and ziggurats are built from each dimension's random palette. They are placed away from the safe arrival area and vary in shape and height.
+
 **Safe arrival.** Every chaotic dimension carves a flat landing pad at the destination spawn, so the return portal never ends up buried or hanging over a void.
 
 ### Classic styles
@@ -219,11 +227,11 @@ Classic dimensions also get a seed-derived block palette, with a primary block r
 ## Technical notes
 
 - **Ids.** The mod id is `endless_portals` and the portal block is `endless_portals:endless_portal`. Older builds used `infinity_dimensions` / `infinity_portal`, so **portals and dimensions created by an old build are not recognised in an old world**. Run `tools/apply_update.py --keep-ids` instead if you need to keep loading those worlds.
-- **Persistence.** Procedural dimensions are saved in world data and re-registered on every server start. The bookshelf counter is stored the same way.
+- **Persistence.** Procedural dimensions and block-break counts are saved in world data and re-registered on every server start. A new random dimension is deleted after its final visitor leaves if fewer than 20 blocks were broken there; existing dimensions from older versions are preserved.
 - **Runtime creation.** Dimensions are created while the server runs. Creation requests are queued and processed at the end of the server tick, to avoid modifying the level map while the server iterates over it.
 - **Weather.** Endless dimensions use the overworld's day/night cycle but do not advance the weather themselves. They follow the overworld's weather, which avoids rain flickering when many are loaded.
-- **Return portals.** Placed near x=8, z=8 in the destination. Void and floating dimensions get a small stone platform automatically.
-- **Custom worldgen.** The mod registers its own `ChunkGenerator` and `BiomeSource` types, plus the `farm_outposts` structure set. The chaotic terrain lives in `ChaosTerrain`, a pure function of seed and coordinates with no Minecraft dependencies, so neighbouring chunks always line up and it is safe on any worldgen thread.
+- **Return portals.** Placed near x=8, z=8 in the destination, with arrivals centered in the portal plane. Void and floating dimensions get a small stone platform automatically.
+- **Custom worldgen.** The mod registers its own `ChunkGenerator` and `BiomeSource` types, a `farm_outposts` structure set, and seed-driven custom structures. Chaotic terrain lives in `ChaosTerrain`, a pure function of seed and coordinates with no Minecraft dependencies, so neighbouring chunks line up and generation is safe on any worldgen thread.
 - **Mixins.** Three: `NetherPortalMixin` (book detection), `WeatherCycleMixin` and `MinecraftServerAccessor` (runtime dimension access).
 
 ### Project layout
@@ -236,10 +244,10 @@ src/main/java/com/jrock/infinity/
 ├── mixin/       Portal, weather and server-access mixins
 └── worldgen/    Chunk generators, ChaosTerrain, biome source, block palettes
 src/main/resources/
-├── assets/endless_portals/   Icon, models, blockstates, animated textures, lang
+├── assets/endless_portals/   Icon, models, blockstates, rainbow bookshelf textures, lang
 └── data/endless_portals/     Dimensions, dimension types, recipes, loot tables, structure set
 tools/
-├── gen_textures.py   Regenerates every animated rainbow texture
+├── gen_textures.py   Regenerates the rainbow bookshelf textures and portal models
 ├── gen_icon.py       Regenerates the mod icon
 ├── package.sh        Builds the release zip (jar + README + install notes)
 └── apply_update.py   One-shot migration script

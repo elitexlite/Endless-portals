@@ -1,6 +1,7 @@
 package com.jrock.infinity.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -35,6 +36,12 @@ public class EndlessPortalBlockEntity extends BlockEntity {
     public void setArrivalPos(BlockPos pos) {
         this.arrivalPos = pos;
         setChanged();
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, EndlessPortalBlockEntity portal) {
+        if ((level.getGameTime() & 1L) != 0) return;
+        int color = (state.getValue(EndlessPortalBlock.COLOR) + 1) % 32;
+        level.setBlock(pos, state.setValue(EndlessPortalBlock.COLOR, color), 2);
     }
 
     @Override
