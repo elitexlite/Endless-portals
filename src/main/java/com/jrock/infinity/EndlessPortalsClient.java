@@ -5,7 +5,7 @@ import com.jrock.infinity.block.ModBlocks;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 
 import java.util.List;
 
@@ -19,7 +19,7 @@ public class EndlessPortalsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        Minecraft.getInstance().getBlockColors().register(
+        BlockColorRegistry.register(
                 List.of(state -> rainbowColor(state.getValue(EndlessPortalBlock.COLOR))),
                 ModBlocks.ENDLESS_PORTAL
         );
