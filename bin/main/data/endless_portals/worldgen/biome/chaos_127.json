@@ -1,0 +1,74 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:llama",
+              "weight": 4
+            },
+            {
+              "count": 2,
+              "type": "minecraft:fox",
+              "weight": 5
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:hoglin",
+              "weight": 20
+            },
+            {
+              "count": 2,
+              "type": "minecraft:vindicator",
+              "weight": 38
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#3f3f3f",
+    "minecraft:visual/sky_color": "#5e5e5e",
+    "minecraft:visual/water_fog_color": "#2c351a"
+  },
+  "carvers": [],
+  "downfall": 0.57,
+  "effects": {
+    "dry_foliage_color": "#eb77cc",
+    "foliage_color": "#dc2442",
+    "grass_color": "#6f6f6f",
+    "water_color": "#bebdc1"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.41
+}

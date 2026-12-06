@@ -1,0 +1,94 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.note_block.bell",
+        "tick_chance": 0.001
+      },
+      "loop": "minecraft:ambient.nether_wastes.loop"
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:frog",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:silverfish",
+              "weight": 18
+            },
+            {
+              "count": 3,
+              "type": "minecraft:drowned",
+              "weight": 59
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:evoker",
+              "weight": 40
+            },
+            {
+              "count": 1,
+              "type": "minecraft:wither_skeleton",
+              "weight": 48
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombie",
+              "weight": 45
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ff4036",
+    "minecraft:visual/sky_color": "#ff0099",
+    "minecraft:visual/water_fog_color": "#123621"
+  },
+  "carvers": [],
+  "downfall": 0.12,
+  "effects": {
+    "dry_foliage_color": "#37ec86",
+    "foliage_color": "#604cd1",
+    "grass_color": "#bdec00",
+    "water_color": "#ca9c00"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.44
+}

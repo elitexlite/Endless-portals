@@ -1,0 +1,117 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.creeper.primed",
+        "tick_chance": 0.0005
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.nether.basalt_deltas"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:chicken",
+              "weight": 10
+            },
+            {
+              "count": 1,
+              "type": "minecraft:cow",
+              "weight": 8
+            },
+            {
+              "count": 4,
+              "type": "minecraft:rabbit",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:guardian",
+              "weight": 90
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:tropical_fish",
+              "weight": 8
+            },
+            {
+              "count": {
+                "max_inclusive": 8,
+                "min_inclusive": 7,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:salmon",
+              "weight": 6
+            },
+            {
+              "count": 4,
+              "type": "minecraft:cod",
+              "weight": 12
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:mycelium"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#b42d2d",
+    "minecraft:visual/sky_color": "#a01f1f",
+    "minecraft:visual/water_fog_color": "#355d2e"
+  },
+  "carvers": [],
+  "downfall": 0.19,
+  "effects": {
+    "dry_foliage_color": "#12957d",
+    "foliage_color": "#89542f",
+    "grass_color": "#eba947",
+    "water_color": "#e6d112"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.44
+}

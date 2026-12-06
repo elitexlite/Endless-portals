@@ -1,0 +1,88 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombified_piglin",
+              "weight": 21
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 7,
+              "type": "minecraft:pufferfish",
+              "weight": 10
+            },
+            {
+              "count": 5,
+              "type": "minecraft:salmon",
+              "weight": 13
+            },
+            {
+              "count": {
+                "max_inclusive": 10,
+                "min_inclusive": 7,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:tropical_fish",
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:crimson_spore"
+          },
+          "probability": 0.1
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#ca0a0a",
+    "minecraft:visual/sky_color": "#a63b2d",
+    "minecraft:visual/water_fog_color": "#040b0f"
+  },
+  "carvers": [],
+  "downfall": 0.03,
+  "effects": {
+    "dry_foliage_color": "#0728ca",
+    "foliage_color": "#31918d",
+    "grass_color": "#8b26bb",
+    "water_color": "#21d71d"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.35
+}

@@ -1,0 +1,141 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.game"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:frog",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:mule",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 4
+            },
+            {
+              "count": 4,
+              "type": "minecraft:goat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:pillager",
+              "weight": 68
+            },
+            {
+              "count": 2,
+              "type": "minecraft:silverfish",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:slime",
+              "weight": 37
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:enderman",
+              "weight": 55
+            },
+            {
+              "count": 1,
+              "type": "minecraft:blaze",
+              "weight": 58
+            },
+            {
+              "count": 4,
+              "type": "minecraft:ravager",
+              "weight": 82
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zoglin",
+              "weight": 21
+            },
+            {
+              "count": 1,
+              "type": "minecraft:ender_dragon",
+              "weight": 1
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 4,
+              "type": "minecraft:cod",
+              "weight": 11
+            },
+            {
+              "count": 7,
+              "type": "minecraft:pufferfish",
+              "weight": 8
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#74194f",
+    "minecraft:visual/sky_color": "#b704a5",
+    "minecraft:visual/water_fog_color": "#031603"
+  },
+  "carvers": [],
+  "downfall": 0.77,
+  "effects": {
+    "dry_foliage_color": "#c1763b",
+    "foliage_color": "#854516",
+    "grass_color": "#630089",
+    "water_color": "#c600dc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.03
+}

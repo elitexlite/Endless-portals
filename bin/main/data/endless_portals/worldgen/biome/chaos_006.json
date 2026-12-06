@@ -1,0 +1,82 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:bee",
+              "weight": 9
+            },
+            {
+              "count": 4,
+              "type": "minecraft:llama",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:parrot",
+              "weight": 5
+            },
+            {
+              "count": 1,
+              "type": "minecraft:turtle",
+              "weight": 12
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:enderman",
+              "weight": 21
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#122c2d",
+    "minecraft:visual/sky_color": "#010a13",
+    "minecraft:visual/water_fog_color": "#48280a"
+  },
+  "carvers": [],
+  "downfall": 0.06,
+  "effects": {
+    "dry_foliage_color": "#b63da8",
+    "foliage_color": "#138a0d",
+    "grass_color": "#160738",
+    "water_color": "#5a1831"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.98
+}

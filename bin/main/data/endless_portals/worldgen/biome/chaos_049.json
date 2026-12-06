@@ -1,0 +1,101 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.001
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.nether.warped_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:armadillo",
+              "weight": 10
+            },
+            {
+              "count": 4,
+              "type": "minecraft:trader_llama",
+              "weight": 6
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:creeper",
+              "weight": 84
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:hoglin",
+              "weight": 30
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:magma_cube",
+              "weight": 62
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#4318ff",
+    "minecraft:visual/sky_color": "#7600ff",
+    "minecraft:visual/water_fog_color": "#090e05"
+  },
+  "carvers": [],
+  "downfall": 0.49,
+  "effects": {
+    "dry_foliage_color": "#9bdc4c",
+    "foliage_color": "#a47c33",
+    "grass_color": "#21f900",
+    "water_color": "#f2b700"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.08
+}

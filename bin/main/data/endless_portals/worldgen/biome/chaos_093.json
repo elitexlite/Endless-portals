@@ -1,0 +1,110 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.overworld.flower_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:mule",
+              "weight": 11
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:strider",
+              "weight": 7
+            },
+            {
+              "count": 2,
+              "type": "minecraft:frog",
+              "weight": 7
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:piglin_brute",
+              "weight": 78
+            },
+            {
+              "count": 2,
+              "type": "minecraft:creeper",
+              "weight": 30
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pillager",
+              "weight": 71
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 3,
+              "type": "minecraft:dolphin",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:squid",
+              "weight": 14
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#08062f",
+    "minecraft:visual/sky_color": "#0d0022",
+    "minecraft:visual/water_fog_color": "#233705"
+  },
+  "carvers": [],
+  "downfall": 0.26,
+  "effects": {
+    "dry_foliage_color": "#a66190",
+    "foliage_color": "#f51604",
+    "grass_color": "#72593b",
+    "water_color": "#31152b"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.12
+}

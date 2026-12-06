@@ -1,0 +1,107 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:allay",
+              "weight": 6
+            },
+            {
+              "count": 3,
+              "type": "minecraft:wandering_trader",
+              "weight": 14
+            },
+            {
+              "count": 1,
+              "type": "minecraft:turtle",
+              "weight": 7
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:silverfish",
+              "weight": 28
+            },
+            {
+              "count": 1,
+              "type": "minecraft:illusioner",
+              "weight": 83
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombified_piglin",
+              "weight": 70
+            },
+            {
+              "count": 2,
+              "type": "minecraft:piglin",
+              "weight": 40
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:enderman",
+              "weight": 85
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:husk",
+              "weight": 7
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 3,
+              "type": "minecraft:dolphin",
+              "weight": 11
+            },
+            {
+              "count": 4,
+              "type": "minecraft:squid",
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#b83a3a",
+    "minecraft:visual/sky_color": "#e13b24",
+    "minecraft:visual/water_fog_color": "#422d0b"
+  },
+  "carvers": [],
+  "downfall": 0.16,
+  "effects": {
+    "dry_foliage_color": "#eea152",
+    "foliage_color": "#913272",
+    "grass_color": "#ce03d3",
+    "water_color": "#1ca151"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.04
+}

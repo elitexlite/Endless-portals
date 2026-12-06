@@ -1,0 +1,99 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.horse.death",
+        "tick_chance": 0.0111
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:breeze",
+              "weight": 73
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombified_piglin",
+              "weight": 6
+            },
+            {
+              "count": 1,
+              "type": "minecraft:enderman",
+              "weight": 44
+            },
+            {
+              "count": 3,
+              "type": "minecraft:vex",
+              "weight": 31
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:hoglin",
+              "weight": 22
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#3e2437",
+    "minecraft:visual/sky_color": "#330636",
+    "minecraft:visual/water_fog_color": "#244a22"
+  },
+  "carvers": [],
+  "downfall": 0.99,
+  "effects": {
+    "dry_foliage_color": "#548102",
+    "foliage_color": "#9aea1c",
+    "grass_color": "#547f29",
+    "water_color": "#2a5005"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.09
+}

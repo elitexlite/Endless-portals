@@ -1,0 +1,101 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.jagged_peaks"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:chicken",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:phantom",
+              "weight": 8
+            },
+            {
+              "count": 2,
+              "type": "minecraft:husk",
+              "weight": 31
+            },
+            {
+              "count": 1,
+              "type": "minecraft:pillager",
+              "weight": 35
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 3,
+              "type": "minecraft:cod",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 7,
+                "min_inclusive": 6,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:salmon",
+              "weight": 15
+            },
+            {
+              "count": {
+                "max_inclusive": 7,
+                "min_inclusive": 5,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:tropical_fish",
+              "weight": 11
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 4,
+              "type": "minecraft:dolphin",
+              "weight": 13
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#cbe5ff",
+    "minecraft:visual/sky_color": "#8a95e2",
+    "minecraft:visual/water_fog_color": "#343213"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "dry_foliage_color": "#852962",
+    "foliage_color": "#891320",
+    "grass_color": "#85b247",
+    "water_color": "#31c1c1"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.47
+}

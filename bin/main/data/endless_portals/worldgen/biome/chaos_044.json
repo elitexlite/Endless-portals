@@ -1,0 +1,116 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.old_growth_taiga"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:rabbit",
+              "weight": 6
+            },
+            {
+              "count": 4,
+              "type": "minecraft:mooshroom",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:chicken",
+              "weight": 9
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cow",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:zombified_piglin",
+              "weight": 98
+            },
+            {
+              "count": 1,
+              "type": "minecraft:silverfish",
+              "weight": 12
+            },
+            {
+              "count": 2,
+              "type": "minecraft:vindicator",
+              "weight": 30
+            },
+            {
+              "count": 4,
+              "type": "minecraft:cave_spider",
+              "weight": 15
+            },
+            {
+              "count": 4,
+              "type": "minecraft:vex",
+              "weight": 98
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:glow"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#ff0b28",
+    "minecraft:visual/sky_color": "#ff00e1",
+    "minecraft:visual/water_fog_color": "#075810"
+  },
+  "carvers": [],
+  "downfall": 0.63,
+  "effects": {
+    "dry_foliage_color": "#f2131d",
+    "foliage_color": "#69eaa3",
+    "grass_color": "#57b700",
+    "water_color": "#fc7c00"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.06
+}

@@ -1,0 +1,136 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 1200,
+        "min_delay": 600,
+        "sound": "minecraft:music.end"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sheep",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:allay",
+              "weight": 14
+            },
+            {
+              "count": 1,
+              "type": "minecraft:horse",
+              "weight": 7
+            },
+            {
+              "count": 3,
+              "type": "minecraft:armadillo",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:wandering_trader",
+              "weight": 8
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:spider",
+              "weight": 92
+            },
+            {
+              "count": 3,
+              "type": "minecraft:illusioner",
+              "weight": 14
+            },
+            {
+              "count": 2,
+              "type": "minecraft:evoker",
+              "weight": 87
+            },
+            {
+              "count": 2,
+              "type": "minecraft:phantom",
+              "weight": 56
+            },
+            {
+              "count": 1,
+              "type": "minecraft:creaking",
+              "weight": 57
+            },
+            {
+              "count": 1,
+              "type": "minecraft:drowned",
+              "weight": 24
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:tropical_fish",
+              "weight": 10
+            },
+            {
+              "count": 5,
+              "type": "minecraft:pufferfish",
+              "weight": 7
+            },
+            {
+              "count": 6,
+              "type": "minecraft:cod",
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ce1082",
+    "minecraft:visual/sky_color": "#cf3060",
+    "minecraft:visual/water_fog_color": "#09160a"
+  },
+  "carvers": [],
+  "downfall": 0.55,
+  "effects": {
+    "dry_foliage_color": "#b65043",
+    "foliage_color": "#38bd7a",
+    "grass_color": "#eca53a",
+    "water_color": "#19bf5b"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.83
+}

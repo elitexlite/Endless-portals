@@ -1,0 +1,97 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.note_block.bell",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.basalt_deltas.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:wolf",
+              "weight": 12
+            },
+            {
+              "count": 4,
+              "type": "minecraft:panda",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:polar_bear",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": 2,
+              "type": "minecraft:zombified_piglin",
+              "weight": 70
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.05
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#9c3131",
+    "minecraft:visual/sky_color": "#f53636",
+    "minecraft:visual/water_fog_color": "#021306"
+  },
+  "carvers": [],
+  "downfall": 0.65,
+  "effects": {
+    "dry_foliage_color": "#95fceb",
+    "foliage_color": "#81f00f",
+    "grass_color": "#a806ab",
+    "water_color": "#18ae15"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.25
+}

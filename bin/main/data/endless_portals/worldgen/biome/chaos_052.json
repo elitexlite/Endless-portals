@@ -1,0 +1,121 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:wandering_trader",
+              "weight": 13
+            },
+            {
+              "count": 3,
+              "type": "minecraft:fox",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:zombie_horse",
+              "weight": 9
+            },
+            {
+              "count": 2,
+              "type": "minecraft:camel",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:vex",
+              "weight": 96
+            },
+            {
+              "count": 2,
+              "type": "minecraft:cave_spider",
+              "weight": 56
+            },
+            {
+              "count": 3,
+              "type": "minecraft:guardian",
+              "weight": 16
+            },
+            {
+              "count": 4,
+              "type": "minecraft:creaking",
+              "weight": 65
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:magma_cube",
+              "weight": 79
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zoglin",
+              "weight": 73
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#213d11",
+    "minecraft:visual/sky_color": "#212914",
+    "minecraft:visual/water_fog_color": "#0a0217"
+  },
+  "carvers": [],
+  "downfall": 0.92,
+  "effects": {
+    "dry_foliage_color": "#8f4e2f",
+    "foliage_color": "#2facaf",
+    "grass_color": "#1d3d24",
+    "water_color": "#2f5319"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.34
+}

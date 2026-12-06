@@ -1,0 +1,116 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.wither.ambient",
+        "tick_chance": 0.001
+      },
+      "loop": "minecraft:ambient.nether_wastes.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.crimson_forest"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cat",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:armadillo",
+              "weight": 5
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:witch",
+              "weight": 42
+            },
+            {
+              "count": 4,
+              "type": "minecraft:bogged",
+              "weight": 77
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pillager",
+              "weight": 47
+            },
+            {
+              "count": 2,
+              "type": "minecraft:illusioner",
+              "weight": 61
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombified_piglin",
+              "weight": 89
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#9dff44",
+    "minecraft:visual/sky_color": "#0bff00",
+    "minecraft:visual/water_fog_color": "#200921"
+  },
+  "carvers": [],
+  "downfall": 0.72,
+  "effects": {
+    "dry_foliage_color": "#9c1950",
+    "foliage_color": "#1306ac",
+    "grass_color": "#df00a4",
+    "water_color": "#002fc5"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.6
+}

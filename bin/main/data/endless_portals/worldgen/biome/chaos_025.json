@@ -1,0 +1,132 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.portal.ambient",
+        "tick_chance": 0.001
+      },
+      "loop": "minecraft:ambient.crimson_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 4000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:goat",
+              "weight": 5
+            },
+            {
+              "count": 4,
+              "type": "minecraft:camel",
+              "weight": 6
+            },
+            {
+              "count": 4,
+              "type": "minecraft:parrot",
+              "weight": 6
+            },
+            {
+              "count": 3,
+              "type": "minecraft:armadillo",
+              "weight": 13
+            },
+            {
+              "count": 2,
+              "type": "minecraft:strider",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:ravager",
+              "weight": 80
+            },
+            {
+              "count": 4,
+              "type": "minecraft:zombie_villager",
+              "weight": 78
+            },
+            {
+              "count": 1,
+              "type": "minecraft:shulker",
+              "weight": 92
+            },
+            {
+              "count": 4,
+              "type": "minecraft:husk",
+              "weight": 60
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pillager",
+              "weight": 96
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 4,
+              "type": "minecraft:squid",
+              "weight": 7
+            },
+            {
+              "count": 1,
+              "type": "minecraft:dolphin",
+              "weight": 4
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#929292",
+    "minecraft:visual/sky_color": "#acacac",
+    "minecraft:visual/water_fog_color": "#59231b"
+  },
+  "carvers": [],
+  "downfall": 0.64,
+  "effects": {
+    "dry_foliage_color": "#a0713b",
+    "foliage_color": "#23a704",
+    "grass_color": "#adadad",
+    "water_color": "#606060"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.01
+}

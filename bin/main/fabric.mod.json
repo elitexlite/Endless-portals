@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "endless_portals",
+  "version": "${version}",
+  "name": "Endless Portals",
+  "description": "Throw a written book into a Nether Portal and walk into a world written by its words. A Fabric port of the 20w14∞ April Fools snapshot, with an infinite rainbow bookshelf.",
+  "authors": [
+    "jrock"
+  ],
+  "contact": {
+    "homepage": "https://github.com/elitexlite/Endless-portals",
+    "sources": "https://github.com/elitexlite/Endless-portals",
+    "issues": "https://github.com/elitexlite/Endless-portals/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.jrock.infinity.EndlessPortals"
+    ],
+    "client": [
+      "com.jrock.infinity.EndlessPortalsClient"
+    ]
+  },
+  "mixins": [
+    "endless_portals.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  },
+  "icon": "assets/endless_portals/icon.png"
+}

@@ -1,0 +1,101 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:armadillo",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:goat",
+              "weight": 6
+            },
+            {
+              "count": 2,
+              "type": "minecraft:wandering_trader",
+              "weight": 11
+            },
+            {
+              "count": 2,
+              "type": "minecraft:turtle",
+              "weight": 7
+            },
+            {
+              "count": 4,
+              "type": "minecraft:parrot",
+              "weight": 9
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:drowned",
+              "weight": 98
+            },
+            {
+              "count": 3,
+              "type": "minecraft:skeleton",
+              "weight": 76
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:tropical_fish",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 7,
+                "min_inclusive": 6,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 20
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ff2e04",
+    "minecraft:visual/sky_color": "#ff3a00",
+    "minecraft:visual/water_fog_color": "#0a2026"
+  },
+  "carvers": [],
+  "downfall": 0.1,
+  "effects": {
+    "dry_foliage_color": "#24805d",
+    "foliage_color": "#025fe2",
+    "grass_color": "#00b46e",
+    "water_color": "#00edda"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.8
+}

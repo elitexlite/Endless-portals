@@ -1,0 +1,125 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:camel",
+              "weight": 8
+            },
+            {
+              "count": 4,
+              "type": "minecraft:chicken",
+              "weight": 8
+            },
+            {
+              "count": 1,
+              "type": "minecraft:wolf",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:ravager",
+              "weight": 38
+            },
+            {
+              "count": 4,
+              "type": "minecraft:phantom",
+              "weight": 57
+            },
+            {
+              "count": 2,
+              "type": "minecraft:piglin",
+              "weight": 55
+            },
+            {
+              "count": 2,
+              "type": "minecraft:magma_cube",
+              "weight": 66
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:tropical_fish",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:salmon",
+              "weight": 17
+            },
+            {
+              "count": {
+                "max_inclusive": 8,
+                "min_inclusive": 6,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 14
+            },
+            {
+              "count": 7,
+              "type": "minecraft:cod",
+              "weight": 7
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:crimson_spore"
+          },
+          "probability": 0.005
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#3d3415",
+    "minecraft:visual/sky_color": "#111603",
+    "minecraft:visual/water_fog_color": "#11092a"
+  },
+  "carvers": [],
+  "downfall": 0.75,
+  "effects": {
+    "dry_foliage_color": "#3fb692",
+    "foliage_color": "#4c9972",
+    "grass_color": "#224227",
+    "water_color": "#0a4713"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.46
+}

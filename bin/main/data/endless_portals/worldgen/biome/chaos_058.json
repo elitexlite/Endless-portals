@@ -1,0 +1,87 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:allay",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": 3,
+              "type": "minecraft:zombified_piglin",
+              "weight": 70
+            },
+            {
+              "count": 4,
+              "type": "minecraft:stray",
+              "weight": 56
+            },
+            {
+              "count": 1,
+              "type": "minecraft:endermite",
+              "weight": 76
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:warped_spore"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#99411b",
+    "minecraft:visual/sky_color": "#cc1919",
+    "minecraft:visual/water_fog_color": "#09352f"
+  },
+  "carvers": [],
+  "downfall": 0.27,
+  "effects": {
+    "dry_foliage_color": "#e473e0",
+    "foliage_color": "#37c230",
+    "grass_color": "#bb8636",
+    "water_color": "#07b64d"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.46
+}

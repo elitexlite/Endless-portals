@@ -1,0 +1,109 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.crimson_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:polar_bear",
+              "weight": 5
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:stray",
+              "weight": 69
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cave_spider",
+              "weight": 66
+            },
+            {
+              "count": 1,
+              "type": "minecraft:evoker",
+              "weight": 40
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:guardian",
+              "weight": 59
+            },
+            {
+              "count": 4,
+              "type": "minecraft:spider",
+              "weight": 14
+            },
+            {
+              "count": 2,
+              "type": "minecraft:ravager",
+              "weight": 91
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "probability": 0.05
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#2db7ff",
+    "minecraft:visual/sky_color": "#00ff83",
+    "minecraft:visual/water_fog_color": "#2b0417"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "dry_foliage_color": "#883032",
+    "foliage_color": "#d69334",
+    "grass_color": "#cb7f00",
+    "water_color": "#e6008a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.07
+}

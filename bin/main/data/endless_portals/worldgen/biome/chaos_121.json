@@ -1,0 +1,127 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.nether.soul_sand_valley"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cow",
+              "weight": 4
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:strider",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:magma_cube",
+              "weight": 41
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:hoglin",
+              "weight": 49
+            },
+            {
+              "count": 2,
+              "type": "minecraft:drowned",
+              "weight": 53
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:piglin",
+              "weight": 16
+            },
+            {
+              "count": 1,
+              "type": "minecraft:zoglin",
+              "weight": 100
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:slime",
+              "weight": 79
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 6,
+              "type": "minecraft:salmon",
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#d1efff",
+    "minecraft:visual/sky_color": "#6385ef",
+    "minecraft:visual/water_fog_color": "#081e00"
+  },
+  "carvers": [],
+  "downfall": 0.78,
+  "effects": {
+    "dry_foliage_color": "#24898c",
+    "foliage_color": "#60aef4",
+    "grass_color": "#84a43f",
+    "water_color": "#484ecc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": -0.16
+}

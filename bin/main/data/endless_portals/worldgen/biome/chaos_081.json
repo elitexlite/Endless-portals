@@ -1,0 +1,151 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:bee",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:allay",
+              "weight": 8
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:chicken",
+              "weight": 10
+            },
+            {
+              "count": 2,
+              "type": "minecraft:mooshroom",
+              "weight": 13
+            },
+            {
+              "count": 1,
+              "type": "minecraft:donkey",
+              "weight": 11
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creaking",
+              "weight": 56
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:piglin",
+              "weight": 46
+            },
+            {
+              "count": 1,
+              "type": "minecraft:silverfish",
+              "weight": 79
+            },
+            {
+              "count": 1,
+              "type": "minecraft:zoglin",
+              "weight": 58
+            },
+            {
+              "count": 2,
+              "type": "minecraft:vindicator",
+              "weight": 6
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": {
+                "max_inclusive": 8,
+                "min_inclusive": 5,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 8
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:salmon",
+              "weight": 9
+            },
+            {
+              "count": 5,
+              "type": "minecraft:cod",
+              "weight": 13
+            }
+          ],
+          "water_creature": [
+            {
+              "count": 1,
+              "type": "minecraft:squid",
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#9c9c9c",
+    "minecraft:visual/sky_color": "#bfbfbf",
+    "minecraft:visual/water_fog_color": "#246660"
+  },
+  "carvers": [],
+  "downfall": 0.2,
+  "effects": {
+    "dry_foliage_color": "#d97cd5",
+    "foliage_color": "#363ebd",
+    "grass_color": "#6d6d6d",
+    "water_color": "#867677"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.09
+}

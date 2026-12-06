@@ -1,0 +1,125 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.basalt_deltas.loop"
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 2,
+              "type": "minecraft:horse",
+              "weight": 11
+            },
+            {
+              "count": 2,
+              "type": "minecraft:llama",
+              "weight": 8
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:turtle",
+              "weight": 14
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:vex",
+              "weight": 64
+            },
+            {
+              "count": 2,
+              "type": "minecraft:blaze",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:endermite",
+              "weight": 65
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cave_spider",
+              "weight": 33
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:phantom",
+              "weight": 19
+            },
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:spider",
+              "weight": 77
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ff4528",
+    "minecraft:visual/sky_color": "#ff6b00",
+    "minecraft:visual/water_fog_color": "#162937"
+  },
+  "carvers": [],
+  "downfall": 0.95,
+  "effects": {
+    "dry_foliage_color": "#53900b",
+    "foliage_color": "#d95eee",
+    "grass_color": "#5a00c6",
+    "water_color": "#00b2e4"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 1.72
+}

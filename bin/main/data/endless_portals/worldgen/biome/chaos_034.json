@@ -1,0 +1,112 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:sniffer",
+              "weight": 6
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:strider",
+              "weight": 5
+            },
+            {
+              "count": 1,
+              "type": "minecraft:fox",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:breeze",
+              "weight": 98
+            },
+            {
+              "count": 2,
+              "type": "minecraft:spider",
+              "weight": 26
+            },
+            {
+              "count": 4,
+              "type": "minecraft:slime",
+              "weight": 12
+            },
+            {
+              "count": 4,
+              "type": "minecraft:guardian",
+              "weight": 98
+            },
+            {
+              "count": 2,
+              "type": "minecraft:magma_cube",
+              "weight": 37
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:endermite",
+              "weight": 62
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:witch",
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#42a2ff",
+    "minecraft:visual/sky_color": "#00e3ff",
+    "minecraft:visual/water_fog_color": "#561e17"
+  },
+  "carvers": [],
+  "downfall": 0.54,
+  "effects": {
+    "dry_foliage_color": "#b29d5f",
+    "foliage_color": "#ffdb69",
+    "grass_color": "#deee00",
+    "water_color": "#ec0042"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.41
+}

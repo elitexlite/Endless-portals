@@ -1,0 +1,134 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.05
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 12000,
+        "min_delay": 6000,
+        "sound": "minecraft:music.nether.basalt_deltas"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:horse",
+              "weight": 14
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:ocelot",
+              "weight": 8
+            },
+            {
+              "count": 3,
+              "type": "minecraft:goat",
+              "weight": 11
+            },
+            {
+              "count": 1,
+              "type": "minecraft:rabbit",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:ravager",
+              "weight": 95
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:bogged",
+              "weight": 22
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:slime",
+              "weight": 67
+            },
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:piglin",
+              "weight": 62
+            },
+            {
+              "count": 1,
+              "type": "minecraft:ender_dragon",
+              "weight": 4
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:crit"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#91360f",
+    "minecraft:visual/sky_color": "#d31d1d",
+    "minecraft:visual/water_fog_color": "#3a1f18"
+  },
+  "carvers": [],
+  "downfall": 0.94,
+  "effects": {
+    "dry_foliage_color": "#50a233",
+    "foliage_color": "#793493",
+    "grass_color": "#9e1dda",
+    "water_color": "#13d862"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.53
+}

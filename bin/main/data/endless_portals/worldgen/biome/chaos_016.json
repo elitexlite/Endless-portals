@@ -1,0 +1,68 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.wither.ambient",
+        "tick_chance": 0.0222
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:mooshroom",
+              "weight": 5
+            },
+            {
+              "count": 3,
+              "type": "minecraft:chicken",
+              "weight": 9
+            },
+            {
+              "count": 3,
+              "type": "minecraft:panda",
+              "weight": 3
+            }
+          ],
+          "monster": [
+            {
+              "count": 4,
+              "type": "minecraft:phantom",
+              "weight": 45
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ce6031",
+    "minecraft:visual/sky_color": "#ad220f",
+    "minecraft:visual/water_fog_color": "#360b1e"
+  },
+  "carvers": [],
+  "downfall": 0.69,
+  "effects": {
+    "dry_foliage_color": "#08209b",
+    "foliage_color": "#870c43",
+    "grass_color": "#d69738",
+    "water_color": "#9e9117"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.59
+}

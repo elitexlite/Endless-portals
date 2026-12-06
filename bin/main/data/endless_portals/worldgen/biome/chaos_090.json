@@ -1,0 +1,141 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.05
+      },
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.game"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 1,
+              "type": "minecraft:sniffer",
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 3,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creeper",
+              "weight": 53
+            },
+            {
+              "count": {
+                "max_inclusive": 6,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:stray",
+              "weight": 81
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:creaking",
+              "weight": 42
+            },
+            {
+              "count": 1,
+              "type": "minecraft:drowned",
+              "weight": 76
+            },
+            {
+              "count": 3,
+              "type": "minecraft:zombie_villager",
+              "weight": 12
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 2,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:slime",
+              "weight": 21
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": 7,
+              "type": "minecraft:tropical_fish",
+              "weight": 10
+            },
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 4,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 16
+            },
+            {
+              "count": 5,
+              "type": "minecraft:salmon",
+              "weight": 19
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#ffcbe4",
+    "minecraft:visual/sky_color": "#ffabb7",
+    "minecraft:visual/water_fog_color": "#092823"
+  },
+  "carvers": [],
+  "downfall": 0.51,
+  "effects": {
+    "dry_foliage_color": "#f679fb",
+    "foliage_color": "#2abf32",
+    "grass_color": "#ddff8f",
+    "water_color": "#baff9f"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.51
+}

@@ -1,0 +1,114 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.elder_guardian.curse",
+        "tick_chance": 0.0222
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 2000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 6000,
+        "min_delay": 3000,
+        "sound": "minecraft:music.overworld.meadow"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "count": 4,
+              "type": "minecraft:ocelot",
+              "weight": 13
+            }
+          ],
+          "monster": [
+            {
+              "count": 1,
+              "type": "minecraft:illusioner",
+              "weight": 8
+            },
+            {
+              "count": 2,
+              "type": "minecraft:zombie_villager",
+              "weight": 84
+            }
+          ],
+          "water_ambient": [
+            {
+              "count": {
+                "max_inclusive": 4,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:cod",
+              "weight": 12
+            },
+            {
+              "count": {
+                "max_inclusive": 8,
+                "min_inclusive": 7,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:pufferfish",
+              "weight": 11
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:electric_spark"
+          },
+          "probability": 0.1
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#44ff7b",
+    "minecraft:visual/sky_color": "#00ff38",
+    "minecraft:visual/water_fog_color": "#300f29"
+  },
+  "carvers": [],
+  "downfall": 0.94,
+  "effects": {
+    "dry_foliage_color": "#92fd05",
+    "foliage_color": "#da49d1",
+    "grass_color": "#8b00ca",
+    "water_color": "#f200cc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.99
+}

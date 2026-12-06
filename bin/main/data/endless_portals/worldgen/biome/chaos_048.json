@@ -1,0 +1,107 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.elder_guardian.curse",
+        "tick_chance": 0.0222
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 8000
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "count": 3,
+              "type": "minecraft:donkey",
+              "weight": 3
+            },
+            {
+              "count": 2,
+              "type": "minecraft:armadillo",
+              "weight": 11
+            },
+            {
+              "count": 3,
+              "type": "minecraft:fox",
+              "weight": 11
+            },
+            {
+              "count": 1,
+              "type": "minecraft:rabbit",
+              "weight": 6
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "max_inclusive": 5,
+                "min_inclusive": 3,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:piglin_brute",
+              "weight": 15
+            },
+            {
+              "count": 4,
+              "type": "minecraft:ghast",
+              "weight": 90
+            },
+            {
+              "count": {
+                "max_inclusive": 2,
+                "min_inclusive": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:zombie_villager",
+              "weight": 88
+            },
+            {
+              "count": 3,
+              "type": "minecraft:slime",
+              "weight": 97
+            },
+            {
+              "count": 4,
+              "type": "minecraft:vex",
+              "weight": 9
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#737373",
+    "minecraft:visual/sky_color": "#777777",
+    "minecraft:visual/water_fog_color": "#4d1122"
+  },
+  "carvers": [],
+  "downfall": 0.97,
+  "effects": {
+    "dry_foliage_color": "#548910",
+    "foliage_color": "#ad5510",
+    "grass_color": "#999999",
+    "water_color": "#b2bdba"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 1.56
+}
