@@ -66,13 +66,28 @@
             "type": "minecraft:firework"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.005
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#883917",
     "minecraft:visual/sky_color": "#c62b2b",
-    "minecraft:visual/water_fog_color": "#1e120d"
+    "minecraft:visual/sky_fog_end_distance": 38.0,
+    "minecraft:visual/water_fog_color": "#1e120d",
+    "minecraft:visual/water_fog_end_distance": 57.0,
+    "minecraft:visual/water_fog_start_distance": 4.0
   },
   "carvers": [],
   "downfall": 0.37,

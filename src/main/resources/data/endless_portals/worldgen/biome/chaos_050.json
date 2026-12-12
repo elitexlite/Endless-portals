@@ -131,11 +131,31 @@
             "type": "minecraft:squid_ink"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:angry_villager"
+          },
+          "probability": 0.1
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#080808",
+    "minecraft:visual/fog_end_distance": 126.0,
+    "minecraft:visual/fog_start_distance": 11.0,
     "minecraft:visual/sky_color": "#2d2d2d",
     "minecraft:visual/water_fog_color": "#4b135c"
   },

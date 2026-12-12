@@ -108,11 +108,19 @@
             "type": "minecraft:end_rod"
           },
           "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#480dff",
+    "minecraft:visual/fog_end_distance": 116.0,
+    "minecraft:visual/fog_start_distance": 13.0,
     "minecraft:visual/sky_color": "#0099ff",
     "minecraft:visual/water_fog_color": "#65442f"
   },

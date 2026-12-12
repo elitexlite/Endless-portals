@@ -115,13 +115,23 @@
             "type": "minecraft:flame"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:firefly"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#ffca1f",
+    "minecraft:visual/fog_end_distance": 139.0,
+    "minecraft:visual/fog_start_distance": 12.0,
     "minecraft:visual/sky_color": "#ff5e00",
-    "minecraft:visual/water_fog_color": "#05344f"
+    "minecraft:visual/water_fog_color": "#05344f",
+    "minecraft:visual/water_fog_end_distance": 10.0,
+    "minecraft:visual/water_fog_start_distance": 0.0
   },
   "carvers": [],
   "downfall": 0.05,

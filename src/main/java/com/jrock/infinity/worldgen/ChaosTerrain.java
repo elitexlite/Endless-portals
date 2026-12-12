@@ -70,11 +70,12 @@ public final class ChaosTerrain {
     private final int lavaLevel;
     private final int[] layerMat, layerTop;     // Layers family
     private final boolean layerHills;
+    private final FarTerrain far;          // Far Lands, chunk errors, corrupt biomes ...
     private final int[][] pillars;              // End family: {x, z, radius, height}
 
     public ChaosTerrain(long seed, int style) {
         this.seed = seed;
-        this.style = Math.floorMod(style, STYLE_COUNT);
+        this.style = Math.floorMod(style, STYLE_COUNT + FarTerrain.COUNT);
         long h = mix(seed ^ 0xA5A5A5A5DEADBEEFL);
         this.hs = 0.7 + 0.9 * unit(h);
         this.vs = 0.8 + 0.5 * unit(mix(h));
@@ -119,6 +120,7 @@ public final class ChaosTerrain {
             pil[i][3] = 16 + (int) (unit(mix(h + 130 + i)) * 40);        // height
         }
         this.pillars = pil;
+        this.far = new FarTerrain(seed, hs, vs);
     }
 
     public int style() { return style; }
@@ -157,7 +159,8 @@ public final class ChaosTerrain {
             case 7 -> cracked(x, z, out, top);
             case 8 -> nether(x, z, out);
             case 9 -> endIslands(x, z, out);
-            default -> layers(x, z, out);
+            case 10 -> layers(x, z, out);
+            default -> far.fill(style - STYLE_COUNT, x, z, out, top);
         }
     }
 

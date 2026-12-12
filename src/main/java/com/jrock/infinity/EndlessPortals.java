@@ -2,12 +2,14 @@ package com.jrock.infinity;
 
 import com.jrock.infinity.block.ModBlocks;
 import com.jrock.infinity.block.PortalBreakHandler;
+import com.jrock.infinity.dimension.DimensionLifecycle;
 import com.jrock.infinity.dimension.DimensionPhysics;
 import com.jrock.infinity.dimension.InfinityDimensionManager;
 import com.jrock.infinity.item.ModItems;
 import com.jrock.infinity.worldgen.InfinityBiomeSource;
 import com.jrock.infinity.worldgen.InfinityChunkGenerator;
 import com.jrock.infinity.worldgen.NamedChunkGenerator;
+import com.jrock.infinity.worldgen.StructureChaos;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -27,8 +29,14 @@ public class EndlessPortals implements ModInitializer {
         // Breaking any Endless Portal block (or its frame) removes the whole portal at once.
         PortalBreakHandler.register();
 
-        // Per-dimension gravity and jump strength (see DimensionProfile).
+        // Per-dimension gravity, jump strength and (matching) fall damage, see DimensionProfile.
         DimensionPhysics.register();
+
+        // Placing a block or dying in a procedural dimension makes it permanent.
+        DimensionLifecycle.register();
+
+        // Vanilla structures in procedural dimensions get their blocks swapped for random ones.
+        StructureChaos.register();
 
         InfinityBiomeSource.register();
         InfinityChunkGenerator.register();

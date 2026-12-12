@@ -46,6 +46,23 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:happy_villager"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#f4ffcc",
     "minecraft:visual/sky_color": "#feffaa",
     "minecraft:visual/water_fog_color": "#151536"

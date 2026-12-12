@@ -37,7 +37,8 @@ public enum NamedDimension {
     DARK        ("dark"),
     CLUBS       ("clubs"),
     CHECKERS    ("checkers"),
-    FARM        ("farm");
+    FARM        ("farm"),
+    FARLANDS    ("farlands");
 
     private final String id;
 

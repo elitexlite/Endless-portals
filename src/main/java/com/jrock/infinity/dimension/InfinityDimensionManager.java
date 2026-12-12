@@ -75,6 +75,7 @@ public final class InfinityDimensionManager {
     private static final Map<String, ResourceKey<Level>> ACTIVE_KEYS = new HashMap<>();
     private static final Map<UUID, ResourceKey<Level>> PLAYER_DIMENSIONS = new HashMap<>();
     private static final Set<String> PENDING_RETIREMENTS = new HashSet<>();
+    private static final Set<String> PENDING_DELETIONS = new HashSet<>();
     private static MinecraftServer server;
 
     /**
@@ -279,6 +280,7 @@ public final class InfinityDimensionManager {
     }
 
     private static void processPendingRetirements() {
+        processPendingDeletions();
         if (PENDING_RETIREMENTS.isEmpty()) return;
         for (String id : Set.copyOf(PENDING_RETIREMENTS)) {
             ResourceKey<Level> key = ACTIVE_KEYS.get(id);
@@ -293,6 +295,12 @@ public final class InfinityDimensionManager {
                 continue;
             }
             if (!level.players().isEmpty()) continue;
+            if (DimensionLifecycle.hasLooseItems(level)) {
+                // Items are still lying here (a death drop, a dropped stack): never delete this dimension.
+                server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE).protect(id);
+                PENDING_RETIREMENTS.remove(id);
+                continue;
+            }
             PENDING_RETIREMENTS.remove(id);
             retireDimension(id, key, level);
         }
@@ -349,6 +357,38 @@ public final class InfinityDimensionManager {
         server.getDataStorage().computeIfAbsent(DimensionUsageData.TYPE).remove(id);
         EndlessPortals.LOGGER.info("Deleted procedural dimension '{}' after fewer than {} blocks were mined.",
                 id, BLOCKS_TO_KEEP_DIMENSION);
+    }
+
+    /**
+     * Queues the deletion of a procedural dimension (a delete-code book was thrown into a portal leading to it).
+     * Runs at the end of the tick; players still inside are sent to the overworld spawn first.
+     *
+     * @return false if {@code id} is not a deletable (procedural, active) dimension
+     */
+    public static boolean requestDeletion(String id) {
+        if (server == null || !isProceduralId(id) || !ACTIVE_KEYS.containsKey(id)) return false;
+        PENDING_DELETIONS.add(id);
+        return true;
+    }
+
+    private static void processPendingDeletions() {
+        if (PENDING_DELETIONS.isEmpty()) return;
+        for (String id : Set.copyOf(PENDING_DELETIONS)) {
+            PENDING_DELETIONS.remove(id);
+            ResourceKey<Level> key = ACTIVE_KEYS.get(id);
+            ServerLevel level = key == null ? null : server.getLevel(key);
+            if (level == null) continue;
+            ServerLevel overworld = server.overworld();
+            BlockPos spawn = overworld.getRespawnData().pos();
+            overworld.getChunk(spawn.getX() >> 4, spawn.getZ() >> 4);
+            int y = overworld.getHeight(Heightmap.Types.MOTION_BLOCKING, spawn.getX(), spawn.getZ());
+            for (ServerPlayer player : List.copyOf(level.players())) {
+                player.teleportTo(overworld, spawn.getX() + 0.5, y, spawn.getZ() + 0.5,
+                        Set.<Relative>of(), player.getYRot(), player.getXRot(), false);
+            }
+            PENDING_RETIREMENTS.remove(id);
+            retireDimension(id, key, level);
+        }
     }
 
     private static boolean isProceduralId(String id) {

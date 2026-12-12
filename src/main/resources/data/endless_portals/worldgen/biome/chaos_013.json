@@ -65,13 +65,28 @@
             "type": "minecraft:white_ash"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:falling_nectar"
+          },
+          "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#3e2437",
     "minecraft:visual/sky_color": "#330636",
-    "minecraft:visual/water_fog_color": "#244a22"
+    "minecraft:visual/sky_fog_end_distance": 54.0,
+    "minecraft:visual/water_fog_color": "#244a22",
+    "minecraft:visual/water_fog_end_distance": 75.0,
+    "minecraft:visual/water_fog_start_distance": 4.0
   },
   "carvers": [],
   "downfall": 0.99,

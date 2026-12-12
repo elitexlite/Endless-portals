@@ -100,11 +100,19 @@
             "type": "minecraft:crit"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:falling_nectar"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#91360f",
+    "minecraft:visual/fog_end_distance": 46.0,
+    "minecraft:visual/fog_start_distance": 6.0,
     "minecraft:visual/sky_color": "#d31d1d",
     "minecraft:visual/water_fog_color": "#3a1f18"
   },

@@ -53,6 +53,16 @@ public final class DimensionUsageData extends SavedData {
         setDirty();
     }
 
+    /** Marks a dimension permanent: a block was placed, a player died there, items were left behind. */
+    public void protect(String dimensionId) {
+        if (blockBreaks.getOrDefault(dimensionId, 0) < PROTECTED) {
+            blockBreaks.put(dimensionId, PROTECTED);
+            setDirty();
+        }
+    }
+
+    public static final int PROTECTED = 1_000_000;
+
     public void remove(String dimensionId) {
         if (blockBreaks.remove(dimensionId) != null) setDirty();
     }

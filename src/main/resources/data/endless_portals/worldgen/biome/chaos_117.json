@@ -63,6 +63,8 @@
       "modifier": "overlay"
     },
     "minecraft:visual/fog_color": "#94ff3c",
+    "minecraft:visual/fog_end_distance": 93.0,
+    "minecraft:visual/fog_start_distance": 20.0,
     "minecraft:visual/sky_color": "#67ff00",
     "minecraft:visual/water_fog_color": "#150521"
   },

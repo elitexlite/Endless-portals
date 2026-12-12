@@ -72,8 +72,26 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:mycelium"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#dfffe5",
     "minecraft:visual/sky_color": "#cdffc9",
+    "minecraft:visual/sky_fog_end_distance": 99.0,
     "minecraft:visual/water_fog_color": "#1f0d20"
   },
   "carvers": [],

@@ -53,6 +53,12 @@
             "type": "minecraft:warped_spore"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:lava"
+          },
+          "probability": 0.05
         }
       ],
       "modifier": "append"

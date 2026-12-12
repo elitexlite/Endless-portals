@@ -54,11 +54,25 @@
             "type": "minecraft:crimson_spore"
           },
           "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:crimson_spore"
+          },
+          "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#ca0a0a",
+    "minecraft:visual/fog_end_distance": 73.0,
+    "minecraft:visual/fog_start_distance": 1.0,
     "minecraft:visual/sky_color": "#a63b2d",
     "minecraft:visual/water_fog_color": "#040b0f"
   },

@@ -33,13 +33,13 @@ public final class InfinityBlockPalette {
         // with terrain shape.
         Random rng = new Random(Long.rotateLeft(seed, 13) ^ 0x9e3779b97f4a7c15L);
 
-        primary = pick(rng, PRIMARY_POOL).defaultBlockState();
+        primary = pickAny(rng, PRIMARY_POOL);
 
         // 1-in-4 chance the surface matches primary, creating monochrome worlds.
-        surface = (rng.nextInt(4) == 0) ? primary : pick(rng, SURFACE_POOL).defaultBlockState();
+        surface = (rng.nextInt(4) == 0) ? primary : pickAny(rng, SURFACE_POOL);
 
         // Subsurface: half the time reuse primary, otherwise a softer transitional block.
-        subsurface = rng.nextBoolean() ? primary : pick(rng, SUBSURFACE_POOL).defaultBlockState();
+        subsurface = rng.nextBoolean() ? primary : pickAny(rng, SUBSURFACE_POOL);
     }
 
     public BlockState primary()    { return primary;    }
@@ -47,6 +47,15 @@ public final class InfinityBlockPalette {
     public BlockState subsurface() { return subsurface; }
 
     // ── Internal helpers ──────────────────────────────────────────────────────
+
+    /** 70% of the time ANY full block in the game (see BlockPool), otherwise a curated block. */
+    private static BlockState pickAny(Random rng, Block[] curated) {
+        if (rng.nextInt(100) < 70) {
+            java.util.List<BlockState> all = BlockPool.full();
+            return all.get(rng.nextInt(all.size()));
+        }
+        return pick(rng, curated).defaultBlockState();
+    }
 
     private static Block pick(Random rng, Block[] pool) {
         return pool[rng.nextInt(pool.length)];

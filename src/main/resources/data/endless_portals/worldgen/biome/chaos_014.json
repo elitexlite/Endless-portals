@@ -63,6 +63,12 @@
             "type": "minecraft:end_rod"
           },
           "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"

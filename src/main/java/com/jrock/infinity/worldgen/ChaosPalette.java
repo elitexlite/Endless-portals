@@ -12,18 +12,15 @@ import java.util.Random;
 /**
  * Turns {@link ChaosTerrain}'s abstract material codes into real blocks.
  *
- * <p>Each dimension shuffles a pool of unrelated blocks with its seed and takes 8 of them for the striped
- * "strata" and 4 for the "flora", so one dimension might be built of terracotta, amethyst and
- * moss while the next is basalt, honeycomb and blue ice.
- *
- * <p>Deliberately avoids anything that falls (sand, gravel), decays (leaves), or whose block names changed
- * across 26.x (dyed blocks, copper, wood sets).
+ * <p>Each dimension rolls its strata (8), flora (4) and glow block from <b>every block in the game</b>
+ * ({@link BlockPool}); about a quarter of the picks come from a curated list of classic building blocks so
+ * not everything is exotic. Avoids anything that falls, has a block entity or is a fluid.
  */
 final class ChaosPalette {
 
     private ChaosPalette() {}
 
-    private static List<Block> pool() {
+    private static List<Block> curated() {
         List<Block> p = new ArrayList<>();
         Collections.addAll(p,
                 Blocks.TERRACOTTA, Blocks.RED_SANDSTONE, Blocks.SANDSTONE, Blocks.GRANITE, Blocks.DIORITE,
@@ -38,8 +35,47 @@ final class ChaosPalette {
         return p;
     }
 
+    private static BlockState from(Random rng, List<BlockState> all, List<Block> curated, int anyPercent) {
+        if (rng.nextInt(100) < anyPercent) return all.get(rng.nextInt(all.size()));
+        return curated.get(rng.nextInt(curated.size())).defaultBlockState();
+    }
+
     /** @return an array indexed by {@link ChaosTerrain} material code. */
     static BlockState[] build(long seed, BlockState primary, BlockState surface, BlockState subsurface) {
+        BlockState[] s = base(primary, surface, subsurface);
+        Random rng = new Random(ChaosTerrain.mix(seed ^ 0x1CEB00DAL));
+        List<BlockState> glow = BlockPool.glowing();
+        s[ChaosTerrain.GLOW] = glow.get(rng.nextInt(glow.size()));
+
+        List<BlockState> full = BlockPool.full(), any = BlockPool.any();
+        List<Block> curated = curated();
+        for (int i = 0; i < ChaosTerrain.STRATA_COUNT; i++) {
+            s[ChaosTerrain.STRATA_BASE + i] = from(rng, full, curated, 75);
+        }
+        for (int i = 0; i < ChaosTerrain.FLORA_COUNT; i++) {
+            s[ChaosTerrain.FLORA_BASE + i] = from(rng, any, curated, 70);
+        }
+        return s;
+    }
+
+    /** A believable, vanilla-looking palette for the named {@code farlands} dimension. */
+    static BlockState[] buildNatural() {
+        BlockState[] s = base(Blocks.STONE.defaultBlockState(), Blocks.GRASS_BLOCK.defaultBlockState(),
+                Blocks.DIRT.defaultBlockState());
+        s[ChaosTerrain.GLOW] = Blocks.GLOWSTONE.defaultBlockState();
+        Block[] strata = {Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE, Blocks.COARSE_DIRT, Blocks.TUFF,
+                Blocks.CALCITE, Blocks.DEEPSLATE, Blocks.COAL_ORE};
+        for (int i = 0; i < ChaosTerrain.STRATA_COUNT; i++) {
+            s[ChaosTerrain.STRATA_BASE + i] = strata[i % strata.length].defaultBlockState();
+        }
+        Block[] flora = {Blocks.OAK_LOG, Blocks.MOSS_BLOCK, Blocks.RED_MUSHROOM_BLOCK, Blocks.BROWN_MUSHROOM_BLOCK};
+        for (int i = 0; i < ChaosTerrain.FLORA_COUNT; i++) {
+            s[ChaosTerrain.FLORA_BASE + i] = flora[i % flora.length].defaultBlockState();
+        }
+        return s;
+    }
+
+    private static BlockState[] base(BlockState primary, BlockState surface, BlockState subsurface) {
         BlockState[] s = new BlockState[ChaosTerrain.MATERIAL_COUNT];
         s[ChaosTerrain.AIR] = Blocks.AIR.defaultBlockState();
         s[ChaosTerrain.BEDROCK] = Blocks.BEDROCK.defaultBlockState();
@@ -49,19 +85,6 @@ final class ChaosPalette {
         s[ChaosTerrain.PRIMARY] = primary;
         s[ChaosTerrain.SURFACE] = surface;
         s[ChaosTerrain.SUBSURFACE] = subsurface;
-
-        Random rng = new Random(ChaosTerrain.mix(seed ^ 0x1CEB00DAL));
-        Block[] glow = {Blocks.GLOWSTONE, Blocks.SEA_LANTERN, Blocks.SHROOMLIGHT};
-        s[ChaosTerrain.GLOW] = glow[rng.nextInt(glow.length)].defaultBlockState();
-
-        List<Block> blocks = pool();
-        Collections.shuffle(blocks, rng);
-        for (int i = 0; i < ChaosTerrain.STRATA_COUNT; i++) {
-            s[ChaosTerrain.STRATA_BASE + i] = blocks.get(i).defaultBlockState();
-        }
-        for (int i = 0; i < ChaosTerrain.FLORA_COUNT; i++) {
-            s[ChaosTerrain.FLORA_BASE + i] = blocks.get(ChaosTerrain.STRATA_COUNT + i).defaultBlockState();
-        }
         return s;
     }
 }

@@ -1,5 +1,5 @@
 {
-  "ambient_light": 1.0,
+  "ambient_light": 0.8,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -40,10 +40,11 @@
     "minecraft:visual/cloud_color": "#cc92b3ff",
     "minecraft:visual/cloud_height": 123.56,
     "minecraft:visual/fog_color": "#b9ccf6",
-    "minecraft:visual/fog_end_distance": 56.0,
-    "minecraft:visual/fog_start_distance": 0.0,
+    "minecraft:visual/fog_end_distance": 129.0,
+    "minecraft:visual/fog_start_distance": 11.0,
     "minecraft:visual/moon_phase": "full_moon",
-    "minecraft:visual/sky_color": "#4379d7"
+    "minecraft:visual/sky_color": "#4379d7",
+    "minecraft:visual/sky_fog_end_distance": 128.0
   },
   "coordinate_scale": 1.0,
   "default_clock": "endless_portals:cycle_04",

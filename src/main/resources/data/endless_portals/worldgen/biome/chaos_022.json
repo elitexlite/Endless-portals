@@ -73,7 +73,32 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:crit"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:firework"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#ff4a46",
+    "minecraft:visual/fog_end_distance": 158.0,
+    "minecraft:visual/fog_start_distance": 4.0,
     "minecraft:visual/sky_color": "#ff0061",
     "minecraft:visual/water_fog_color": "#05110c"
   },

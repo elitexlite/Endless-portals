@@ -48,6 +48,24 @@
             "type": "minecraft:end_rod"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:small_flame"
+          },
+          "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:mycelium"
+          },
+          "probability": 0.1
         }
       ],
       "modifier": "append"

@@ -101,6 +101,24 @@
             "type": "minecraft:small_flame"
           },
           "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:bubble"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:firework"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"

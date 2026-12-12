@@ -582,5 +582,11 @@ def main():
         print("note:", w)
 
 
+try:  # optional extras: more fog, particle, colour and light variety
+    import chaos_extras
+    chaos_extras.install(sys.modules[__name__])
+except ImportError:
+    pass
+
 if __name__ == "__main__":
     main()

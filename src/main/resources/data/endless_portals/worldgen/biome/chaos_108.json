@@ -87,6 +87,18 @@
             "type": "minecraft:sneeze"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:angry_villager"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_lava"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"

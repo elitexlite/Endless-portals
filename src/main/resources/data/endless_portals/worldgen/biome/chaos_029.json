@@ -43,6 +43,24 @@
             "type": "minecraft:ash"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:portal"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:heart"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:falling_nectar"
+          },
+          "probability": 0.1
         }
       ],
       "modifier": "append"

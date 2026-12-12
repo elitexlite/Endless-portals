@@ -73,12 +73,33 @@
             "type": "minecraft:poof"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:snowflake"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_cosy_smoke"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#711488",
+    "minecraft:visual/fog_end_distance": 128.0,
+    "minecraft:visual/fog_start_distance": 13.0,
     "minecraft:visual/sky_color": "#611ca6",
+    "minecraft:visual/sky_fog_end_distance": 51.0,
     "minecraft:visual/water_fog_color": "#2a4710"
   },
   "carvers": [],

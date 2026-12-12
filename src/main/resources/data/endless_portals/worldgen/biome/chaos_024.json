@@ -130,6 +130,18 @@
             "type": "minecraft:heart"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:firefly"
+          },
+          "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_honey"
+          },
+          "probability": 0.05
         }
       ],
       "modifier": "append"

@@ -18,13 +18,15 @@
       "destroy_on_use": true
     },
     "minecraft:gameplay/water_evaporates": true,
-    "minecraft:visual/ambient_light_color": "#3b3638",
+    "minecraft:visual/ambient_light_color": "#3b242f",
     "minecraft:visual/default_dripstone_particle": {
       "type": "minecraft:dripping_dripstone_lava"
     },
-    "minecraft:visual/fog_end_distance": 199.0,
-    "minecraft:visual/fog_start_distance": 2.0,
-    "minecraft:visual/sky_light_color": "#335eff",
+    "minecraft:visual/fog_color": "#13460a",
+    "minecraft:visual/fog_end_distance": 135.0,
+    "minecraft:visual/fog_start_distance": 1.0,
+    "minecraft:visual/sky_fog_end_distance": 116.0,
+    "minecraft:visual/sky_light_color": "#f740cf",
     "minecraft:visual/sky_light_factor": 0.0
   },
   "cardinal_light": "nether",

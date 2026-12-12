@@ -62,11 +62,31 @@
             "type": "minecraft:end_rod"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:poof"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:falling_nectar"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#a13877",
+    "minecraft:visual/fog_end_distance": 42.0,
+    "minecraft:visual/fog_start_distance": 5.0,
     "minecraft:visual/sky_color": "#a82929",
     "minecraft:visual/water_fog_color": "#182801"
   },

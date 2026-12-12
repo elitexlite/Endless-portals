@@ -70,11 +70,19 @@
             "type": "minecraft:large_smoke"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:lava"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#c6d9ff",
+    "minecraft:visual/fog_end_distance": 38.0,
+    "minecraft:visual/fog_start_distance": 12.0,
     "minecraft:visual/sky_color": "#90e7eb",
     "minecraft:visual/water_fog_color": "#033615"
   },

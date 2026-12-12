@@ -90,11 +90,19 @@
             "type": "minecraft:crit"
           },
           "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_honey"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#871919",
+    "minecraft:visual/fog_end_distance": 112.0,
+    "minecraft:visual/fog_start_distance": 2.0,
     "minecraft:visual/sky_color": "#c22009",
     "minecraft:visual/water_fog_color": "#2f1140"
   },

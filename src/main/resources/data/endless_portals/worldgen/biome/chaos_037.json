@@ -99,13 +99,35 @@
             "type": "minecraft:squid_ink"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:cloud"
+          },
+          "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#473b27",
+    "minecraft:visual/fog_end_distance": 94.0,
+    "minecraft:visual/fog_start_distance": 16.0,
     "minecraft:visual/sky_color": "#190b0a",
-    "minecraft:visual/water_fog_color": "#061d1e"
+    "minecraft:visual/water_fog_color": "#061d1e",
+    "minecraft:visual/water_fog_end_distance": 51.0,
+    "minecraft:visual/water_fog_start_distance": 1.0
   },
   "carvers": [],
   "downfall": 0.89,

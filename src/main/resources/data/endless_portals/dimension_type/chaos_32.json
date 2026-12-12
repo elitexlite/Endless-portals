@@ -34,7 +34,9 @@
     "minecraft:visual/fog_color": "#151b13",
     "minecraft:visual/sky_color": "#0e100a",
     "minecraft:visual/sky_light_color": "#b06037",
-    "minecraft:visual/sky_light_factor": 0.25
+    "minecraft:visual/sky_light_factor": 0.25,
+    "minecraft:visual/water_fog_end_distance": 113.0,
+    "minecraft:visual/water_fog_start_distance": 0.0
   },
   "coordinate_scale": 1.0,
   "default_clock": "minecraft:the_end",

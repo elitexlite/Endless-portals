@@ -54,7 +54,7 @@ import java.util.Set;
 public class EndlessPortalBlock extends BaseEntityBlock implements Portal {
 
     public static final EnumProperty<Direction.Axis> AXIS  = BlockStateProperties.HORIZONTAL_AXIS;
-    public static final IntegerProperty             COLOR = IntegerProperty.create("color", 0, 31);
+    public static final IntegerProperty             COLOR = IntegerProperty.create("color", 0, 63);
 
     /** Number of color variants used by the block models and client tint. */
     private static final int NUM_COLORS = 32;
@@ -90,7 +90,11 @@ public class EndlessPortalBlock extends BaseEntityBlock implements Portal {
         if (dimId == null || dimId.isEmpty()) return 0;
         long h = 0;
         for (char c : dimId.toCharArray()) h = h * 31L + c;
-        return (int) Math.floorMod(h, NUM_COLORS);
+        // Special portals (named dimensions, return portals to vanilla dimensions) keep the old rainbow hues;
+        // ordinary procedural dimensions get one of 16 specific solid colours.
+        boolean special = dimId.indexOf(':') >= 0 || com.jrock.infinity.dimension.NamedDimension.isNamed(dimId);
+        if (special) return (int) Math.floorMod(h, (long) NUM_COLORS);
+        return NUM_COLORS + (int) Math.floorMod(h ^ (h >>> 17), (long) PortalColors.SOLID.length);
     }
 
     @Override
@@ -116,6 +120,10 @@ public class EndlessPortalBlock extends BaseEntityBlock implements Portal {
         // Written book thrown into the portal → redirect all connected portal blocks
         if (entity instanceof ItemEntity itemEntity) {
             ItemStack stack = itemEntity.getItem();
+            if (com.jrock.infinity.dimension.DeleteCodes.isDeleteCode(stack)) {
+                handleDeleteCode((ServerLevel) level, pos, itemEntity);
+                return;
+            }
             if (stack.is(Items.WRITTEN_BOOK)) {
                 String newDimId = DimensionHasher.dimensionIdFor(stack);
                 if (newDimId != null) {
@@ -250,6 +258,29 @@ public class EndlessPortalBlock extends BaseEntityBlock implements Portal {
                 portalCenter(target, entity, new BlockPos(spawnX, ground + 1, spawnZ)),
                 entity.getDeltaMovement(),
                 entity.getYRot(), entity.getXRot(), TeleportTransition.PLAY_PORTAL_SOUND);
+    }
+
+    @Override
+    public Portal.Transition getLocalTransition() {
+        // Without this the portal had no travel animation at all (the default is NONE).
+        return Portal.Transition.CONFUSION;
+    }
+
+    /**
+     * A delete-code book thrown into a portal that stands OUTSIDE this mod's dimensions deletes the
+     * dimension the portal leads to. Anywhere else (dropped on the ground, thrown into a return portal)
+     * nothing happens and the book stays.
+     */
+    private static void handleDeleteCode(ServerLevel level, BlockPos pos, ItemEntity book) {
+        if (level.dimension().identifier().getNamespace().equals(com.jrock.infinity.EndlessPortals.MOD_ID)) return;
+        if (!(level.getBlockEntity(pos) instanceof EndlessPortalBlockEntity portal)) return;
+        String dimId = portal.getDimensionId();
+        if (dimId == null || !InfinityDimensionManager.requestDeletion(dimId)) return;
+        book.discard();
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_BREAK,
+                net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.5f);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,
+                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 40, 0.5, 0.8, 0.5, 0.1);
     }
 
     @Override

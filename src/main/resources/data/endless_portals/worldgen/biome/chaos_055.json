@@ -64,7 +64,20 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:campfire_cosy_smoke"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#ffedc2",
+    "minecraft:visual/fog_end_distance": 38.0,
+    "minecraft:visual/fog_start_distance": 4.0,
     "minecraft:visual/sky_color": "#e6ffa9",
     "minecraft:visual/water_fog_color": "#1c015d"
   },

@@ -112,8 +112,12 @@
       "modifier": "overlay"
     },
     "minecraft:visual/fog_color": "#74194f",
+    "minecraft:visual/fog_end_distance": 144.0,
+    "minecraft:visual/fog_start_distance": 19.0,
     "minecraft:visual/sky_color": "#b704a5",
-    "minecraft:visual/water_fog_color": "#031603"
+    "minecraft:visual/water_fog_color": "#031603",
+    "minecraft:visual/water_fog_end_distance": 41.0,
+    "minecraft:visual/water_fog_start_distance": 7.0
   },
   "carvers": [],
   "downfall": 0.77,

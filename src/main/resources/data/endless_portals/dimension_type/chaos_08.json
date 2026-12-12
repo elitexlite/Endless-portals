@@ -41,7 +41,9 @@
     "minecraft:visual/ambient_light_color": "#513d4c",
     "minecraft:visual/cloud_color": "#99e9ceff",
     "minecraft:visual/cloud_height": 286.37,
-    "minecraft:visual/fog_color": "#b669f5",
+    "minecraft:visual/fog_color": "#03687b",
+    "minecraft:visual/fog_end_distance": 35.0,
+    "minecraft:visual/fog_start_distance": 6.0,
     "minecraft:visual/moon_phase": "waxing_gibbous",
     "minecraft:visual/sky_color": "#5520c1"
   },

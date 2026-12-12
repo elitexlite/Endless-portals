@@ -100,13 +100,23 @@
             "type": "minecraft:wax_on"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#4cffc6",
+    "minecraft:visual/fog_end_distance": 91.0,
+    "minecraft:visual/fog_start_distance": 16.0,
     "minecraft:visual/sky_color": "#00f0ff",
-    "minecraft:visual/water_fog_color": "#2e0b08"
+    "minecraft:visual/water_fog_color": "#2e0b08",
+    "minecraft:visual/water_fog_end_distance": 78.0,
+    "minecraft:visual/water_fog_start_distance": 7.0
   },
   "carvers": [],
   "downfall": 0.37,

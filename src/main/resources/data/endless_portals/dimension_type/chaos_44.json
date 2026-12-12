@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.4,
+  "ambient_light": 1.0,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
@@ -22,8 +22,9 @@
     "minecraft:visual/default_dripstone_particle": {
       "type": "minecraft:dripping_dripstone_lava"
     },
-    "minecraft:visual/fog_end_distance": 162.0,
-    "minecraft:visual/fog_start_distance": 7.0,
+    "minecraft:visual/fog_end_distance": 145.0,
+    "minecraft:visual/fog_start_distance": 4.0,
+    "minecraft:visual/sky_fog_end_distance": 82.0,
     "minecraft:visual/sky_light_color": "#fff133",
     "minecraft:visual/sky_light_factor": 0.0
   },

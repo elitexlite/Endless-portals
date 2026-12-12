@@ -95,6 +95,18 @@
             "type": "minecraft:lava"
           },
           "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:crimson_spore"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.05
         }
       ],
       "modifier": "append"

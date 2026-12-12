@@ -82,6 +82,18 @@
             "type": "minecraft:spore_blossom_air"
           },
           "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:firework"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:bubble"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"

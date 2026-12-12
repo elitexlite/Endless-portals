@@ -71,11 +71,31 @@
             "type": "minecraft:warped_spore"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:angry_villager"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:firefly"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.01
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#93330a",
+    "minecraft:visual/fog_end_distance": 152.0,
+    "minecraft:visual/fog_start_distance": 16.0,
     "minecraft:visual/sky_color": "#a9284f",
     "minecraft:visual/water_fog_color": "#230707"
   },

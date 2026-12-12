@@ -30,10 +30,10 @@
       "can_sleep": "never",
       "destroy_on_use": true
     },
-    "minecraft:visual/ambient_light_color": "#5b605e",
-    "minecraft:visual/fog_color": "#160907",
+    "minecraft:visual/ambient_light_color": "#3d4806",
+    "minecraft:visual/fog_color": "#3e3d59",
     "minecraft:visual/sky_color": "#000000",
-    "minecraft:visual/sky_light_color": "#83fd73",
+    "minecraft:visual/sky_light_color": "#c66621",
     "minecraft:visual/sky_light_factor": 0.5
   },
   "coordinate_scale": 1.0,

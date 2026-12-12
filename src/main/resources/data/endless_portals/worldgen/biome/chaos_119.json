@@ -87,13 +87,21 @@
             "type": "minecraft:composter"
           },
           "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.01
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#b8eeff",
     "minecraft:visual/sky_color": "#91d1e7",
-    "minecraft:visual/water_fog_color": "#355424"
+    "minecraft:visual/water_fog_color": "#355424",
+    "minecraft:visual/water_fog_end_distance": 22.0,
+    "minecraft:visual/water_fog_start_distance": 8.0
   },
   "carvers": [],
   "downfall": 0.42,

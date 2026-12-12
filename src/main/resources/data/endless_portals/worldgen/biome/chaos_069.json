@@ -38,7 +38,26 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:wax_on"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#b81c7a",
+    "minecraft:visual/fog_end_distance": 160.0,
+    "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#e20404",
     "minecraft:visual/water_fog_color": "#091017"
   },

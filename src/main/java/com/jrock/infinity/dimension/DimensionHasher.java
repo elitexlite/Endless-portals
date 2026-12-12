@@ -39,6 +39,7 @@ public final class DimensionHasher {
      */
     public static String dimensionIdFor(ItemStack stack) {
         if (!stack.is(Items.WRITTEN_BOOK)) return null;
+        if (DeleteCodes.isDeleteCode(stack)) return null;
 
         WrittenBookContent book = stack.get(DataComponents.WRITTEN_BOOK_CONTENT);
         if (book == null) return null;

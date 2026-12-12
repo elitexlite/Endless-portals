@@ -88,7 +88,10 @@
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#b42d2d",
+    "minecraft:visual/fog_end_distance": 37.0,
+    "minecraft:visual/fog_start_distance": 15.0,
     "minecraft:visual/sky_color": "#a01f1f",
+    "minecraft:visual/sky_fog_end_distance": 50.0,
     "minecraft:visual/water_fog_color": "#355d2e"
   },
   "carvers": [],

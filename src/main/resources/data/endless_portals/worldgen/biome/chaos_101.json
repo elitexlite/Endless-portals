@@ -72,11 +72,19 @@
             "type": "minecraft:crimson_spore"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_signal_smoke"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#5d236c",
+    "minecraft:visual/fog_end_distance": 27.0,
+    "minecraft:visual/fog_start_distance": 10.0,
     "minecraft:visual/sky_color": "#6f20be",
     "minecraft:visual/water_fog_color": "#111202"
   },

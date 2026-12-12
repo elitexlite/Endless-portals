@@ -87,11 +87,31 @@
             "type": "minecraft:spore_blossom_air"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_cosy_smoke"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:warped_spore"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:snowflake"
+          },
+          "probability": 0.1
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#213d11",
+    "minecraft:visual/fog_end_distance": 80.0,
+    "minecraft:visual/fog_start_distance": 5.0,
     "minecraft:visual/sky_color": "#212914",
     "minecraft:visual/water_fog_color": "#0a0217"
   },

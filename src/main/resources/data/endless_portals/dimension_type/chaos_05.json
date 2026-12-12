@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.0,
+  "ambient_light": 0.6,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -36,13 +36,17 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#312349",
+    "minecraft:visual/ambient_light_color": "#872691",
     "minecraft:visual/cloud_color": "#cca9beff",
     "minecraft:visual/cloud_height": 340.36,
     "minecraft:visual/fog_color": "#4d67b4",
+    "minecraft:visual/fog_end_distance": 40.0,
+    "minecraft:visual/fog_start_distance": 16.0,
     "minecraft:visual/moon_phase": "full_moon",
-    "minecraft:visual/sky_color": "#6674d7"
+    "minecraft:visual/sky_color": "#6674d7",
+    "minecraft:visual/sky_light_color": "#ca4282"
   },
+  "cardinal_light": "nether",
   "coordinate_scale": 1.0,
   "default_clock": "endless_portals:frozen_04",
   "has_ceiling": false,

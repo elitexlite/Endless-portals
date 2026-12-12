@@ -91,11 +91,19 @@
             "type": "minecraft:crimson_spore"
           },
           "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:poof"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#3d3415",
+    "minecraft:visual/fog_end_distance": 88.0,
+    "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/sky_color": "#111603",
     "minecraft:visual/water_fog_color": "#11092a"
   },

@@ -83,11 +83,25 @@
             "type": "minecraft:white_ash"
           },
           "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#838383",
+    "minecraft:visual/fog_end_distance": 39.0,
+    "minecraft:visual/fog_start_distance": 1.0,
     "minecraft:visual/sky_color": "#a8a8a8",
     "minecraft:visual/water_fog_color": "#154050"
   },

@@ -39,12 +39,14 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#26401c",
+    "minecraft:visual/ambient_light_color": "#122955",
     "minecraft:visual/cloud_color": "#ccc8ebff",
+    "minecraft:visual/cloud_fog_end_distance": 264.0,
     "minecraft:visual/cloud_height": 144.61,
     "minecraft:visual/fog_color": "#5ba0c8",
     "minecraft:visual/moon_phase": "waxing_gibbous",
-    "minecraft:visual/sky_color": "#4da5e5"
+    "minecraft:visual/sky_color": "#4da5e5",
+    "minecraft:visual/sky_light_color": "#5b14cc"
   },
   "coordinate_scale": 1.0,
   "default_clock": "endless_portals:cycle_00",

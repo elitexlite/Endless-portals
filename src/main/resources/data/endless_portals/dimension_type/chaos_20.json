@@ -28,6 +28,7 @@
     },
     "minecraft:gameplay/nether_portal_spawns_piglin": false,
     "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/sky_light_level": 8.0,
     "minecraft:gameplay/straw_bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",
@@ -37,13 +38,18 @@
       }
     },
     "minecraft:gameplay/water_evaporates": true,
-    "minecraft:visual/ambient_light_color": "#141411",
+    "minecraft:visual/ambient_light_color": "#042f2a",
     "minecraft:visual/cloud_color": "#99d6ffe3",
     "minecraft:visual/cloud_height": 184.89,
     "minecraft:visual/fog_color": "#9ce5b2",
+    "minecraft:visual/fog_end_distance": 31.0,
+    "minecraft:visual/fog_start_distance": 9.0,
     "minecraft:visual/moon_phase": "waxing_crescent",
     "minecraft:visual/sky_color": "#73c4a3",
-    "minecraft:visual/star_brightness": 0.5
+    "minecraft:visual/sky_light_color": "#1549d5",
+    "minecraft:visual/star_brightness": 0.5,
+    "minecraft:visual/water_fog_end_distance": 70.0,
+    "minecraft:visual/water_fog_start_distance": 6.0
   },
   "coordinate_scale": 1.0,
   "default_clock": "endless_portals:frozen_00",

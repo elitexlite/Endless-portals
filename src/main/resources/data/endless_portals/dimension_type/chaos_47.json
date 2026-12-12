@@ -22,6 +22,7 @@
     "minecraft:visual/default_dripstone_particle": {
       "type": "minecraft:dripping_dripstone_lava"
     },
+    "minecraft:visual/fog_color": "#bad53e",
     "minecraft:visual/fog_end_distance": 178.0,
     "minecraft:visual/fog_start_distance": 22.0,
     "minecraft:visual/sky_light_color": "#7a7aff",

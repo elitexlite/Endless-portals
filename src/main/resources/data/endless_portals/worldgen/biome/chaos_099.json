@@ -122,6 +122,24 @@
             "type": "minecraft:spore_blossom_air"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:electric_spark"
+          },
+          "probability": 0.01
         }
       ],
       "modifier": "append"

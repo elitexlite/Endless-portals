@@ -59,6 +59,17 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:firefly"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#ce06ff",
     "minecraft:visual/sky_color": "#ff007c",
     "minecraft:visual/water_fog_color": "#103925"

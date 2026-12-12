@@ -105,11 +105,31 @@
             "type": "minecraft:flame"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:portal"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_cosy_smoke"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:composter"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#d4e5ff",
+    "minecraft:visual/fog_end_distance": 115.0,
+    "minecraft:visual/fog_start_distance": 15.0,
     "minecraft:visual/sky_color": "#89baf9",
     "minecraft:visual/water_fog_color": "#3c5c1f"
   },

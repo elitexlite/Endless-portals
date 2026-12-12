@@ -69,6 +69,23 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:angry_villager"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:electric_spark"
+          },
+          "probability": 0.1
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#caebff",
     "minecraft:visual/sky_color": "#69e0e6",
     "minecraft:visual/water_fog_color": "#1e0209"

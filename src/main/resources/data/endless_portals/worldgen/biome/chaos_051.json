@@ -69,12 +69,19 @@
             "type": "minecraft:soul"
           },
           "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#d1e3ff",
     "minecraft:visual/sky_color": "#65bbfa",
+    "minecraft:visual/sky_fog_end_distance": 55.0,
     "minecraft:visual/water_fog_color": "#0a201b"
   },
   "carvers": [],

@@ -71,9 +71,22 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.1
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#ff2e04",
     "minecraft:visual/sky_color": "#ff3a00",
-    "minecraft:visual/water_fog_color": "#0a2026"
+    "minecraft:visual/water_fog_color": "#0a2026",
+    "minecraft:visual/water_fog_end_distance": 53.0,
+    "minecraft:visual/water_fog_start_distance": 8.0
   },
   "carvers": [],
   "downfall": 0.1,

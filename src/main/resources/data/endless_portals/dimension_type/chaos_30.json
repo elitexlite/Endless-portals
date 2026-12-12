@@ -28,11 +28,15 @@
       "can_sleep": "never",
       "destroy_on_use": true
     },
-    "minecraft:visual/ambient_light_color": "#4c4259",
-    "minecraft:visual/fog_color": "#1f2022",
+    "minecraft:visual/ambient_light_color": "#65660d",
+    "minecraft:visual/cloud_fog_end_distance": 320.0,
+    "minecraft:visual/fog_color": "#7b556a",
     "minecraft:visual/sky_color": "#000000",
-    "minecraft:visual/sky_light_color": "#cd4770",
-    "minecraft:visual/sky_light_factor": 0.0
+    "minecraft:visual/sky_fog_end_distance": 124.0,
+    "minecraft:visual/sky_light_color": "#f3d080",
+    "minecraft:visual/sky_light_factor": 0.0,
+    "minecraft:visual/water_fog_end_distance": 44.0,
+    "minecraft:visual/water_fog_start_distance": 8.0
   },
   "coordinate_scale": 1.0,
   "default_clock": "minecraft:the_end",

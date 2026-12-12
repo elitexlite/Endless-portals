@@ -46,11 +46,20 @@ public class NamedChunkGenerator extends ChunkGenerator {
     );
 
     private final NamedDimension theme;
+    private final ChaosTerrain farlands;          // only for the 'farlands' theme
+    private final BlockState[] farlandsStates;
 
     public NamedChunkGenerator(BiomeSource biomeSource, String themeId) {
         super(biomeSource);
         NamedDimension d = NamedDimension.byId(themeId);
         this.theme = d != null ? d : NamedDimension.FLAT;
+        if (this.theme == NamedDimension.FARLANDS) {
+            this.farlands = new ChaosTerrain(20200401L, FarTerrain.NAMED_FARLANDS_STYLE);
+            this.farlandsStates = ChaosPalette.buildNatural();
+        } else {
+            this.farlands = null;
+            this.farlandsStates = null;
+        }
     }
 
     public static void register() {
@@ -70,6 +79,7 @@ public class NamedChunkGenerator extends ChunkGenerator {
                                                        BiomeManager biomeManager,
                                                        @Nullable WorldGenRegion carverBiomeRegion,
                                                        Set<Holder<Biome>> possibleBiomes) {
+        if (farlands != null) return fillFarlands(chunk);
         BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
 
@@ -87,10 +97,23 @@ public class NamedChunkGenerator extends ChunkGenerator {
 
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type,
-                             LevelHeightAccessor world, RandomState cfg) { return 65; }
+                             LevelHeightAccessor world, RandomState cfg) {
+        return farlands != null ? farlands.surfaceY(x, z) + 1 : 65;
+    }
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor world, RandomState cfg) {
+        if (farlands != null) {
+            int fh = world.getHeight(), fbot = world.getMinY();
+            int[] fcol = new int[ChaosTerrain.HEIGHT];
+            farlands.column(x, z, fcol);
+            BlockState[] fs = new BlockState[fh];
+            for (int i = 0; i < fh; i++) {
+                int idx = fbot + i - ChaosTerrain.MIN_Y;
+                fs[i] = idx >= 0 && idx < fcol.length ? farlandsStates[fcol[idx]] : Blocks.AIR.defaultBlockState();
+            }
+            return new NoiseColumn(fbot, fs);
+        }
         int h = world.getHeight(), bot = world.getMinY();
         BlockState[] col = new BlockState[h];
         for (int i = 0; i < h; i++) {
@@ -140,6 +163,22 @@ public class NamedChunkGenerator extends ChunkGenerator {
     }
 
     // ── Named dim implementations ─────────────────────────────────────────────
+
+    private CompletableFuture<ChunkAccess> fillFarlands(ChunkAccess chunk) {
+        int[] col = new int[ChaosTerrain.HEIGHT];
+        BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+        for (int lx = 0; lx < 16; lx++) {
+            for (int lz = 0; lz < 16; lz++) {
+                farlands.column(x0 + lx, z0 + lz, col);
+                for (int i = 0; i < ChaosTerrain.HEIGHT; i++) {
+                    if (col[i] == ChaosTerrain.AIR) continue;
+                    chunk.setBlockState(mutable.set(x0 + lx, ChaosTerrain.MIN_Y + i, z0 + lz), farlandsStates[col[i]], 0);
+                }
+            }
+        }
+        return CompletableFuture.completedFuture(chunk);
+    }
 
     private static BlockState farm(int x, int y, int z) {
         // Single bedrock layer at world floor — mobs cannot spawn on bedrock,

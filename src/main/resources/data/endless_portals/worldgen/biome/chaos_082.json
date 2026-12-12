@@ -63,12 +63,27 @@
             "type": "minecraft:warped_spore"
           },
           "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:bubble"
+          },
+          "probability": 0.2
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.2
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#33ff51",
+    "minecraft:visual/fog_end_distance": 145.0,
+    "minecraft:visual/fog_start_distance": 19.0,
     "minecraft:visual/sky_color": "#00faff",
+    "minecraft:visual/sky_fog_end_distance": 27.0,
     "minecraft:visual/water_fog_color": "#411c1c"
   },
   "carvers": [],

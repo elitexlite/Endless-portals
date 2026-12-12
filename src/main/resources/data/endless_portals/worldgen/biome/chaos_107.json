@@ -100,6 +100,23 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:underwater"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#2b8734",
     "minecraft:visual/sky_color": "#309417",
     "minecraft:visual/water_fog_color": "#040f0e"

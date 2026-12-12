@@ -83,7 +83,20 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.002
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#212121",
+    "minecraft:visual/fog_end_distance": 43.0,
+    "minecraft:visual/fog_start_distance": 19.0,
     "minecraft:visual/sky_color": "#474747",
     "minecraft:visual/water_fog_color": "#0c0317"
   },

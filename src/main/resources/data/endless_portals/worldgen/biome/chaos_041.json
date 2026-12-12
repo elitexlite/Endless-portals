@@ -88,13 +88,34 @@
             "type": "minecraft:composter"
           },
           "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_lava"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:campfire_cosy_smoke"
+          },
+          "probability": 0.02
+        },
+        {
+          "particle": {
+            "type": "minecraft:white_smoke"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#72118a",
     "minecraft:visual/sky_color": "#5b1c99",
-    "minecraft:visual/water_fog_color": "#060d03"
+    "minecraft:visual/sky_fog_end_distance": 58.0,
+    "minecraft:visual/water_fog_color": "#060d03",
+    "minecraft:visual/water_fog_end_distance": 21.0,
+    "minecraft:visual/water_fog_start_distance": 8.0
   },
   "carvers": [],
   "downfall": 0.97,

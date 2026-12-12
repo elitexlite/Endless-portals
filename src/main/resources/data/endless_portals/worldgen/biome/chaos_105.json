@@ -70,9 +70,36 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:warped_spore"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_honey"
+          },
+          "probability": 0.005
+        },
+        {
+          "particle": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.005
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#261a13",
+    "minecraft:visual/fog_end_distance": 50.0,
+    "minecraft:visual/fog_start_distance": 5.0,
     "minecraft:visual/sky_color": "#1e1e01",
-    "minecraft:visual/water_fog_color": "#060759"
+    "minecraft:visual/water_fog_color": "#060759",
+    "minecraft:visual/water_fog_end_distance": 31.0,
+    "minecraft:visual/water_fog_start_distance": 7.0
   },
   "carvers": [],
   "downfall": 0.4,

@@ -46,6 +46,7 @@
     },
     "minecraft:visual/fog_color": "#894c31",
     "minecraft:visual/sky_color": "#d41d54",
+    "minecraft:visual/sky_fog_end_distance": 79.0,
     "minecraft:visual/water_fog_color": "#3a0b24"
   },
   "carvers": [],

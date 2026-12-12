@@ -117,13 +117,21 @@
             "type": "minecraft:spore_blossom_air"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:underwater"
+          },
+          "probability": 0.002
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#9c9c9c",
     "minecraft:visual/sky_color": "#bfbfbf",
-    "minecraft:visual/water_fog_color": "#246660"
+    "minecraft:visual/water_fog_color": "#246660",
+    "minecraft:visual/water_fog_end_distance": 21.0,
+    "minecraft:visual/water_fog_start_distance": 0.0
   },
   "carvers": [],
   "downfall": 0.2,

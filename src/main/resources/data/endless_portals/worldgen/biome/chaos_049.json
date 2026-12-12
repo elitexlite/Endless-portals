@@ -71,8 +71,26 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:lava"
+          },
+          "probability": 0.1
+        },
+        {
+          "particle": {
+            "type": "minecraft:composter"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#4318ff",
     "minecraft:visual/sky_color": "#7600ff",
+    "minecraft:visual/sky_fog_end_distance": 118.0,
     "minecraft:visual/water_fog_color": "#090e05"
   },
   "carvers": [],

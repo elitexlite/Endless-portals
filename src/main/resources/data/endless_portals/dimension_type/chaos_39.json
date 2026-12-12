@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.2,
+  "ambient_light": 0.8,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
@@ -18,13 +18,13 @@
       "destroy_on_use": true
     },
     "minecraft:gameplay/water_evaporates": true,
-    "minecraft:visual/ambient_light_color": "#3e4741",
+    "minecraft:visual/ambient_light_color": "#556d48",
     "minecraft:visual/default_dripstone_particle": {
       "type": "minecraft:dripping_dripstone_lava"
     },
     "minecraft:visual/fog_end_distance": 56.0,
     "minecraft:visual/fog_start_distance": 15.0,
-    "minecraft:visual/sky_light_color": "#33a6ff",
+    "minecraft:visual/sky_light_color": "#b8c156",
     "minecraft:visual/sky_light_factor": 0.0
   },
   "cardinal_light": "nether",

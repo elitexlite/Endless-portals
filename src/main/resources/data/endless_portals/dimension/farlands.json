@@ -1,0 +1,11 @@
+{
+    "type": "endless_portals:farlands",
+    "generator": {
+        "type": "endless_portals:named",
+        "theme": "farlands",
+        "biome_source": {
+            "type": "minecraft:fixed",
+            "biome": "minecraft:plains"
+        }
+    }
+}

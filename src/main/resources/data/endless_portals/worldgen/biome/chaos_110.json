@@ -96,7 +96,9 @@
     },
     "minecraft:visual/fog_color": "#253c1f",
     "minecraft:visual/sky_color": "#11310c",
-    "minecraft:visual/water_fog_color": "#140616"
+    "minecraft:visual/water_fog_color": "#140616",
+    "minecraft:visual/water_fog_end_distance": 22.0,
+    "minecraft:visual/water_fog_start_distance": 5.0
   },
   "carvers": [],
   "downfall": 0.26,

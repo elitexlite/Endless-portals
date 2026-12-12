@@ -81,11 +81,19 @@
             "type": "minecraft:soul"
           },
           "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_honey"
+          },
+          "probability": 0.1
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#320812",
+    "minecraft:visual/fog_end_distance": 63.0,
+    "minecraft:visual/fog_start_distance": 20.0,
     "minecraft:visual/sky_color": "#130509",
     "minecraft:visual/water_fog_color": "#1a503f"
   },

@@ -38,8 +38,20 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "probability": 0.2
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#0c101a",
     "minecraft:visual/sky_color": "#0e2c31",
+    "minecraft:visual/sky_fog_end_distance": 31.0,
     "minecraft:visual/water_fog_color": "#2c1511"
   },
   "carvers": [],

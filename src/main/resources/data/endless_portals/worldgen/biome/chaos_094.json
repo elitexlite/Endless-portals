@@ -24,6 +24,23 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:dripping_honey"
+          },
+          "probability": 0.05
+        },
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.1
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#cbddff",
     "minecraft:visual/sky_color": "#85bce3",
     "minecraft:visual/water_fog_color": "#3e2659"

@@ -9,12 +9,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
- * Applies each procedural dimension's {@link DimensionProfile} (gravity and jump strength) to the players
- * inside it, and takes it off again when they leave.
+ * Applies each procedural dimension's {@link DimensionProfile} (gravity, jump strength and fall damage) to the
+ * players inside it, and takes it off again when they leave.
  *
- * <p>Implemented as a light poll every half second instead of dimension-change events, so it is correct
- * however a player arrives (portal, respawn, login, command). The modifiers are transient, so nothing is
- * ever saved into a player file, and they cannot outlive the mod.
+ * <p>Fall damage follows gravity (see {@link DimensionProfile}): low gravity no longer means full damage from a
+ * long, slow fall. Polled every half second so it is right however a player arrives; modifiers are transient.
  */
 public final class DimensionPhysics {
 
@@ -22,6 +21,8 @@ public final class DimensionPhysics {
             Identifier.fromNamespaceAndPath(EndlessPortals.MOD_ID, "dimension_gravity");
     private static final Identifier JUMP_MODIFIER =
             Identifier.fromNamespaceAndPath(EndlessPortals.MOD_ID, "dimension_jump");
+    private static final Identifier FALL_MODIFIER =
+            Identifier.fromNamespaceAndPath(EndlessPortals.MOD_ID, "dimension_fall_damage");
 
     private static boolean disabled;
 
@@ -33,8 +34,6 @@ public final class DimensionPhysics {
             try {
                 for (ServerPlayer player : server.getPlayerList().getPlayers()) apply(player);
             } catch (RuntimeException | LinkageError e) {
-                // Physics are decoration: if anything about the attribute API is off, switch them off
-                // instead of taking the server down, and say so once.
                 disabled = true;
                 EndlessPortals.LOGGER.error("Dimension physics disabled after an error", e);
             }
@@ -47,8 +46,10 @@ public final class DimensionPhysics {
                 ? DimensionProfile.forPath(dimension.getPath()) : null;
         double gravity = profile == null ? 1.0 : profile.gravity;
         double jump = profile == null ? 1.0 : profile.jump;
+        double fall = profile == null ? 1.0 : profile.fall;
         setMultiplier(player.getAttribute(Attributes.GRAVITY), GRAVITY_MODIFIER, gravity);
         setMultiplier(player.getAttribute(Attributes.JUMP_STRENGTH), JUMP_MODIFIER, jump);
+        setMultiplier(player.getAttribute(Attributes.FALL_DAMAGE_MULTIPLIER), FALL_MODIFIER, fall);
     }
 
     /** Makes {@code instance}'s value {@code multiplier} times its base (1.0 removes the modifier). */
@@ -60,7 +61,7 @@ public final class DimensionPhysics {
             return;
         }
         double amount = multiplier - 1.0;
-        if (current != null && Math.abs(current.amount() - amount) < 1e-9) return;   // already correct
+        if (current != null && Math.abs(current.amount() - amount) < 1e-9) return;
         instance.addOrUpdateTransientModifier(
                 new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }

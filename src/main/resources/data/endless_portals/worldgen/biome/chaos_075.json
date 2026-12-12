@@ -67,11 +67,19 @@
             "type": "minecraft:ash"
           },
           "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:soul_fire_flame"
+          },
+          "probability": 0.02
         }
       ],
       "modifier": "append"
     },
     "minecraft:visual/fog_color": "#dcdcdc",
+    "minecraft:visual/fog_end_distance": 87.0,
+    "minecraft:visual/fog_start_distance": 17.0,
     "minecraft:visual/sky_color": "#e8e8e8",
     "minecraft:visual/water_fog_color": "#1b5307"
   },

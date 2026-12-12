@@ -3,12 +3,13 @@ package com.jrock.infinity.dimension;
 import com.jrock.infinity.worldgen.ChaosTerrain;
 
 /**
- * Per-dimension physics, a pure function of the dimension's seed (no Minecraft imports, so it is
- * identical on every machine and unit-testable). 20w14&infin; randomized gravity per dimension; here
- * about 58% of procedural dimensions have non-standard gravity, from a floaty 0.12x to a crushing 3x.
+ * Per-dimension physics, a pure function of the dimension's seed. About 58% of procedural dimensions have
+ * non-standard gravity, from a floaty 0.12x to a crushing 3x.
  *
- * <p>Jump strength is scaled with the square root of gravity when gravity is higher than normal, so the
- * jump <i>height</i> stays about the same and you can still climb a block under 3x gravity.
+ * <p>Jump strength is scaled with the square root of gravity when gravity is higher than normal, so the jump
+ * <i>height</i> stays about the same. Fall damage is scaled with gravity too: you hit the ground with
+ * speed proportional to sqrt(g * height), so damage is proportional to gravity. A 0.12x dimension hurts
+ * 12% as much; a 3x dimension hurts three times as much.
  */
 public final class DimensionProfile {
 
@@ -16,10 +17,13 @@ public final class DimensionProfile {
     public final double gravity;
     /** Multiplier of vanilla jump strength. */
     public final double jump;
+    /** Multiplier of vanilla fall damage. */
+    public final double fall;
 
     private DimensionProfile(double gravity, double jump) {
         this.gravity = gravity;
         this.jump = jump;
+        this.fall = gravity;
     }
 
     public static final DimensionProfile NORMAL = new DimensionProfile(1.0, 1.0);
@@ -33,11 +37,7 @@ public final class DimensionProfile {
         return new DimensionProfile(g, g > 1.0 ? Math.sqrt(g) : 1.0);
     }
 
-    /**
-     * The profile for a dimension path, or {@code null} when the path is not a procedural dimension
-     * (named dimensions such as {@code library} or {@code farm} keep normal physics).
-     * Procedural paths are 32 lowercase hex characters; the seed is the first 16, like the dimension manager.
-     */
+    /** The profile for a dimension path, or {@code null} when the path is not a procedural dimension. */
     public static DimensionProfile forPath(String path) {
         if (path == null || path.length() != 32) return null;
         for (int i = 0; i < 32; i++) {

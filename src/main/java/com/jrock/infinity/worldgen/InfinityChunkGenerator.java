@@ -77,7 +77,7 @@ public class InfinityChunkGenerator extends ChunkGenerator {
         boolean chaotic = ((chaosRoll >>> 40) & 0xFF) < ChaosTerrain.CHAOS_CHANCE_256;
         // ~65% of dimensions are chaotic (styles 18+); the rest keep their classic style.
         this.style   = chaotic
-                ? NUM_STYLES + (int) (((chaosRoll >>> 8) & 0x7FFFFFFFL) % ChaosTerrain.STYLE_COUNT)
+                ? NUM_STYLES + FarTerrain.pickStyle(seed, chaosRoll)
                 : (int) (Math.abs(seed) % NUM_STYLES);
         this.chaos   = style >= NUM_STYLES ? new ChaosTerrain(seed, style - NUM_STYLES) : null;
         this.palette = new InfinityBlockPalette(seed);

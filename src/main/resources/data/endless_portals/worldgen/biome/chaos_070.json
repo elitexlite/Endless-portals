@@ -83,6 +83,29 @@
       },
       "modifier": "overlay"
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:totem_of_undying"
+          },
+          "probability": 0.002
+        },
+        {
+          "particle": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.01
+        },
+        {
+          "particle": {
+            "type": "minecraft:dripping_water"
+          },
+          "probability": 0.005
+        }
+      ],
+      "modifier": "append"
+    },
     "minecraft:visual/fog_color": "#a03475",
     "minecraft:visual/sky_color": "#8d1781",
     "minecraft:visual/water_fog_color": "#270c29"
